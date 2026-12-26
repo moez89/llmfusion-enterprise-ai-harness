@@ -1,0 +1,67 @@
+.usage-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 700px) {
+  .usage-columns { grid-template-columns: 1fr; }
+}
+
+.usage-col h4 {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0 0 10px 0;
+}
+
+.usage-empty {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--mid-gray);
+  padding: 12px 0;
+}
+
+.usage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.usage-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink-soft);
+}
+
+.usage-source {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.usage-cost {
+  font-family: var(--display);
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+.usage-date {
+  font-family: var(--mono);
+  color: var(--mid-gray);
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.usage-amount {
+  font-family: var(--mono);
+  font-weight: 600;
+  text-align: right;
+}
+
+.usage-amount.debit { color: #dc2626; }
+.usage-amount.credit { color: #16a34a; }

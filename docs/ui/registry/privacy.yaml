@@ -1,0 +1,54 @@
+# UI registry — /privacy. Scope `privacy-`. Chrome/ToC only — inline prose
+# links inside the policy body are intentionally not tracked.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /privacy
+page: Privacy Policy
+source: frontend/src/pages/PrivacyPolicyPage.jsx
+
+elements:
+  - id: privacy-toc-link
+    type: link
+    label: "Table-of-contents link (per-section)"
+    component: native <a href="#{id}"> .legal-toc-nav (SECTIONS.map template)
+    source: frontend/src/pages/PrivacyPolicyPage.jsx:71
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [active]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label per section; active section has .is-active (scroll-spy)
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per SECTION (id on template element).
+  - id: privacy-related-terms
+    type: link
+    label: "→ Terms of Service"
+    component: native <a href="/terms"> .legal-related link
+    source: frontend/src/pages/PrivacyPolicyPage.jsx:78
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "→ Terms of Service"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/terms".
+  - id: privacy-related-contact
+    type: link
+    label: "→ Security & Trust contact"
+    component: native <a href="mailto:hello@llmfusion.app"> .legal-related link
+    source: frontend/src/pages/PrivacyPolicyPage.jsx:79
+    handler: none (mailto)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "→ Security & Trust contact"
+    analytics: none
+    tests: []
+    critical: false
+    notes: mailto hello@llmfusion.app.

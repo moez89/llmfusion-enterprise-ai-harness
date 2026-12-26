@@ -1,0 +1,268 @@
+# UI registry — /app/code-review (Code Review). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /app/code-review
+page: Code Review
+source: frontend/src/pages/CodeReviewPage.jsx
+
+elements:
+  - id: code-review-start-new
+    type: button
+    label: "Start a new review"
+    component: button.cr-link
+    source: frontend/src/pages/CodeReviewPage.jsx:407
+    handler: resetProject()
+    calls: []
+    reads-state: [viewingPastId]
+    states: [default, hover]
+    disabled-when: only shown while viewing a past review
+    a11y: text "Start a new review"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clears the viewed past review and returns to the connect form.
+
+  - id: code-review-past-card
+    type: button
+    label: "Open past review (title)"
+    component: button.cr-past-card
+    source: frontend/src/pages/CodeReviewPage.jsx:423
+    handler: openPastReview(r.id)
+    calls:
+      - GET /api/code-reviews/{id}
+    reads-state: [pastReviews, viewingPastId, loadingPast]
+    states: [default, hover, active, disabled]
+    disabled-when: loadingPast
+    a11y: title/meta/status per card; active carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-review (pastReviews.map); id on the template card.
+
+  - id: code-review-level
+    type: button
+    label: "Review depth level"
+    component: button.cr-level (aria-pressed)
+    source: frontend/src/pages/CodeReviewPage.jsx:479
+    handler: setLevel(l.id)
+    calls: []
+    reads-state: [level]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: aria-pressed reflects the chosen level
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-level (levels.map); id on the template button.
+
+  - id: code-review-tab-url
+    type: button
+    label: "Paste repo link"
+    component: button.cr-tab
+    source: frontend/src/pages/CodeReviewPage.jsx:500
+    handler: setTab('url')
+    calls: []
+    reads-state: [tab]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: tab
+    analytics: none
+    tests: []
+    critical: false
+    notes: Selects the paste-URL connect method.
+
+  - id: code-review-tab-zip
+    type: button
+    label: "Upload a .zip"
+    component: button.cr-tab
+    source: frontend/src/pages/CodeReviewPage.jsx:503
+    handler: setTab('zip')
+    calls: []
+    reads-state: [tab]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: tab
+    analytics: none
+    tests: []
+    critical: false
+    notes: Selects the zip-upload connect method.
+
+  - id: code-review-tab-github
+    type: button
+    label: "From GitHub"
+    component: button.cr-tab
+    source: frontend/src/pages/CodeReviewPage.jsx:507
+    handler: setTab('github')
+    calls: []
+    reads-state: [tab, github.configured]
+    states: [default, hover, active]
+    disabled-when: only rendered when github.configured
+    a11y: tab
+    analytics: none
+    tests: []
+    critical: false
+    notes: Selects the GitHub-App connect method (private repos).
+
+  - id: code-review-url-input
+    type: input
+    label: "Repo URL"
+    component: input[type=url].cr-input
+    source: frontend/src/pages/CodeReviewPage.jsx:515
+    handler: setGitUrl(e.target.value)
+    calls: []
+    reads-state: [gitUrl, tab]
+    states: [default, focus]
+    disabled-when: only shown in the url tab
+    a11y: placeholder shows an example GitHub URL
+    analytics: none
+    tests: []
+    critical: false
+    notes: Public repo URL to ingest.
+
+  - id: code-review-zip-input
+    type: input
+    label: "Choose a .zip"
+    component: input[type=file] (accept .zip)
+    source: frontend/src/pages/CodeReviewPage.jsx:527
+    handler: setZipFile(e.target.files?.[0] || null)
+    calls: []
+    reads-state: [zipFile, tab]
+    states: [default]
+    disabled-when: only shown in the zip tab
+    a11y: wrapped in label.cr-drop; max 50 MB
+    analytics: none
+    tests: []
+    critical: false
+    notes: Local project archive to ingest.
+
+  - id: code-review-github-connect
+    type: button
+    label: "Connect GitHub"
+    component: button.cr-btn.cr-btn-secondary
+    source: frontend/src/pages/CodeReviewPage.jsx:544
+    handler: connectGithub()
+    calls:
+      - GET /api/github/authorize   # begins the GitHub App install/authorize flow
+    reads-state: [github.connected]
+    states: [default, hover]
+    disabled-when: shown only in the github tab while not connected
+    a11y: text "Connect GitHub"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Installs the LLM Fusion GitHub App (read-only repo access).
+
+  - id: code-review-github-disconnect
+    type: button
+    label: "Disconnect"
+    component: button.cr-link
+    source: frontend/src/pages/CodeReviewPage.jsx:552
+    handler: disconnectGithub()
+    calls:
+      - DELETE /api/github/disconnect
+    reads-state: [github.connected, github.login]
+    states: [default, hover]
+    disabled-when: shown only when connected
+    a11y: text "Disconnect"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Revokes the stored GitHub connection.
+
+  - id: code-review-repo-filter
+    type: input
+    label: "Search your repositories…"
+    component: input[type=text].cr-input
+    source: frontend/src/pages/CodeReviewPage.jsx:555
+    handler: setRepoFilter(e.target.value)
+    calls: []
+    reads-state: [repoFilter, filteredRepos]
+    states: [default, focus]
+    disabled-when: shown only when connected
+    a11y: placeholder "Search your repositories…"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Client-side filter over the connected account's repos.
+
+  - id: code-review-repo
+    type: button
+    label: "Select repository (full name)"
+    component: button.cr-repo
+    source: frontend/src/pages/CodeReviewPage.jsx:571
+    handler: setSelectedRepo(r.full_name)
+    calls: []
+    reads-state: [selectedRepo, filteredRepos]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: repo name + private/lang badges; active carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-repo (filteredRepos.map); id on the template button.
+
+  - id: code-review-connect-submit
+    type: button
+    label: "Connect / Reading your code…"
+    component: button[type=submit].cr-btn.cr-btn-secondary
+    source: frontend/src/pages/CodeReviewPage.jsx:586
+    handler: form onSubmit -> handleConnect()
+    calls:
+      - POST /api/code-reviews/ingest-url
+      - POST /api/code-reviews/ingest-zip
+      - POST /api/code-reviews/ingest-github
+    reads-state: [tab, gitUrl, zipFile, selectedRepo, canConnect, ingesting]
+    states: [default, hover, loading, disabled]
+    disabled-when: !canConnect or ingesting
+    a11y: label toggles to "Reading your code…"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Ingests the chosen source (URL / zip / GitHub repo) into a review project.
+
+  - id: code-review-change
+    type: button
+    label: "Change"
+    component: button.cr-link
+    source: frontend/src/pages/CodeReviewPage.jsx:603
+    handler: resetProject()
+    calls: []
+    reads-state: [ingest]
+    states: [default, hover]
+    disabled-when: shown only after a project is ingested
+    a11y: text "Change"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Discards the ingested project and returns to the connect form.
+
+  - id: code-review-focus-input
+    type: textarea
+    label: "What should we focus on?"
+    component: textarea.cr-textarea
+    source: frontend/src/pages/CodeReviewPage.jsx:626
+    handler: setFocus(e.target.value)
+    calls: []
+    reads-state: [focus]
+    states: [default, focus]
+    disabled-when: hidden while viewing a past review
+    a11y: optional focus prompt; blank = full review
+    analytics: none
+    tests: []
+    critical: false
+    notes: Optional reviewer guidance passed to the run.
+
+  - id: code-review-run
+    type: button
+    label: "Run review"
+    component: button.cr-btn.cr-btn-primary.cr-btn-progress
+    source: frontend/src/pages/CodeReviewPage.jsx:643
+    handler: handleRun()
+    calls:
+      - POST /api/code-reviews/{id}/run/stream   # SSE streamed review
+    reads-state: [ingest, running, viewingPastId, viewingPastStatus]
+    states: [default, hover, loading, disabled]
+    disabled-when: no ingested project, or running
+    a11y: title prompts to connect code first when disabled
+    analytics: none
+    tests: []
+    critical: true
+    notes: Core action — streams the multi-agent code review over SSE.

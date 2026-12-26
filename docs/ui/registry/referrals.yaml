@@ -1,0 +1,196 @@
+# UI registry — /app/referrals. Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /app/referrals
+page: Referrals (invite friends, earn credits)
+source: frontend/src/pages/ReferralsPage.jsx
+
+elements:
+  - id: referrals-link-input
+    type: input
+    label: "Referral link (read-only)"
+    component: native <input readOnly> .ref-link-input
+    source: frontend/src/pages/ReferralsPage.jsx:220
+    handler: onFocus selects all text
+    calls: []
+    reads-state: [status.link]
+    states: [default, focus]
+    disabled-when: never (readOnly)
+    a11y: read-only text field; focus selects for manual copy
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: referrals-copy-link
+    type: button
+    label: "Copy / Copied ✓"
+    component: native <button> .ref-copy-btn
+    source: frontend/src/pages/ReferralsPage.jsx:221
+    handler: copyLink -> clipboard + trackReferralClick('copy_link')
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [linkCopied]
+    states: [default, hover, focus, success]
+    disabled-when: never
+    a11y: label toggles "Copy" -> "Copied ✓"
+    analytics: referral click "copy_link"
+    tests: []
+    critical: false
+    notes: ""
+  - id: referrals-message-chip
+    type: button
+    label: "Message N picker (per-item)"
+    component: native <button> .ref-msg-chip
+    source: frontend/src/pages/ReferralsPage.jsx:231
+    handler: setMsgIndex(i)
+    calls: []
+    reads-state: [status.share_messages, msgIndex]
+    states: [default, hover, focus, active]
+    disabled-when: group hidden when there is <= 1 share message
+    a11y: text label "Message N"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Rendered once per share message; id on the template element (per-item).
+  - id: referrals-copy-message
+    type: button
+    label: "Copy message / Copied ✓"
+    component: native <button> .ref-share-preview-copy (icon + text)
+    source: frontend/src/pages/ReferralsPage.jsx:242
+    handler: copyMessage -> clipboard + trackReferralClick('copy_message')
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [msgCopied]
+    states: [default, hover, focus, success]
+    disabled-when: never
+    a11y: title "Copy message"; label toggles to "Copied ✓"
+    analytics: referral click "copy_message"
+    tests: []
+    critical: false
+    notes: ""
+  - id: referrals-share-whatsapp
+    type: button
+    label: "Share on WhatsApp"
+    component: native <button> .ref-share-btn.ref-whatsapp
+    source: frontend/src/pages/ReferralsPage.jsx:249
+    handler: onWhatsApp -> trackReferralClick('whatsapp') + window.open(wa.me)
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [status.link, shareMessage]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: icon + text label
+    analytics: referral click "whatsapp"
+    tests: []
+    critical: false
+    notes: ""
+  - id: referrals-share-telegram
+    type: button
+    label: "Share on Telegram"
+    component: native <button> .ref-share-btn.ref-telegram
+    source: frontend/src/pages/ReferralsPage.jsx:252
+    handler: onTelegram -> trackReferralClick('telegram') + window.open(t.me)
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [shareLink, messageWithoutLink]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: icon + text label
+    analytics: referral click "telegram"
+    tests: []
+    critical: false
+    notes: Sends link + message-without-link so the URL isn't duplicated.
+  - id: referrals-share-email
+    type: button
+    label: "Share via Email"
+    component: native <button> .ref-share-btn.ref-email
+    source: frontend/src/pages/ReferralsPage.jsx:255
+    handler: onEmail -> trackReferralClick('email') + location.href mailto:
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [shareMessage]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: icon + text label
+    analytics: referral click "email"
+    tests: []
+    critical: false
+    notes: ""
+  - id: referrals-share-sms
+    type: button
+    label: "Share via SMS"
+    component: native <button> .ref-share-btn.ref-sms
+    source: frontend/src/pages/ReferralsPage.jsx:258
+    handler: onSms -> trackReferralClick('sms') + location.href sms:
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [shareMessage]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: icon + text label
+    analytics: referral click "sms"
+    tests: []
+    critical: false
+    notes: ""
+  - id: referrals-share-native
+    type: button
+    label: "More…"
+    component: native <button> .ref-share-btn.ref-native-share
+    source: frontend/src/pages/ReferralsPage.jsx:262
+    handler: onNativeShare -> trackReferralClick('native_share') + navigator.share
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [messageWithoutLink, shareLink]
+    states: [default, hover, focus]
+    disabled-when: rendered only when navigator.share exists
+    a11y: icon + text label
+    analytics: referral click "native_share"
+    tests: []
+    critical: false
+    notes: Conditional on hasNativeShare.
+  - id: referrals-share-x
+    type: button
+    label: "Share on X"
+    component: native <button> .ref-share-btn.ref-x
+    source: frontend/src/pages/ReferralsPage.jsx:266
+    handler: onShareX -> trackReferralClick('share_x') + window.open(twitter intent)
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [shareMessage]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: icon + text label
+    analytics: referral click "share_x"
+    tests: []
+    critical: false
+    notes: ""
+  - id: referrals-share-linkedin
+    type: button
+    label: "Share on LinkedIn"
+    component: native <button> .ref-share-btn.ref-linkedin
+    source: frontend/src/pages/ReferralsPage.jsx:269
+    handler: onShareLinkedin -> trackReferralClick('share_linkedin') + window.open(share-offsite)
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [shareLink]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: icon + text label
+    analytics: referral click "share_linkedin"
+    tests: []
+    critical: false
+    notes: ""
+  - id: referrals-follow-instagram
+    type: button
+    label: "Follow on Instagram"
+    component: native <button> .ref-share-btn.ref-ig
+    source: frontend/src/pages/ReferralsPage.jsx:276
+    handler: onFollowInstagram -> trackReferralClick('follow_instagram') + window.open(profile)
+    calls:
+      - POST /api/referrals/track-click
+    reads-state: [status.instagram_handle]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: icon + text label
+    analytics: referral click "follow_instagram"
+    tests: []
+    critical: false
+    notes: Social follow; reward is tied to signups, not follows.

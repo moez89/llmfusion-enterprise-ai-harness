@@ -1,0 +1,204 @@
+/* Fusion admin — built on the site's design tokens (index.css :root). */
+
+.fa-page {
+  max-width: var(--wrap-wide);
+  margin: 0 auto;
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.fa-head { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; }
+
+.fa-head h1 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--charcoal);
+}
+
+.fa-sub { font-family: var(--body); color: var(--mid-gray); font-size: 13px; flex: 1; }
+
+.fa-btn {
+  background: var(--btn);
+  color: var(--white);
+  border: none;
+  border-radius: 7px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  transition: filter .15s;
+}
+
+.fa-btn:hover:not(:disabled) { filter: brightness(1.08); }
+.fa-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.fa-btn.ghost {
+  background: var(--white);
+  color: var(--saffron-mid);
+  border: 1px solid var(--hair);
+  font-weight: 500;
+}
+
+.fa-btn.danger {
+  background: var(--white);
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  font-weight: 500;
+}
+
+.fa-error {
+  font-family: var(--display);
+  font-size: 13px;
+  color: #dc2626;
+  padding: 8px 12px;
+  background: #fee2e2;
+  border-radius: 6px;
+}
+
+.fa-notice {
+  font-family: var(--display);
+  font-size: 13px;
+  color: #15803d;
+  padding: 8px 12px;
+  background: #dcfce7;
+  border-radius: 6px;
+}
+
+.fa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--s2);
+}
+
+.fa-card {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: var(--s2);
+  box-shadow: var(--shadow-card);
+}
+
+.fa-card.wide { grid-column: 1 / -1; }
+
+.fa-card h2 {
+  font-family: var(--display);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--mid-gray);
+  margin: 0 0 var(--s2) 0;
+}
+
+.fa-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px var(--s2);
+  margin: 0;
+}
+
+.fa-kv dt {
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--mid-gray);
+}
+
+.fa-kv dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--charcoal);
+}
+
+.fa-kv dd.ok { color: #15803d; }
+.fa-kv dd.bad { color: #dc2626; }
+.fa-kv dd.mono, .fa-table .mono { font-family: var(--mono); font-size: 12px; }
+
+.fa-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+.fa-table th {
+  text-align: left;
+  font-family: var(--display);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--mid-gray);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.fa-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--hair);
+  font-family: var(--display);
+  color: var(--charcoal);
+  vertical-align: top;
+}
+
+.fa-muted { color: var(--mid-gray); font-family: var(--body); font-size: 13px; }
+
+.fa-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-family: var(--display);
+  font-size: 11px;
+}
+
+.fa-pill.on { background: #dcfce7; color: #15803d; }
+.fa-pill.off { background: #fee2e2; color: #dc2626; }
+
+.fa-row { display: flex; gap: var(--s1); flex-wrap: wrap; margin-bottom: var(--s2); }
+
+.fa-input {
+  padding: 8px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  font-family: var(--display);
+  font-size: 13px;
+  background: var(--cream);
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color .15s;
+}
+
+.fa-input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, .1);
+  background: var(--white);
+}
+
+.fa-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Error-log viewer + anonymization browser (WP-6) */
+
+.fa-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--charcoal);
+}
+
+.fa-link:hover { color: var(--saffron-mid); }
+
+.fa-pre {
+  margin: 6px 0 0 0;
+  padding: 8px 10px;
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.fa-pager { align-items: center; margin: var(--s2) 0 0 0; }

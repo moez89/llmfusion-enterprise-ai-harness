@@ -1,0 +1,386 @@
+# UI registry — account/settings composites. Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# ApiKeyManager mounts on /app/api-keys (ApiDocsPage); MfaSettings + PasswordSettings
+# mount on /app/settings (SettingsPage). Scopes: settings-apikey-, settings-mfa-, settings-password-.
+sources:
+  - frontend/src/components/settings/ApiKeyManager.jsx
+  - frontend/src/components/settings/MfaSettings.jsx
+  - frontend/src/components/settings/PasswordSettings.jsx
+
+elements:
+  # ── ApiKeyManager (route /app/api-keys) ──
+  - id: settings-apikey-name-input
+    type: input
+    label: "Key name"
+    component: native <input type=text maxLength=100> .ak-name-input
+    source: frontend/src/components/settings/ApiKeyManager.jsx:100
+    handler: setNewKeyName(e.target.value)
+    calls: []
+    reads-state: [newKeyName]
+    states: [default, focus]
+    disabled-when: never
+    a11y: placeholder "Key name (e.g. Claude Desktop)"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-apikey-create
+    type: button
+    label: "+ Create key / Creating…"
+    component: native <button type=submit> .ak-create-btn
+    source: frontend/src/components/settings/ApiKeyManager.jsx:108
+    handler: handleCreate -> api.createApiKey(name) then api.listApiKeys()
+    calls:
+      - POST /api/keys
+      - GET /api/keys
+    reads-state: [creating, newKeyName]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: creating is true
+    a11y: label toggles "+ Create key" -> "Creating…"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Mints a secret shown once in the new-key banner (settings-apikey-copy).
+  - id: settings-apikey-copy
+    type: button
+    label: "Copy / Copied!"
+    component: native <button> .ak-copy-btn
+    source: frontend/src/components/settings/ApiKeyManager.jsx:90
+    handler: handleCopy -> navigator.clipboard.writeText(rawKey)
+    calls: []
+    reads-state: [rawKey, copied]
+    states: [default, hover, focus, success]
+    disabled-when: never (banner shown only after creation)
+    a11y: label toggles "Copy" -> "Copied!"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Only rendered in the one-time new-key banner.
+  - id: settings-apikey-dismiss
+    type: button
+    label: "Done"
+    component: native <button> .ak-dismiss-btn
+    source: frontend/src/components/settings/ApiKeyManager.jsx:94
+    handler: setRawKey(null)
+    calls: []
+    reads-state: [rawKey]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Dismisses the new-key banner.
+  - id: settings-apikey-name-cell
+    type: text
+    label: "Key name cell (click to rename, per-item)"
+    component: <span> .ak-name-cell (onClick)
+    source: frontend/src/components/settings/ApiKeyManager.jsx:146
+    handler: setEditingId(k.id); setEditName(k.name)
+    calls: []
+    reads-state: [editingId]
+    states: [default, hover]
+    disabled-when: hidden while this row is in edit mode
+    a11y: title "Click to rename"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-row; the sole affordance to enter inline rename mode (id on template element).
+  - id: settings-apikey-edit-input
+    type: input
+    label: "Rename key (per-item)"
+    component: native <input> .ak-edit-input
+    source: frontend/src/components/settings/ApiKeyManager.jsx:134
+    handler: setEditName(e.target.value); Enter -> handleRename(k.id)
+    calls: []
+    reads-state: [editName, editingId]
+    states: [default, focus]
+    disabled-when: only rendered for the row in edit mode
+    a11y: autoFocus; Enter submits the rename
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-row inline editor (id on template element).
+  - id: settings-apikey-rename-save
+    type: button
+    label: "Save (per-item)"
+    component: native <button> .ak-save-btn
+    source: frontend/src/components/settings/ApiKeyManager.jsx:141
+    handler: handleRename(k.id) -> api.renameApiKey then api.listApiKeys()
+    calls:
+      - PUT /api/keys/{id}
+      - GET /api/keys
+    reads-state: [editName]
+    states: [default, hover, focus]
+    disabled-when: only rendered for the row in edit mode
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-row (id on template element).
+  - id: settings-apikey-rename-cancel
+    type: button
+    label: "Cancel (per-item)"
+    component: native <button> .ak-cancel-btn
+    source: frontend/src/components/settings/ApiKeyManager.jsx:142
+    handler: setEditingId(null)
+    calls: []
+    reads-state: [editingId]
+    states: [default, hover, focus]
+    disabled-when: only rendered for the row in edit mode
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-row (id on template element).
+  - id: settings-apikey-revoke
+    type: button
+    label: "Revoke (per-item)"
+    component: native <button> .ak-revoke-btn
+    source: frontend/src/components/settings/ApiKeyManager.jsx:159
+    handler: handleRevoke(k.id) -> confirm() -> api.revokeApiKey then api.listApiKeys()
+    calls:
+      - DELETE /api/keys/{id}
+      - GET /api/keys
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-row; window.confirm() gate (id on template element).
+  # ── MfaSettings (route /app/settings) ──
+  - id: settings-mfa-enable
+    type: button
+    label: "Enable two-factor authentication"
+    component: native <button> .mfa-enable-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:222
+    handler: handleSetup -> api.mfaSetup()
+    calls:
+      - POST /api/auth/mfa/setup
+    reads-state: [status.mfa_enabled]
+    states: [default, hover, focus]
+    disabled-when: never (shown only when MFA is disabled)
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Fetches QR/secret and switches to the setup flow.
+  - id: settings-mfa-secret-copy
+    type: button
+    label: "Copy / Copied! (TOTP secret)"
+    component: native <button> .mfa-copy-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:145
+    handler: copySecret -> navigator.clipboard.writeText(setupData.secret)
+    calls: []
+    reads-state: [setupData, copiedSecret]
+    states: [default, hover, focus, success]
+    disabled-when: never (setup flow only)
+    a11y: label toggles "Copy" -> "Copied!"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-mfa-setup-code-input
+    type: input
+    label: "6-digit verification code"
+    component: native <input maxLength=6> .mfa-code-input
+    source: frontend/src/components/settings/MfaSettings.jsx:152
+    handler: setSetupCode(e.target.value)
+    calls: []
+    reads-state: [setupCode]
+    states: [default, focus]
+    disabled-when: never
+    a11y: autoComplete one-time-code; autoFocus; placeholder "000000"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-mfa-verify
+    type: button
+    label: "Verify & enable / Verifying…"
+    component: native <button type=submit> .mfa-verify-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:162
+    handler: handleVerifySetup -> api.mfaVerifySetup then loadStatus + refreshUser
+    calls:
+      - POST /api/auth/mfa/verify-setup
+      - GET /api/auth/mfa/status
+      - GET /api/auth/me
+    reads-state: [verifying, setupCode]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: verifying is true or setupCode.length < 6
+    a11y: label toggles "Verify & enable" -> "Verifying..."
+    analytics: none
+    tests: []
+    critical: true
+    notes: On success reveals the one-time backup codes view.
+  - id: settings-mfa-setup-cancel
+    type: button
+    label: "Cancel (setup)"
+    component: native <button> .mfa-cancel-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:166
+    handler: clears setupData/setupCode/error
+    calls: []
+    reads-state: [setupData]
+    states: [default, hover, focus]
+    disabled-when: never (setup flow only)
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-mfa-backup-copy
+    type: button
+    label: "Copy all / Copied! (backup codes)"
+    component: native <button> .mfa-copy-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:122
+    handler: copyBackupCodes -> clipboard.writeText(backupCodes.join)
+    calls: []
+    reads-state: [backupCodes, copiedBackup]
+    states: [default, hover, focus, success]
+    disabled-when: never (backup-codes view only)
+    a11y: label toggles "Copy all" -> "Copied!"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-mfa-backup-done
+    type: button
+    label: "Done"
+    component: native <button> .mfa-done-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:125
+    handler: setBackupCodes(null)
+    calls: []
+    reads-state: [backupCodes]
+    states: [default, hover, focus]
+    disabled-when: never (backup-codes view only)
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Dismisses the one-time backup codes.
+  - id: settings-mfa-disable
+    type: button
+    label: "Disable two-factor authentication"
+    component: native <button> .mfa-disable-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:211
+    handler: setShowDisable(true)
+    calls: []
+    reads-state: [status.mfa_enabled, showDisable]
+    states: [default, hover, focus]
+    disabled-when: never (shown only when MFA is enabled and form hidden)
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Reveals the disable form (does not itself disable MFA).
+  - id: settings-mfa-disable-code-input
+    type: input
+    label: "Code to disable MFA"
+    component: native <input maxLength=9> .mfa-code-input
+    source: frontend/src/components/settings/MfaSettings.jsx:193
+    handler: setDisableCode(e.target.value)
+    calls: []
+    reads-state: [disableCode]
+    states: [default, focus]
+    disabled-when: never
+    a11y: autoFocus; placeholder "Code or backup code"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-mfa-disable-confirm
+    type: button
+    label: "Confirm disable / Disabling…"
+    component: native <button type=submit> .mfa-disable-confirm-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:202
+    handler: handleDisable -> api.mfaDisable then loadStatus + refreshUser
+    calls:
+      - POST /api/auth/mfa/disable
+      - GET /api/auth/mfa/status
+      - GET /api/auth/me
+    reads-state: [disabling, disableCode]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: disabling is true or disableCode empty
+    a11y: label toggles "Confirm disable" -> "Disabling..."
+    analytics: none
+    tests: []
+    critical: true
+    notes: Security downgrade — turns off 2FA.
+  - id: settings-mfa-disable-cancel
+    type: button
+    label: "Cancel (disable)"
+    component: native <button type=button> .mfa-cancel-btn
+    source: frontend/src/components/settings/MfaSettings.jsx:205
+    handler: clears showDisable/disableCode/error
+    calls: []
+    reads-state: [showDisable]
+    states: [default, hover, focus]
+    disabled-when: never (disable form only)
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  # ── PasswordSettings (route /app/settings) ──
+  - id: settings-password-current-input
+    type: input
+    label: "Current password"
+    component: native <input type=password> .settings-input
+    source: frontend/src/components/settings/PasswordSettings.jsx:59
+    handler: setCurrent(e.target.value)
+    calls: []
+    reads-state: [current]
+    states: [default, focus]
+    disabled-when: never
+    a11y: htmlFor settings-current-pw; autoComplete current-password; required
+    analytics: none
+    tests: []
+    critical: false
+    notes: Whole section hidden when user.has_password === false (OAuth-only accounts).
+  - id: settings-password-new-input
+    type: input
+    label: "New password"
+    component: native <input type=password minLength=8> .settings-input
+    source: frontend/src/components/settings/PasswordSettings.jsx:72
+    handler: setNext(e.target.value)
+    calls: []
+    reads-state: [next]
+    states: [default, focus]
+    disabled-when: never
+    a11y: htmlFor settings-new-pw; autoComplete new-password; required
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-password-confirm-input
+    type: input
+    label: "Confirm new password"
+    component: native <input type=password minLength=8> .settings-input
+    source: frontend/src/components/settings/PasswordSettings.jsx:86
+    handler: setConfirm(e.target.value)
+    calls: []
+    reads-state: [confirm]
+    states: [default, focus]
+    disabled-when: never
+    a11y: htmlFor settings-confirm-pw; autoComplete new-password; required
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-password-submit
+    type: button
+    label: "Change password / Updating… / Password updated"
+    component: native <button type=submit> .settings-save-btn
+    source: frontend/src/components/settings/PasswordSettings.jsx:98
+    handler: handleSubmit -> api.changePassword(current, next)
+    calls:
+      - PUT /api/auth/password
+    reads-state: [saving, saved, next, confirm]
+    states: [default, hover, focus, loading, success, disabled]
+    disabled-when: saving is true
+    a11y: label cycles "Change password" -> "Updating…" -> "Password updated"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Client validates match + length >= 8 before the request.

@@ -1,0 +1,84 @@
+# UI registry — /signup. Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /signup
+page: Sign up
+source: frontend/src/pages/SignupPage.jsx
+
+elements:
+  - id: signup-name-input
+    type: input
+    label: "Name (optional)"
+    component: native <input type=text>
+    source: frontend/src/pages/SignupPage.jsx:87
+    handler: setDisplayName(e.target.value)
+    calls: []
+    reads-state: [displayName]
+    states: [default, focus]
+    disabled-when: never
+    a11y: label "Name (optional)"; placeholder "Your name"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: signup-email-input
+    type: input
+    label: "Email"
+    component: native <input type=email>
+    source: frontend/src/pages/SignupPage.jsx:91
+    handler: setEmail(e.target.value)
+    calls: []
+    reads-state: [email]
+    states: [default, focus]
+    disabled-when: never
+    a11y: label "Email"; required
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: signup-password-input
+    type: input
+    label: "Password"
+    component: native <input type=password minLength=8>
+    source: frontend/src/pages/SignupPage.jsx:95
+    handler: setPassword(e.target.value)
+    calls: []
+    reads-state: [password]
+    states: [default, focus]
+    disabled-when: never
+    a11y: label "Password"; placeholder "Min. 8 characters"; required
+    analytics: none
+    tests: []
+    critical: false
+    notes: Client checks length >= 8 before submit.
+  - id: signup-submit
+    type: button
+    label: "Create account / Creating account…"
+    component: native <button type=submit> .auth-btn
+    source: frontend/src/pages/SignupPage.jsx:97
+    handler: handleSubmit -> getRecaptchaToken() then signup(...)
+    calls:
+      - POST /api/auth/signup
+    reads-state: [loading, password]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: loading is true
+    a11y: label toggles "Create account" -> "Creating account…"
+    analytics: reCAPTCHA Enterprise token (action "signup") minted client-side
+    tests: []
+    critical: true
+    notes: >
+      On success navigates to /verify-email-sent?email=…; captures ?ref=CODE
+      into localStorage lc_ref for referral credit.
+  - id: signup-login-link
+    type: link
+    label: "Sign in"
+    component: react-router <Link to="/login">
+    source: frontend/src/pages/SignupPage.jsx:109
+    handler: navigate to /login
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: inline footer link
+    analytics: none
+    tests: []
+    critical: false
+    notes: Google Privacy/Terms fine-print links are prose — intentionally untagged.

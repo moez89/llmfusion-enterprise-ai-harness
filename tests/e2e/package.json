@@ -1,0 +1,17 @@
+{
+  "name": "llmfusion-e2e",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test smoke.spec.mjs",
+    "test:regression": "playwright test regression.spec.mjs",
+    "test:streaming-ux": "playwright test streaming-ux.spec.mjs",
+    "test:visual": "playwright test visual.spec.mjs",
+    "test:visual:update": "playwright test visual.spec.mjs --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}

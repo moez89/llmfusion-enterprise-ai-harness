@@ -1,0 +1,223 @@
+/* Fusion chat — built on the site's design tokens (index.css :root). */
+
+.fusion-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--s3);
+  gap: var(--s2);
+}
+
+.fusion-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
+.fusion-head h1 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--charcoal);
+}
+
+.fusion-sub {
+  font-family: var(--body);
+  color: var(--mid-gray);
+  font-size: 13px;
+  flex: 1;
+}
+
+.fusion-model {
+  padding: 8px 10px;
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  font-family: var(--display);
+  font-size: 13px;
+  background: var(--cream);
+  color: var(--charcoal);
+  outline: none;
+}
+
+.fusion-model:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, .1);
+}
+
+.fusion-new {
+  background: var(--btn);
+  color: var(--white);
+  border: none;
+  border-radius: 7px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  transition: filter .15s;
+}
+
+.fusion-new:hover { filter: brightness(1.08); }
+
+.fusion-cols { display: flex; gap: var(--s3); flex: 1; min-height: 0; }
+
+.fusion-side {
+  width: 230px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fusion-side-label {
+  font-family: var(--display);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--mid-gray);
+  margin-bottom: 2px;
+}
+
+.fusion-hist {
+  text-align: left;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: border-color .15s;
+}
+
+.fusion-hist:hover { border-color: var(--mid-gray); }
+
+.fusion-hist.active {
+  border-color: var(--orange);
+  background: #fdf3ef;
+}
+
+.fusion-clear {
+  margin-top: var(--s1);
+  background: var(--white);
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 12px;
+}
+
+.fusion-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.fusion-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.fusion-empty {
+  font-family: var(--body);
+  color: var(--mid-gray);
+  text-align: center;
+  margin-top: 12%;
+  padding: 0 var(--s3);
+  line-height: 1.7;
+}
+
+.fusion-msg {
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: var(--s2);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.fusion-msg.user { background: #fdf3ef; }
+
+.fusion-msg-role {
+  font-family: var(--display);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--mid-gray);
+  margin-bottom: 6px;
+}
+
+.fusion-msg-body {
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: var(--charcoal);
+}
+
+.fusion-error {
+  font-family: var(--display);
+  font-size: 13px;
+  color: #dc2626;
+  padding: 8px 12px;
+  background: #fee2e2;
+  border-radius: 6px;
+}
+
+.fusion-composer { display: flex; gap: var(--s1); align-items: flex-end; }
+
+.fusion-composer textarea {
+  flex: 1;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  font-family: var(--body);
+  font-size: 14px;
+  background: var(--cream);
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color .15s;
+}
+
+.fusion-composer textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, .1);
+  background: var(--white);
+}
+
+.fusion-composer button {
+  background: var(--btn);
+  color: var(--white);
+  border: none;
+  border-radius: 7px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  transition: filter .15s;
+}
+
+.fusion-composer button:hover:not(:disabled) { filter: brightness(1.08); }
+.fusion-composer button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (max-width: 820px) {
+  .fusion-cols { flex-direction: column; }
+  .fusion-side { width: 100%; max-height: 140px; }
+}

@@ -1,0 +1,56 @@
+.chairman-clarification {
+  padding: 16px 18px;
+  background: #f6f9fc;
+  border-left: 4px solid #4a90e2;
+  border-radius: 6px;
+  margin: 8px 0;
+}
+
+.chairman-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.chairman-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #4a90e2;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chairman-round {
+  font-size: 12px;
+  color: #6c7a89;
+  font-style: italic;
+}
+
+.chairman-preamble {
+  margin: 0 0 10px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.clarifying-questions {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  color: #2c3e50;
+  line-height: 1.55;
+}
+
+.clarifying-questions li {
+  margin: 6px 0;
+}
+
+.chairman-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #6c7a89;
+  font-style: italic;
+}

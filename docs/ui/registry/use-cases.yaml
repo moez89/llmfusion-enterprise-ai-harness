@@ -1,0 +1,70 @@
+# UI registry — /use-cases. Scope `use-cases-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /use-cases
+page: Use cases (vignettes)
+source: frontend/src/pages/UseCasesPage.jsx
+
+elements:
+  - id: use-cases-hero-cta
+    type: button
+    label: "Hero CTA (Get API Key)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/UseCasesPage.jsx:67
+    handler: goCta('apikey', 'usecases-hero')
+    calls:
+      - client-route → /signup?ref=usecases-hero (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: hero CTA label
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary hero CTA.
+  - id: use-cases-hero-vignettes-link
+    type: link
+    label: "See the use cases"
+    component: native <a href="#vignettes"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/UseCasesPage.jsx:70
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "See the use cases"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #vignettes. Vignette cards themselves are non-interactive.
+  - id: use-cases-band-cta
+    type: button
+    label: "Band CTA (Get API Key / Open dashboard)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/UseCasesPage.jsx:126
+    handler: goCta('apikey', 'usecases-band')
+    calls:
+      - client-route → /signup?ref=usecases-band (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key →" -> "Open dashboard →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Closing-band CTA.
+  - id: use-cases-band-methodology
+    type: link
+    label: "Read the methodology"
+    component: native <a href="/methodology"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/UseCasesPage.jsx:127
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Read the methodology"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/methodology".

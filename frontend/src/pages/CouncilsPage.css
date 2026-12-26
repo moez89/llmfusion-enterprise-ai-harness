@@ -1,0 +1,114 @@
+.councils-page {
+  padding: 32px;
+  width: 100%;
+  overflow-y: auto;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.councils-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.councils-header h2 {
+  margin: 0 0 4px 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.councils-header p {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--mid-gray);
+  font-size: 14px;
+}
+
+.create-btn {
+  padding: 9px 18px;
+  background: var(--btn);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s;
+}
+
+.create-btn:hover { filter: brightness(1.08); }
+
+.councils-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.templates-heading {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 8px 0 16px 0;
+}
+
+.archived-toggle {
+  background: none;
+  border: none;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mid-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  padding: 8px 0;
+  margin: 8px 0 16px 0;
+  display: block;
+}
+
+.archived-toggle:hover { color: var(--charcoal); }
+
+.councils-empty {
+  padding: 32px;
+  text-align: center;
+  font-family: var(--body);
+  color: var(--mid-gray);
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  margin-bottom: 32px;
+}
+
+.councils-empty p { margin: 4px 0; }
+
+.councils-loading { color: var(--mid-gray); font-family: var(--display); padding: 24px 0; }
+.councils-error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-family: var(--display);
+  font-size: 14px;
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .councils-page { padding: 20px 16px; }
+  .councils-header {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .councils-grid { grid-template-columns: 1fr; }
+}

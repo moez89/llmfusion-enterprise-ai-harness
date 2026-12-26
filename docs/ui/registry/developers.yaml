@@ -1,0 +1,160 @@
+# UI registry — /developers. Scope `developers-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# EndpointCard + CodeTabs are helper components in this file; their controls are
+# tagged once each (template, reused across the page).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /developers
+page: Developers (API + MCP reference)
+source: frontend/src/pages/DevelopersPage.jsx
+
+elements:
+  - id: developers-endpoint-toggle
+    type: accordion-toggle
+    label: "Endpoint expand/collapse (per-card)"
+    component: native <button> .dev-endpoint-header (EndpointCard, reused)
+    source: frontend/src/pages/DevelopersPage.jsx:13
+    handler: setOpen(o => !o)
+    calls: []
+    reads-state: [open]
+    states: [default, hover, focus, open]
+    disabled-when: never
+    a11y: aria-expanded=open; chevron rotates when open
+    analytics: none
+    tests: []
+    critical: false
+    notes: One shared testid on the reusable EndpointCard header (one per endpoint card on the page).
+  - id: developers-code-tab
+    type: tab
+    label: "Code-sample language tab (per-item)"
+    component: native <button> .dev-code-tab (CodeTabs langs.map template)
+    source: frontend/src/pages/DevelopersPage.jsx:49
+    handler: setActive(l)
+    calls: []
+    reads-state: [active]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label per language
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per language key (id on template element); reused by every CodeTabs instance.
+  - id: developers-nav-authentication
+    type: link
+    label: "Sidebar → Authentication"
+    component: native <a href="#authentication"> .dev-sidebar link
+    source: frontend/src/pages/DevelopersPage.jsx:93
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [activeNav]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "Authentication"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #authentication; active section is highlighted.
+  - id: developers-nav-query
+    type: link
+    label: "Sidebar → Query"
+    component: native <a href="#query"> .dev-sidebar link
+    source: frontend/src/pages/DevelopersPage.jsx:95
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [activeNav]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "Query"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #query.
+  - id: developers-nav-councils
+    type: link
+    label: "Sidebar → Councils"
+    component: native <a href="#councils"> .dev-sidebar link
+    source: frontend/src/pages/DevelopersPage.jsx:96
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [activeNav]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "Councils"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #councils.
+  - id: developers-nav-models
+    type: link
+    label: "Sidebar → Models"
+    component: native <a href="#models"> .dev-sidebar link
+    source: frontend/src/pages/DevelopersPage.jsx:97
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [activeNav]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "Models"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #models.
+  - id: developers-nav-conversations
+    type: link
+    label: "Sidebar → Conversations"
+    component: native <a href="#conversations"> .dev-sidebar link
+    source: frontend/src/pages/DevelopersPage.jsx:98
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [activeNav]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "Conversations"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #conversations.
+  - id: developers-nav-account
+    type: link
+    label: "Sidebar → Account"
+    component: native <a href="#account"> .dev-sidebar link
+    source: frontend/src/pages/DevelopersPage.jsx:99
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [activeNav]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "Account"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #account.
+  - id: developers-nav-mcp
+    type: link
+    label: "Sidebar → MCP Server"
+    component: native <a href="#mcp"> .dev-sidebar link
+    source: frontend/src/pages/DevelopersPage.jsx:101
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [activeNav]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "MCP Server"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #mcp.
+  - id: developers-nav-errors
+    type: link
+    label: "Sidebar → Error Codes"
+    component: native <a href="#errors"> .dev-sidebar link
+    source: frontend/src/pages/DevelopersPage.jsx:102
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: [activeNav]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "Error Codes"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #errors.

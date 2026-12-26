@@ -1,0 +1,115 @@
+# UI registry — /models. Scope `models-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /models
+page: Models (catalog + search)
+source: frontend/src/pages/ModelsPage.jsx
+
+elements:
+  - id: models-hero-cta
+    type: button
+    label: "Hero CTA (assemble a council)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/ModelsPage.jsx:69
+    handler: goCta('assemble', 'models-hero')
+    calls:
+      - client-route → /signup?ref=models-hero (logged out) or council builder (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: hero CTA label
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary hero CTA.
+  - id: models-hero-catalog-link
+    type: link
+    label: "See the catalog"
+    component: native <a href="#catalog"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/ModelsPage.jsx:72
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "See the catalog"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #catalog.
+  - id: models-search
+    type: input
+    label: "Search models"
+    component: native <input> .md-search
+    source: frontend/src/pages/ModelsPage.jsx:85
+    handler: setSearch(e.target.value)
+    calls: []
+    reads-state: [search]
+    states: [default, focus]
+    disabled-when: never
+    a11y: placeholder "Search models…"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Filters the catalog client-side.
+  - id: models-provider-chip
+    type: button
+    label: "Provider filter chip (per-item)"
+    component: native <button> .bm-chip (providers.map template)
+    source: frontend/src/pages/ModelsPage.jsx:95
+    handler: setProviderFilter(p)
+    calls: []
+    reads-state: [providerFilter]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label per provider
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per provider (id on template element); active chip has .on.
+  - id: models-benchmarks-link
+    type: link
+    label: "See the full benchmark scores →"
+    component: native <a href="/benchmarks">
+    source: frontend/src/pages/ModelsPage.jsx:131
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "See the full benchmark scores →"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/benchmarks".
+  - id: models-band-cta
+    type: button
+    label: "Band CTA (Get API Key / Open dashboard)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/ModelsPage.jsx:160
+    handler: goCta('apikey', 'models-band')
+    calls:
+      - client-route → /signup?ref=models-band (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key →" -> "Open dashboard →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Closing-band CTA.
+  - id: models-band-benchmarks
+    type: link
+    label: "Compare on benchmarks"
+    component: native <a href="/benchmarks"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/ModelsPage.jsx:161
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Compare on benchmarks"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/benchmarks". Model/preset cards & chips are non-interactive.

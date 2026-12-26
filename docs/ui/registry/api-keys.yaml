@@ -1,0 +1,54 @@
+# UI registry — /app/api-keys (API Keys & Docs). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# The API key CRUD controls live in _settings-components.yaml (ApiKeyManager).
+route: /app/api-keys
+page: API Keys & Docs
+source: frontend/src/pages/ApiDocsPage.jsx
+
+elements:
+  - id: api-keys-download-md
+    type: link
+    label: "Download .md"
+    component: a[download].cr-btn.cr-btn-primary.apidocs-download-btn
+    source: frontend/src/pages/ApiDocsPage.jsx:53
+    handler: browser download (href=/docs/llm-fusion-api.md)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "Download .md"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Static API reference (Markdown).
+
+  - id: api-keys-download-txt
+    type: link
+    label: "Download .txt"
+    component: a[download].apidocs-download-btn.apidocs-download-btn-alt
+    source: frontend/src/pages/ApiDocsPage.jsx:61
+    handler: browser download (href=/docs/llm-fusion-api.txt)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "Download .txt"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Static API reference (plain text).
+
+  - id: api-keys-nav-item
+    type: button
+    label: "Docs section nav item"
+    component: button.apidocs-nav-item
+    source: frontend/src/pages/ApiDocsPage.jsx:75
+    handler: scrollTo(s.id)
+    calls: []
+    reads-state: [activeSection]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: active carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-section (SECTIONS.map); id on the template button. Scroll-spy nav.

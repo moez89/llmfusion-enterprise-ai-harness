@@ -1,0 +1,421 @@
+/* ─── Developer documentation page ───────────────────────────────────────── */
+
+.dev-hero {
+  background: var(--white);
+  padding: var(--s12) 0 var(--s6);
+}
+
+/* ─── Layout: sidebar + content ──────────────────────────────────────────── */
+
+.dev-layout {
+  display: flex;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 48px;
+}
+
+.dev-sidebar {
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+  flex: 0 0 200px;
+  padding: var(--s4) 0;
+}
+
+.dev-sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dev-sidebar a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: var(--body);
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.dev-sidebar a:hover {
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+.dev-sidebar a.active {
+  background: var(--cream);
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.dev-sidebar-group {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint, #999);
+  padding: 16px 12px 4px;
+}
+
+/* ─── Content area ───────────────────────────────────────────────────────── */
+
+.dev-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--s4) 0 var(--s12);
+}
+
+.dev-content section {
+  margin-bottom: var(--s8);
+  scroll-margin-top: 100px;
+}
+
+.dev-content h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--s2);
+  color: var(--charcoal);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--rule, #e5e5e5);
+}
+
+.dev-content h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  margin: var(--s4) 0 var(--s2);
+  color: var(--charcoal);
+}
+
+.dev-content p {
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin: 0 0 var(--s2);
+  max-width: 720px;
+}
+
+.dev-content p code,
+.dev-content td code {
+  background: var(--cream, #f5f0e8);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--charcoal);
+}
+
+.dev-content a {
+  color: var(--orange, #d97757);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ─── Code blocks ────────────────────────────────────────────────────────── */
+
+.dev-code {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: var(--s2) 0;
+  white-space: pre;
+}
+
+/* ─── Code tabs ──────────────────────────────────────────────────────────── */
+
+.dev-code-panel {
+  margin: var(--s2) 0;
+}
+
+.dev-code-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #333;
+  background: #1e1e2e;
+  border-radius: 8px 8px 0 0;
+  padding: 0 8px;
+}
+
+.dev-code-tab {
+  background: none;
+  border: none;
+  color: #888;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.dev-code-tab:hover {
+  color: #cdd6f4;
+}
+
+.dev-code-tab.active {
+  color: #cdd6f4;
+  border-bottom-color: var(--orange, #d97757);
+}
+
+.dev-code-panel .dev-code {
+  border-radius: 0 0 8px 8px;
+  margin-top: 0;
+}
+
+/* ─── Callout box ────────────────────────────────────────────────────────── */
+
+.dev-callout {
+  background: var(--cream, #f5f0e8);
+  border-left: 3px solid var(--gold, #c9a227);
+  padding: 12px 16px;
+  margin: var(--s3) 0;
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--charcoal);
+  border-radius: 0 6px 6px 0;
+}
+
+.dev-callout code {
+  background: rgba(0,0,0,0.06);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* ─── Endpoint cards ─────────────────────────────────────────────────────── */
+
+.dev-endpoint {
+  border: 1px solid var(--rule, #e5e5e5);
+  border-radius: 10px;
+  margin: var(--s3) 0;
+  overflow: hidden;
+}
+
+.dev-endpoint-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--cream, #f5f0e8);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--body);
+  font-size: 14px;
+  color: var(--charcoal);
+  transition: background 0.15s;
+}
+
+.dev-endpoint-header:hover {
+  background: #ede7d9;
+}
+
+.dev-endpoint-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.dev-endpoint-desc {
+  flex: 1;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.dev-chevron {
+  font-size: 10px;
+  color: var(--ink-faint, #999);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.dev-chevron.open {
+  transform: rotate(180deg);
+}
+
+.dev-method {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.dev-method-get { background: #2e7d32; }
+.dev-method-post { background: #1565c0; }
+.dev-method-put { background: #e65100; }
+.dev-method-patch { background: #e65100; }
+.dev-method-delete { background: #c62828; }
+
+.dev-path {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.dev-endpoint-body {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--rule, #e5e5e5);
+}
+
+.dev-endpoint-body h4 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 14px;
+  margin: var(--s3) 0 var(--s1);
+  color: var(--charcoal);
+}
+
+.dev-endpoint-body h4:first-child {
+  margin-top: 0;
+}
+
+.dev-schema-block {
+  margin-bottom: var(--s2);
+}
+
+/* ─── MCP tools grid ─────────────────────────────────────────────────────── */
+
+.dev-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin: var(--s3) 0;
+}
+
+.dev-tool-card {
+  border: 1px solid var(--rule, #e5e5e5);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--white);
+}
+
+.dev-tool-name {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+  background: var(--cream, #f5f0e8);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.dev-tool-card p {
+  font-size: 14px;
+  margin: 8px 0 0;
+  max-width: none;
+}
+
+.dev-tool-params {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-family: var(--body);
+}
+
+.dev-tool-params code {
+  background: var(--cream, #f5f0e8);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* ─── Error table ────────────────────────────────────────────────────────── */
+
+.dev-error-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--s3) 0;
+  font-family: var(--body);
+  font-size: 14px;
+}
+
+.dev-error-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--cream, #f5f0e8);
+  border-bottom: 2px solid var(--rule, #e5e5e5);
+  font-weight: 600;
+  color: var(--charcoal);
+  font-size: 13px;
+}
+
+.dev-error-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule, #e5e5e5);
+  color: var(--ink-soft);
+}
+
+.dev-error-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .dev-layout {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .dev-sidebar {
+    position: static;
+    flex: none;
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--rule, #e5e5e5);
+    margin-bottom: var(--s4);
+  }
+
+  .dev-sidebar-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .dev-sidebar-group {
+    width: 100%;
+    padding: 8px 8px 2px;
+  }
+
+  .dev-sidebar a {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  .dev-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dev-endpoint-header {
+    flex-wrap: wrap;
+  }
+
+  .dev-endpoint-desc {
+    width: 100%;
+    margin-top: 4px;
+  }
+}

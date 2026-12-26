@@ -1,0 +1,132 @@
+# UI registry — /login. Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# OAuth buttons live in _auth-components.yaml (OAuthButtons); logo in AuthLayout.
+route: /login
+page: Login
+source: frontend/src/pages/LoginPage.jsx
+
+elements:
+  - id: login-email-input
+    type: input
+    label: "Email"
+    component: native <input type=email>
+    source: frontend/src/pages/LoginPage.jsx:136
+    handler: setEmail(e.target.value)
+    calls: []
+    reads-state: [email]
+    states: [default, focus]
+    disabled-when: never
+    a11y: label "Email"; autoFocus; required
+    analytics: none
+    tests: []
+    critical: false
+    notes: Main login form (shown when no mfaToken).
+  - id: login-password-input
+    type: input
+    label: "Password"
+    component: native <input type=password>
+    source: frontend/src/pages/LoginPage.jsx:140
+    handler: setPassword(e.target.value)
+    calls: []
+    reads-state: [password]
+    states: [default, focus]
+    disabled-when: never
+    a11y: label "Password"; required
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: login-submit
+    type: button
+    label: "Sign in / Signing in…"
+    component: native <button type=submit> .auth-btn
+    source: frontend/src/pages/LoginPage.jsx:142
+    handler: handleSubmit -> login(email, password)
+    calls:
+      - POST /api/auth/login
+    reads-state: [loading]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: loading is true
+    a11y: label toggles "Sign in" -> "Signing in…"
+    analytics: none
+    tests: []
+    critical: true
+    notes: >
+      403 { code: email_not_verified } sets needsVerification (renders the resend CTA);
+      { mfa_required } swaps the form for the MFA code view.
+  - id: login-signup-link
+    type: link
+    label: "Sign up"
+    component: react-router <Link to="/signup">
+    source: frontend/src/pages/LoginPage.jsx:147
+    handler: navigate to /signup
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: inline footer link
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: login-resend-verification
+    type: button
+    label: "Resend verification email / Sending…"
+    component: native <button type=button> .auth-link-btn
+    source: frontend/src/pages/LoginPage.jsx:123
+    handler: handleResend -> api.resendVerificationEmail(needsVerification)
+    calls:
+      - POST /api/auth/resend-verification-email
+    reads-state: [needsVerification, resendState]
+    states: [default, hover, focus, loading, hidden]
+    disabled-when: resendState === 'sending'; hidden once resendState === 'sent'
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Only rendered inside the email_not_verified banner.
+  - id: login-mfa-code-input
+    type: input
+    label: "Authentication code"
+    component: native <input type=text maxLength=9>
+    source: frontend/src/pages/LoginPage.jsx:81
+    handler: setMfaCode(e.target.value)
+    calls: []
+    reads-state: [mfaCode]
+    states: [default, focus]
+    disabled-when: never
+    a11y: autoComplete one-time-code; autoFocus; placeholder "000000 or backup code"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Only rendered in the MFA step (mfaToken set).
+  - id: login-mfa-verify
+    type: button
+    label: "Verify / Verifying…"
+    component: native <button type=submit> .auth-btn
+    source: frontend/src/pages/LoginPage.jsx:92
+    handler: handleMfaSubmit -> mfaLogin(mfaToken, mfaCode)
+    calls:
+      - POST /api/auth/mfa/verify
+    reads-state: [loading]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: loading is true
+    a11y: label toggles "Verify" -> "Verifying…"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Completes login on success -> navigate /app/chat.
+  - id: login-mfa-back
+    type: button
+    label: "Back to login"
+    component: native <button> .auth-link-btn
+    source: frontend/src/pages/LoginPage.jsx:98
+    handler: clears mfaToken/mfaCode/error
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Returns from MFA step to the credential form.

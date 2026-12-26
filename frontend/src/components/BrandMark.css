@@ -1,0 +1,22 @@
+.brandmark-ring {
+  transform-origin: 200px 200px;
+}
+
+.brandmark-ring.orbiting {
+  animation: brandmark-orbit 6s linear infinite;
+}
+
+/* Slow ambient rotation — used for "council is active" presence,
+   visible enough to feel alive but slow enough not to distract. */
+.brandmark-ring.idling {
+  animation: brandmark-orbit 20s linear infinite;
+}
+
+@keyframes brandmark-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandmark-ring.orbiting,
+  .brandmark-ring.idling { animation: none; }
+}

@@ -1,0 +1,42 @@
+# LLM Fusion
+
+> Many minds. One considered answer. LLM Fusion is a multi-model AI deliberation platform: query 3-12 frontier LLMs in parallel, have them peer-review each other anonymously, and a designated chairman synthesises one answer with confidence scores and reasoning traces. OpenAI-compatible API.
+
+## How it works
+
+- Stage 1 — Each council member answers the question independently. No model sees the others.
+- Stage 2 — Each member anonymously ranks the other answers for accuracy and insight. Labels A/B/C/D prevent reputation effects.
+- Stage 3 — A designated chairman (never also a council member) synthesises one answer from the responses and the rankings, with confidence scores and per-model attribution.
+
+## Core pages
+
+- [Homepage](https://llmfusion.app/): What Counsel is and how it works.
+- [Benchmarks](https://llmfusion.app/benchmarks): Live scores for frontier models across Intelligence Index, GPQA Diamond, MATH-500, LiveCodeBench, MMLU-Pro, AIME 2025 — plus a Council Composite (the max score per suite across a user-selected council).
+- [Models](https://llmfusion.app/models): The frontier-model catalog and pre-built council presets (Reasoning, Code Review, Research, Cost-Aware). Councils hold up to 12 members plus 1 chairman.
+- [Confidence & Transparency](https://llmfusion.app/confidence): How council responses surface agreement %, per-model attribution, and reasoning traces.
+- [FAQ](https://llmfusion.app/faq): Credits, pricing, rollover, and billing questions answered.
+
+## Comparisons
+
+- [vs LLM Routers](https://llmfusion.app/vs-routers): Routing picks one voice; Counsel convenes the room. They solve different problems.
+- [vs Single-Model AI](https://llmfusion.app/vs-single-model): Why one perspective dressed up as an answer is not counsel.
+- [Use Cases](https://llmfusion.app/use-cases): Legal, financial, medical, and technical decisions where being wrong costs more than asking twice.
+
+## Trust
+
+- [Methodology](https://llmfusion.app/methodology): The research (MIT 2024 multi-agent debate paper, ensemble-learning parallel), the mechanism (anonymous peer review + designated chairman synthesis), and the Karpathy origin.
+
+## Pricing
+
+Pure pay-as-you-go — no subscriptions, no monthly fees. Everything runs on credits: $1 = 100 credits, at the same rate for everyone, and credits never expire — no monthly reset, no lock-in. New accounts start with 500 free credits. Credits are non-refundable.
+
+- **Pay-As-You-Go** — pay per query in credits. $5 minimum top-up (= 500 credits); packs of $5, $20, $50, $100 or any custom amount. Credits never expire.
+
+## Honesty policy
+
+We never fabricate benchmark numbers. Blank cells mean a lab has not published a score and no third-party benchmark has run them yet.
+
+## Build
+
+- [Sign up](https://llmfusion.app/signup): Create an account.
+- [Sign in](https://llmfusion.app/login): Existing account.

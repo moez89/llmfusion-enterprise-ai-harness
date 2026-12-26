@@ -1,0 +1,120 @@
+# UI registry — /app/councils/new and /app/councils/:id/edit (Council builder).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5. Model rows live in _council-components.yaml (ModelPicker).
+route: /app/councils/new, /app/councils/:id/edit
+page: Council builder
+source: frontend/src/pages/CouncilBuilderPage.jsx
+
+elements:
+  - id: council-builder-back
+    type: button
+    label: "← Back"
+    component: button.back-btn
+    source: frontend/src/pages/CouncilBuilderPage.jsx:86
+    handler: navigate('/app/councils')
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "← Back"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Returns to the councils list without saving.
+
+  - id: council-builder-name-input
+    type: input
+    label: "Council Name"
+    component: input.form-input
+    source: frontend/src/pages/CouncilBuilderPage.jsx:97
+    handler: setName(e.target.value)
+    calls: []
+    reads-state: [name]
+    states: [default, focus]
+    disabled-when: never
+    a11y: labeled "Council Name"; maxLength 100
+    analytics: none
+    tests: []
+    critical: false
+    notes: Required; save is gated on a non-empty name + members.
+
+  - id: council-builder-description-input
+    type: textarea
+    label: "Description (optional)"
+    component: textarea.form-input.form-textarea
+    source: frontend/src/pages/CouncilBuilderPage.jsx:107
+    handler: setDescription(e.target.value)
+    calls: []
+    reads-state: [description]
+    states: [default, focus]
+    disabled-when: never
+    a11y: labeled "Description (optional)"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Free-text description saved with the council.
+
+  - id: council-builder-selected-chip
+    type: button
+    label: "Selected member (click to remove)"
+    component: span.selected-chip (clickable)
+    source: frontend/src/pages/CouncilBuilderPage.jsx:133
+    handler: toggleMember(m)
+    calls: []
+    reads-state: [members]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable span (not native button); shows the model id
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-member (members.map); id on the template chip. Clicking removes the member.
+
+  - id: council-builder-save
+    type: button
+    label: "Save / Saving…"
+    component: button.save-btn
+    source: frontend/src/pages/CouncilBuilderPage.jsx:140
+    handler: handleSave()
+    calls:
+      - POST /api/councils        # create
+      - PUT /api/councils/{id}    # edit
+    reads-state: [name, members, chairman, saving]
+    states: [default, hover, disabled]
+    disabled-when: saving (also no-ops without a name/members)
+    a11y: label toggles to "Saving…"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Persists the council, then navigates back to the list.
+
+  - id: council-builder-tab-members
+    type: button
+    label: "Members tab"
+    component: button.picker-tab
+    source: frontend/src/pages/CouncilBuilderPage.jsx:148
+    handler: setTab('members')
+    calls: []
+    reads-state: [tab]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: tab; active carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: Switches the ModelPicker to member selection (multi).
+
+  - id: council-builder-tab-chairman
+    type: button
+    label: "Chairman tab"
+    component: button.picker-tab
+    source: frontend/src/pages/CouncilBuilderPage.jsx:151
+    handler: setTab('chairman')
+    calls: []
+    reads-state: [tab]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: tab; active carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: Switches the ModelPicker to chairman selection (single).

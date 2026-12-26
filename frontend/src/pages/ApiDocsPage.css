@@ -1,0 +1,273 @@
+.apidocs-page {
+  padding: 32px;
+  width: 100%;
+  overflow-y: auto;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: var(--body);
+  color: var(--charcoal);
+}
+
+.apidocs-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.apidocs-header-text h2 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.apidocs-header-text p {
+  margin: 0;
+  color: var(--mid-gray);
+  font-size: 14px;
+  max-width: 620px;
+  line-height: 1.55;
+}
+
+.apidocs-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.apidocs-download-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  padding: 10px 22px;
+}
+
+.apidocs-download-btn-alt {
+  background: var(--charcoal);
+}
+
+.apidocs-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 6px;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.apidocs-nav-item {
+  background: transparent;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mid-gray);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.apidocs-nav-item:hover {
+  color: var(--charcoal);
+  background: var(--cream);
+}
+
+.apidocs-nav-item.active {
+  background: var(--btn);
+  color: var(--white);
+}
+
+.apidocs-section {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+}
+
+.apidocs-section h3 {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.apidocs-section h4 {
+  margin: 22px 0 10px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.apidocs-section p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft, #444);
+}
+
+.apidocs-section code {
+  font-family: var(--mono, monospace);
+  font-size: 12.5px;
+  background: var(--cream);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.apidocs-code {
+  background: #1a1d24;
+  color: #e8e8e8;
+  padding: 14px 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: var(--mono, monospace);
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+.apidocs-code code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.apidocs-callout {
+  background: var(--cream);
+  border-left: 3px solid var(--orange);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+
+.apidocs-endpoint {
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.apidocs-endpoint-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--cream);
+  flex-wrap: wrap;
+}
+
+.apidocs-method {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  min-width: 50px;
+  text-align: center;
+}
+
+.apidocs-method-get { background: #4a90e2; }
+.apidocs-method-post { background: #4caf50; }
+.apidocs-method-put { background: #ff9800; }
+.apidocs-method-delete { background: #e53935; }
+
+.apidocs-path {
+  font-family: var(--mono, monospace);
+  font-size: 13px;
+  background: none;
+  padding: 0;
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.apidocs-endpoint-desc {
+  font-size: 13px;
+  color: var(--mid-gray);
+  flex: 1;
+}
+
+.apidocs-endpoint-body {
+  padding: 14px 16px;
+  background: var(--white);
+}
+
+.apidocs-endpoint-body p {
+  margin: 12px 0 6px;
+  font-size: 13px;
+}
+
+.apidocs-endpoint-body p:first-child {
+  margin-top: 0;
+}
+
+.apidocs-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.apidocs-tool-card {
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--cream);
+}
+
+.apidocs-tool-card code {
+  display: inline-block;
+  background: var(--white);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.apidocs-tool-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mid-gray);
+}
+
+.apidocs-error-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.apidocs-error-table th,
+.apidocs-error-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--hair);
+}
+
+.apidocs-error-table th {
+  background: var(--cream);
+  font-family: var(--display);
+  font-weight: 600;
+}
+
+.apidocs-error-table td code {
+  font-weight: 600;
+}

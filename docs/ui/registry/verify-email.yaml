@@ -1,0 +1,52 @@
+# UI registry — /verify-email. Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /verify-email
+page: Verify email (token confirmation + resend)
+source: frontend/src/pages/VerifyEmailPage.jsx
+
+elements:
+  - id: verify-email-resend-input
+    type: input
+    label: "Email"
+    component: native <input type=email>
+    source: frontend/src/pages/VerifyEmailPage.jsx:103
+    handler: setResendEmail(e.target.value)
+    calls: []
+    reads-state: [resendEmail]
+    states: [default, focus]
+    disabled-when: never
+    a11y: label "Email"; autoFocus; required
+    analytics: none
+    tests: []
+    critical: false
+    notes: Only rendered in the error state (missing/invalid/expired token).
+  - id: verify-email-resend-submit
+    type: button
+    label: "Send a new link / Sending…"
+    component: native <button type=submit> .auth-btn
+    source: frontend/src/pages/VerifyEmailPage.jsx:111
+    handler: handleResend -> api.resendVerificationEmail(resendEmail)
+    calls:
+      - POST /api/auth/resend-verification-email
+    reads-state: [resendState]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: resendState === 'sending'
+    a11y: label toggles "Send a new link" -> "Sending…"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Success swaps the form for a generic confirmation message.
+  - id: verify-email-login-link
+    type: link
+    label: "Back to sign in"
+    component: react-router <Link to="/login">
+    source: frontend/src/pages/VerifyEmailPage.jsx:118
+    handler: navigate to /login
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: footer link
+    analytics: none
+    tests: []
+    critical: false
+    notes: Token auto-verify runs in an effect (POST /api/auth/verify-email) — not a control.

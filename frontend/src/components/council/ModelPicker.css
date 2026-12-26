@@ -1,0 +1,125 @@
+.model-picker {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.picker-search {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.picker-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  font-family: var(--display);
+  font-size: 13px;
+  outline: none;
+  background: var(--cream);
+  color: var(--charcoal);
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.picker-search-input:focus {
+  border-color: var(--orange);
+  background: var(--white);
+}
+
+.picker-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.picker-empty {
+  padding: 24px;
+  text-align: center;
+  font-family: var(--body);
+  color: var(--mid-gray);
+  font-size: 14px;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--hair);
+  transition: background 0.1s;
+}
+
+.picker-item:hover:not(.disabled) { background: var(--cream); }
+.picker-item.selected { background: rgba(217,119,87,.05); }
+.picker-item.disabled { opacity: 0.4; cursor: not-allowed; }
+
+.picker-item-check {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: var(--light-gray);
+  color: var(--mid-gray);
+}
+
+.picker-item.selected .picker-item-check {
+  background: var(--btn);
+  color: var(--white);
+}
+
+.picker-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.picker-item-name {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--charcoal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.picker-item-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mid-gray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.picker-item-ctx {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mid-gray);
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.picker-item-excluded {
+  font-size: 11px;
+  color: #b35900;
+  background: #fff4e5;
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  font-weight: 500;
+}

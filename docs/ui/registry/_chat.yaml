@@ -1,0 +1,273 @@
+# UI registry — council chat (deliberation) surface.
+# One entry per interactive element; keyed by data-testid (join key: code <-> this file <-> tests).
+# Schema + rules: docs/DOCUMENTATION-STANDARD.md §5. Validated by scripts/ui-registry-check.mjs.
+# Spans several components (ChatInterface + CouncilSelector + Chairman* + Stage1/2/3); each
+# element's own `source:` names its file. CouncilProgress.jsx and ChairmanClarification.jsx
+# expose no interactive controls, so they contribute no ids.
+route: /app/chat
+page: Council chat (3-stage deliberation surface)
+source: frontend/src/components/ChatInterface.jsx
+flow: docs/architecture.md#key-flows (3-stage council deliberation)
+
+elements:
+  - id: chat-composer-input
+    type: textarea
+    label: "Ask your question…"
+    component: native <textarea> .message-input (3 rows)
+    source: frontend/src/components/ChatInterface.jsx:523
+    handler: setInput(e.target.value); Enter without Shift -> handleSubmit()
+    calls: []
+    reads-state: [input, isLoading]
+    states: [default, focus, disabled]
+    disabled-when: isLoading is true
+    a11y: placeholder documents Enter=send / Shift+Enter=newline
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary composer input; send is additionally gated on trimmed input and attaching.
+
+  - id: chat-send
+    type: button
+    label: "Send"
+    component: native <button type="submit"> .send-button
+    source: frontend/src/components/ChatInterface.jsx:587
+    handler: form onSubmit -> handleSubmit()
+    calls:
+      - onSendMessage(content, {imageDataUrls, attachmentIds, reasoningHigh, effortHigh})
+    reads-state: [input, isLoading, attaching]
+    states: [default, hover, focus, disabled]
+    disabled-when: trimmed input is empty, or isLoading, or attaching
+    a11y: text label "Send"
+    analytics: none
+    tests: []
+    critical: true
+    notes: buildSendArgs() splices inline attachments and forwards persisted attachment ids + effort toggles.
+
+  - id: chat-attach
+    type: button
+    label: "Attach file (📎)"
+    component: native <button> .attach-button (icon-only)
+    source: frontend/src/components/ChatInterface.jsx:576
+    handler: handleAttachClick() -> clicks chat-file-input
+    calls: []
+    reads-state: [isLoading, attaching]
+    states: [default, hover, focus, disabled]
+    disabled-when: isLoading or attaching
+    a11y: aria-label "Attach file" (icon-only); title lists accepted file types
+    analytics: none
+    tests: []
+    critical: false
+    notes: Proxies a click to the hidden chat-file-input.
+
+  - id: chat-file-input
+    type: input
+    label: "File picker (hidden)"
+    component: native <input type="file"> (display:none)
+    source: frontend/src/components/ChatInterface.jsx:567
+    handler: handleFileChange(e) -> api.uploadAttachment(f) per file
+    calls:
+      - api.uploadAttachment(file)   # POST attachment; returns {id|inline shape}
+    reads-state: []
+    states: [default]
+    disabled-when: never (visually hidden; opened via chat-attach)
+    a11y: hidden input; the visible trigger chat-attach carries the aria-label
+    analytics: none
+    tests: []
+    critical: false
+    notes: accept = pdf/md/txt/csv/json/yaml/html/xml/log + png/jpg/webp/gif; multiple; value reset after pick so the same file can be re-selected.
+
+  - id: chat-attachment-remove
+    type: button
+    label: "Remove {filename} (×)"
+    component: native <button> .attachment-remove (icon-only)
+    source: frontend/src/components/ChatInterface.jsx:508
+    handler: removeAttachment(i)
+    calls:
+      - api.deleteAttachment(att.id)   # best-effort soft-delete for persisted attachments
+    reads-state: [attachments, isLoading]
+    states: [default, hover, focus, disabled]
+    disabled-when: isLoading
+    a11y: aria-label `Remove ${a.filename}`
+    analytics: none
+    tests: []
+    critical: false
+    notes: Rendered once per staged attachment; id on the template element (documented once).
+
+  - id: chat-reasoning-toggle
+    type: button
+    label: "🧠 Reasoning high"
+    component: native <button> .effort-toggle (aria-pressed toggle)
+    source: frontend/src/components/ChatInterface.jsx:534
+    handler: toggleEffort('reasoningHigh')
+    calls: []
+    reads-state: [effortToggles.reasoningHigh, councilAllModels, reasoningAffected]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: aria-pressed reflects on/off; title explains which council models flip
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-conversation, persisted to localStorage (llm-fusion:effort-toggles). Flips extended-thinking family to high on the next send; badge shows affected/total.
+
+  - id: chat-effort-toggle
+    type: button
+    label: "⚡ Effort high"
+    component: native <button> .effort-toggle (aria-pressed toggle)
+    source: frontend/src/components/ChatInterface.jsx:547
+    handler: toggleEffort('effortHigh')
+    calls: []
+    reads-state: [effortToggles.effortHigh, councilAllModels, effortAffected]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: aria-pressed reflects on/off; title explains which council models flip
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-conversation, persisted to localStorage. Flips effort-dial family (openai//x-ai/) to effort=high on the next send; badge shows affected/total.
+
+  - id: chat-export
+    type: button
+    label: "Download .md / Exporting…"
+    component: native <button> .chat-toolbar-btn
+    source: frontend/src/components/ChatInterface.jsx:277
+    handler: handleExport()
+    calls:
+      - api.exportConversation(conversation.id)   # downloads the Markdown transcript
+    reads-state: [conversation.id, exporting, isLoading, messages]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: exporting is true (toolbar itself hidden unless canExport)
+    a11y: label toggles "Download .md" -> "Exporting…"; title "Download this conversation as Markdown"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Toolbar renders only when canExport (persisted conversation, not loading, has a stage3 assistant turn).
+
+  - id: chat-recharge-link
+    type: link
+    label: "Recharge your balance"
+    component: native <a href="/app/billing">
+    source: frontend/src/components/ChatInterface.jsx:454
+    handler: navigation (href="/app/billing")
+    calls: []
+    reads-state: [msg.status, msg.errorKind]
+    states: [default, hover, focus]
+    disabled-when: rendered only on a failed turn with errorKind === 'credits'
+    a11y: inline text link inside the credits-error line
+    analytics: none
+    tests: []
+    critical: false
+    notes: Recovery CTA shown per failed-credits assistant turn; id on the template element (documented once).
+
+  - id: council-selector-card
+    type: button
+    label: "Select council (name)"
+    component: native <button role="option"> .cs-card
+    source: frontend/src/components/CouncilSelector.jsx:70
+    handler: onSelect(c.id)
+    calls: []
+    reads-state: [councils, activeCouncilId]
+    states: [default, hover, focus, active]
+    disabled-when: only shown in expanded (non-collapsed) mode with >=1 council
+    a11y: role="option" within a role="listbox"; aria-selected marks the active council
+    analytics: none
+    tests: []
+    critical: false
+    notes: One card per council in the swipe carousel; id on the template element (documented once). Hidden when collapsed and when there are no councils.
+
+  - id: chairman-followup-expand
+    type: button
+    label: "Want a deeper take from the full council?"
+    component: native <button> .rerun-chip
+    source: frontend/src/components/ChairmanFollowup.jsx:69
+    handler: setExpanded(true)
+    calls: []
+    reads-state: [expanded, suggestsCouncilRerun, escalationAccepted]
+    states: [default, hover, focus]
+    disabled-when: shown only while showAffordance (rerun suggested, not yet decided) and collapsed
+    a11y: aria-expanded="false"; expands the rerun panel
+    analytics: none
+    tests: []
+    critical: false
+    notes: Progressive disclosure — reveals rationale, rewritten question, and the accept/decline actions.
+
+  - id: chairman-followup-accept
+    type: button
+    label: "Ask the council / Asking the council…"
+    component: native <button> .rerun-btn-primary
+    source: frontend/src/components/ChairmanFollowup.jsx:95
+    handler: handleAccept() -> onCouncilRerun({ accepted: true })
+    calls:
+      - onCouncilRerun(messageId, rewrittenQuestion, true)   # escalates to a council rerun
+    reads-state: [busy, rerunInFlight]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: busy or rerunInFlight
+    a11y: label toggles to "Asking the council…" while in flight
+    analytics: none
+    tests: []
+    critical: true
+    notes: Escalates the chairman's follow-up to a full council rerun using the rewritten question.
+
+  - id: chairman-followup-decline
+    type: button
+    label: "Not now"
+    component: native <button> .rerun-btn-link
+    source: frontend/src/components/ChairmanFollowup.jsx:104
+    handler: handleDecline() -> onCouncilRerun({ accepted: false })
+    calls:
+      - onCouncilRerun(messageId, rewrittenQuestion, false)   # records the decline
+    reads-state: [busy, rerunInFlight]
+    states: [default, hover, focus, disabled]
+    disabled-when: busy or rerunInFlight
+    a11y: secondary text-style action beside the primary
+    analytics: none
+    tests: []
+    critical: false
+    notes: Dismisses the rerun offer; the card collapses to "Stayed with this answer."
+
+  - id: stage1-tab
+    type: button
+    label: "Model response tab (short model name)"
+    component: native <button> .tab
+    source: frontend/src/components/Stage1.jsx:26
+    handler: setActiveTab(index)
+    calls: []
+    reads-state: [responses, activeTab]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label is the short model id; active tab carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: One tab per model response (Stage 1); id on the template element (documented once).
+
+  - id: stage2-tab
+    type: button
+    label: "Peer-evaluation tab (short model name)"
+    component: native <button> .tab
+    source: frontend/src/components/Stage2.jsx:43
+    handler: setActiveTab(index)
+    calls: []
+    reads-state: [rankings, activeTab]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label is the evaluating model's short id; active tab carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: One tab per evaluating model (Stage 2 raw evaluations); id on the template element. Aggregate list below is display-only.
+
+  - id: stage3-download
+    type: button
+    label: "Download (.md)"
+    component: native <button> .cr-btn.cr-btn-primary.stage3-download-btn
+    source: frontend/src/components/Stage3.jsx:22
+    handler: onDownload()
+    calls: []
+    reads-state: [onDownload]
+    states: [default, hover, focus]
+    disabled-when: rendered only when an onDownload prop is supplied
+    a11y: text label "Download (.md)"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Optional export affordance internal to Stage3. The chat surface mounts Stage3 WITHOUT onDownload, so it is dormant in-app but present in source. Tagged for parity.

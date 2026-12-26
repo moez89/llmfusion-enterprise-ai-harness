@@ -1,0 +1,59 @@
+.migration-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--gold) 12%, var(--white)),
+    color-mix(in srgb, var(--orange) 8%, var(--white))
+  );
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  z-index: 1000;
+}
+
+.migration-banner-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.migration-banner-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.migration-banner-text strong {
+  color: var(--charcoal);
+}
+
+.migration-banner-link {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.migration-banner-link:hover {
+  filter: brightness(0.85);
+}
+
+.migration-banner-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--mid-gray);
+  font-size: 14px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.migration-banner-close:hover {
+  color: var(--charcoal);
+}
+
+@media (max-width: 768px) {
+  .migration-banner { padding: 8px 16px; gap: 8px; }
+  .migration-banner-text { font-size: 12px; }
+  .migration-banner-icon { font-size: 14px; }
+}

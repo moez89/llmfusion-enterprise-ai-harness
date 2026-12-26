@@ -1,0 +1,47 @@
+.stage3 {
+  background: rgba(201,162,39,.04);
+  border-color: rgba(201,162,39,.28);
+}
+
+.stage3-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.stage3-header .stage-title {
+  margin: 0;
+}
+
+.stage3-download-btn {
+  font-size: 13px;
+  padding: 8px 20px;
+  min-width: auto;
+}
+
+.final-response {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(201,162,39,.22);
+}
+
+.chairman-label {
+  color: var(--gold);
+  font-size: 11px;
+  font-family: var(--mono);
+  margin-bottom: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.final-text {
+  color: var(--ink-soft);
+  line-height: 1.75;
+  font-family: var(--body);
+  font-size: 15px;
+}

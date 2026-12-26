@@ -1,0 +1,71 @@
+.oauth-section {
+  margin-bottom: 4px;
+}
+
+.oauth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.15s, box-shadow 0.15s;
+}
+
+.oauth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.oauth-google {
+  background: var(--white);
+  color: var(--charcoal);
+  border: 1px solid var(--hair);
+}
+
+.oauth-google:hover:not(:disabled) {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.oauth-github {
+  background: #24292f;
+  color: #fff;
+  border: 1px solid #24292f;
+}
+
+.oauth-github:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.oauth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+
+.oauth-divider::before,
+.oauth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--hair);
+}
+
+.oauth-divider span {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--mid-gray);
+  text-transform: lowercase;
+}

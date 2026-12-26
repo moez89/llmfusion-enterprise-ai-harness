@@ -1,0 +1,108 @@
+# UI registry — one entry per interactive element on this route.
+# Keyed by data-testid (the join key between code, this file, and tests).
+# Schema + rules: docs/DOCUMENTATION-STANDARD.md §5. Validated by
+# scripts/ui-registry-check.mjs. This file is the worked EXAMPLE for the repo.
+route: /app/fusion
+page: Fusion (enterprise anonymized chat)
+source: frontend/src/pages/FusionPage.jsx
+flow: docs/architecture.md#key-flows (Fusion anonymized chat)
+
+elements:
+  - id: fusion-model-select
+    type: select
+    label: "Model picker"
+    component: native <select> (see docs/ui/components.md control conventions)
+    source: frontend/src/pages/FusionPage.jsx:145
+    handler: setModel(e.target.value)
+    calls: []
+    reads-state: [models, model]
+    states: [default, focus]
+    disabled-when: never (defaults to "direct" when the model list is empty)
+    a11y: native select; keyboard-operable
+    analytics: none
+    tests: []
+    critical: false
+    notes: Options come from api.fusionModels(); falls back to ["direct"].
+
+  - id: fusion-new-chat
+    type: button
+    label: "New chat"
+    component: native <button> .fusion-new
+    source: frontend/src/pages/FusionPage.jsx:150
+    handler: newChat()
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "New chat"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clears activeId + messages; does not delete history.
+
+  - id: fusion-history-item
+    type: button
+    label: "Open a saved chat (title text)"
+    component: native <button> .fusion-hist
+    source: frontend/src/pages/FusionPage.jsx:159
+    handler: openChat(h.id)
+    calls: []
+    reads-state: [history, activeId]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: title attribute carries the full (untruncated) chat title
+    analytics: none
+    tests: ["src/pages/FusionPage.test.jsx :: reopens a stored conversation from the sidebar"]
+    critical: false
+    notes: Rendered once per stored chat; id sits on the template element (documented once).
+
+  - id: fusion-clear-history
+    type: button
+    label: "Clear history"
+    component: native <button> .fusion-clear
+    source: frontend/src/pages/FusionPage.jsx:168
+    handler: clearAll()
+    calls: []
+    reads-state: [history]
+    states: [default, hover, focus]
+    disabled-when: hidden entirely when history is empty
+    a11y: text label "Clear history"
+    analytics: none
+    tests: []
+    critical: false
+    notes: window.confirm() gate; removes the fusion_history_v1 localStorage key.
+
+  - id: fusion-composer-input
+    type: textarea
+    label: "Message Fusion…"
+    component: native <textarea> (3 rows)
+    source: frontend/src/pages/FusionPage.jsx:199
+    handler: setInput(e.target.value); Enter (no shift) triggers send()
+    calls: []
+    reads-state: [input, busy]
+    states: [default, focus]
+    disabled-when: never (send is gated instead)
+    a11y: placeholder "Message Fusion…"; Enter submits, Shift+Enter newline
+    analytics: none
+    tests: ["src/pages/FusionPage.test.jsx :: sends a message, streams the reply, and persists history"]
+    critical: false
+    notes: PII in the text is tokenized server-side before any model sees it.
+
+  - id: fusion-send
+    type: button
+    label: "Send / Thinking…"
+    component: native <button>
+    source: frontend/src/pages/FusionPage.jsx:208
+    handler: send()
+    calls:
+      - POST /api/fusion/chat   # streamed via api.fusionChat()
+    reads-state: [input, busy]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: busy is true, or the trimmed input is empty
+    a11y: label toggles "Send" -> "Thinking…" while streaming
+    analytics: none
+    tests: ["src/pages/FusionPage.test.jsx :: shows an error banner when the request fails"]
+    critical: true
+    notes: >
+      On a 401 that survives a token refresh, api.fusionChat dispatches
+      lc:session-expired -> redirect to /login (see ADR in PROJECT_MEMORY / PR #135).

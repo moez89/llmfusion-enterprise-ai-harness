@@ -1,0 +1,373 @@
+# UI registry — shared marketing chrome (topbar + footer).
+# Rendered by every marketing/legal page that wraps <MarketingChrome> (all
+# routes EXCEPT the landing page, which carries its own chrome). Scope `marketing-`.
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: (all marketing routes — header/footer)
+page: MarketingChrome (shared topbar + footer)
+source: frontend/src/components/MarketingChrome.jsx
+
+elements:
+  - id: marketing-logo-home
+    type: link
+    label: "LLM Fusion (logo → home)"
+    component: native <a href="/"> .mc-logo-link (BrandMark + wordmark)
+    source: frontend/src/components/MarketingChrome.jsx:60
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "LLM Fusion"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/".
+  - id: marketing-topnav-link
+    type: link
+    label: "Top-nav link (per-item)"
+    component: native <a> inside .mc-topnav (NAV.map template)
+    source: frontend/src/components/MarketingChrome.jsx:65
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label per NAV item
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per NAV entry (id on template element). NAV = How it works, Benchmarks, Models, Confidence, Use cases, Methodology, Developers, FAQ.
+  - id: marketing-signin
+    type: button
+    label: "Sign in"
+    component: native <button> .mc-btn-ghost
+    source: frontend/src/components/MarketingChrome.jsx:68
+    handler: navigate('/login')
+    calls:
+      - client-route → /login
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: hidden when a user is logged in
+    a11y: text label "Sign in"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Only rendered when logged out.
+  - id: marketing-cta-primary
+    type: button
+    label: "Get API Key / Open dashboard"
+    component: native <button> .mc-btn-primary
+    source: frontend/src/components/MarketingChrome.jsx:69
+    handler: goPrimary -> goCta('apikey', 'chrome-topbar')
+    calls:
+      - client-route → /signup?ref=chrome-topbar (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key" -> "Open dashboard"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary topbar CTA.
+  - id: marketing-menu-toggle
+    type: button
+    label: "Open/close mobile menu"
+    component: native <button> .mc-menu-toggle (hamburger/X icon)
+    source: frontend/src/components/MarketingChrome.jsx:71
+    handler: setMenuOpen(o => !o)
+    calls: []
+    reads-state: [menuOpen]
+    states: [default, hover, focus, active]
+    disabled-when: never (shown on narrow viewports)
+    a11y: aria-label toggles "Open menu"/"Close menu"; aria-expanded=menuOpen
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: marketing-mobile-nav-link
+    type: link
+    label: "Mobile-menu nav link (per-item)"
+    component: native <a> inside .mc-mobile-menu (NAV.map template)
+    source: frontend/src/components/MarketingChrome.jsx:89
+    handler: onClick setMenuOpen(false) + native href navigation
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label per NAV item
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per NAV entry (id on template element); closes the menu on click.
+  - id: marketing-mobile-signin
+    type: button
+    label: "Sign in (mobile)"
+    component: native <button> .mc-btn-ghost inside .mc-mobile-menu-actions
+    source: frontend/src/components/MarketingChrome.jsx:92
+    handler: setMenuOpen(false) + navigate('/login')
+    calls:
+      - client-route → /login
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: hidden when a user is logged in
+    a11y: text label "Sign in"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Only rendered when logged out.
+  - id: marketing-mobile-cta-primary
+    type: button
+    label: "Get API Key / Open dashboard (mobile)"
+    component: native <button> .mc-btn-primary inside .mc-mobile-menu-actions
+    source: frontend/src/components/MarketingChrome.jsx:93
+    handler: setMenuOpen(false) + goPrimary -> goCta('apikey', 'chrome-topbar')
+    calls:
+      - client-route → /signup?ref=chrome-topbar (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key" -> "Open dashboard"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Mobile mirror of marketing-cta-primary.
+  - id: marketing-footer-how
+    type: link
+    label: "Footer → How it works"
+    component: native <a> in footer "Product" column
+    source: frontend/src/components/MarketingChrome.jsx:111
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "How it works"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/#how-it-works".
+  - id: marketing-footer-benchmarks
+    type: link
+    label: "Footer → Benchmarks"
+    component: native <a> in footer "Product" column
+    source: frontend/src/components/MarketingChrome.jsx:112
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Benchmarks"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/benchmarks".
+  - id: marketing-footer-models
+    type: link
+    label: "Footer → Models"
+    component: native <a> in footer "Product" column
+    source: frontend/src/components/MarketingChrome.jsx:113
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Models"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/models".
+  - id: marketing-footer-confidence
+    type: link
+    label: "Footer → Confidence"
+    component: native <a> in footer "Product" column
+    source: frontend/src/components/MarketingChrome.jsx:114
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Confidence"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/confidence".
+  - id: marketing-footer-faq
+    type: link
+    label: "Footer → FAQ"
+    component: native <a> in footer "Product" column
+    source: frontend/src/components/MarketingChrome.jsx:115
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "FAQ"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/faq".
+  - id: marketing-footer-vs-routers
+    type: link
+    label: "Footer → vs. LLM Routers"
+    component: native <a> in footer "Compare" column
+    source: frontend/src/components/MarketingChrome.jsx:119
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "vs. LLM Routers"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/vs-routers".
+  - id: marketing-footer-vs-single-model
+    type: link
+    label: "Footer → vs. Single-Model AI"
+    component: native <a> in footer "Compare" column
+    source: frontend/src/components/MarketingChrome.jsx:120
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "vs. Single-Model AI"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/vs-single-model".
+  - id: marketing-footer-use-cases
+    type: link
+    label: "Footer → Use cases"
+    component: native <a> in footer "Compare" column
+    source: frontend/src/components/MarketingChrome.jsx:121
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Use cases"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/use-cases".
+  - id: marketing-footer-methodology
+    type: link
+    label: "Footer → Methodology"
+    component: native <a> in footer "Compare" column
+    source: frontend/src/components/MarketingChrome.jsx:122
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Methodology"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/methodology".
+  - id: marketing-footer-developers
+    type: link
+    label: "Footer → API Reference"
+    component: native <a> in footer "Developers" column
+    source: frontend/src/components/MarketingChrome.jsx:126
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "API Reference"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/developers".
+  - id: marketing-footer-mcp
+    type: link
+    label: "Footer → MCP Integration"
+    component: native <a> in footer "Developers" column
+    source: frontend/src/components/MarketingChrome.jsx:127
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "MCP Integration"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/developers#mcp".
+  - id: marketing-footer-api-keys
+    type: link
+    label: "Footer → API Keys"
+    component: native <a> in footer "Developers" column
+    source: frontend/src/components/MarketingChrome.jsx:128
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "API Keys"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/app/settings" (behind auth).
+  - id: marketing-footer-signup
+    type: link
+    label: "Footer → Sign up"
+    component: native <a> in footer "Account" column
+    source: frontend/src/components/MarketingChrome.jsx:132
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Sign up"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/signup".
+  - id: marketing-footer-login
+    type: link
+    label: "Footer → Sign in"
+    component: native <a> in footer "Account" column
+    source: frontend/src/components/MarketingChrome.jsx:133
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Sign in"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/login".
+  - id: marketing-footer-billing
+    type: link
+    label: "Footer → Billing"
+    component: native <a> in footer "Account" column
+    source: frontend/src/components/MarketingChrome.jsx:134
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Billing"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/app/billing" (behind auth).
+  - id: marketing-footer-settings
+    type: link
+    label: "Footer → Settings"
+    component: native <a> in footer "Account" column
+    source: frontend/src/components/MarketingChrome.jsx:135
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Settings"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/app/settings" (behind auth).

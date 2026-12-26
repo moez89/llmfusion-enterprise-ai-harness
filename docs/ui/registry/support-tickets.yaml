@@ -1,0 +1,240 @@
+# UI registry — /app/support/tickets (Support tickets, admin). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /app/support/tickets
+page: Support tickets (admin)
+source: frontend/src/pages/SupportTicketsPage.jsx
+
+elements:
+  - id: support-tickets-category-filter
+    type: select
+    label: "Category filter (top bar)"
+    component: native <select>
+    source: frontend/src/pages/SupportTicketsPage.jsx:111
+    handler: setFilterCategory(e.target.value)
+    calls:
+      - GET /api/support/tickets
+      - GET /api/support/tickets/counts
+    reads-state: [filterCategory]
+    states: [default, focus]
+    disabled-when: never
+    a11y: first option "All categories"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Reloads the list + counts on change.
+
+  - id: support-tickets-refresh
+    type: button
+    label: "Refresh"
+    component: native <button>
+    source: frontend/src/pages/SupportTicketsPage.jsx:115
+    handler: load()
+    calls:
+      - GET /api/support/tickets
+      - GET /api/support/tickets/counts
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "Refresh"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Reloads tickets + counts.
+
+  - id: support-tickets-status-chip-all
+    type: button
+    label: "All (count)"
+    component: button.stp-chip
+    source: frontend/src/pages/SupportTicketsPage.jsx:122
+    handler: setFilterStatus('')
+    calls:
+      - GET /api/support/tickets
+      - GET /api/support/tickets/counts
+    reads-state: [filterStatus, totalCount]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: "All" + live count
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clears the status filter.
+
+  - id: support-tickets-status-chip
+    type: button
+    label: "Status chip (open/awaiting_human/…)"
+    component: button.stp-chip
+    source: frontend/src/pages/SupportTicketsPage.jsx:131
+    handler: setFilterStatus(s)
+    calls:
+      - GET /api/support/tickets
+      - GET /api/support/tickets/counts
+    reads-state: [filterStatus, counts]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: status label + live count; active carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-status (STATUSES.map); id on the template chip.
+
+  - id: support-tickets-sort-status
+    type: menu-item
+    label: "Sort by Status"
+    component: th.stp-sortable (clickable)
+    source: frontend/src/pages/SupportTicketsPage.jsx:151
+    handler: toggleSort('status')
+    calls: []
+    reads-state: [sort]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable th (not keyboard-focusable); arrow indicates sort dir
+    analytics: none
+    tests: []
+    critical: false
+    notes: Column sort toggle.
+
+  - id: support-tickets-sort-category
+    type: menu-item
+    label: "Sort by Category"
+    component: th.stp-sortable (clickable)
+    source: frontend/src/pages/SupportTicketsPage.jsx:152
+    handler: toggleSort('category')
+    calls: []
+    reads-state: [sort]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable th; arrow indicates sort dir
+    analytics: none
+    tests: []
+    critical: false
+    notes: Column sort toggle.
+
+  - id: support-tickets-sort-priority
+    type: menu-item
+    label: "Sort by Priority"
+    component: th.stp-sortable (clickable)
+    source: frontend/src/pages/SupportTicketsPage.jsx:153
+    handler: toggleSort('priority')
+    calls: []
+    reads-state: [sort]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable th; arrow indicates sort dir
+    analytics: none
+    tests: []
+    critical: false
+    notes: Column sort toggle.
+
+  - id: support-tickets-sort-title
+    type: menu-item
+    label: "Sort by Title"
+    component: th.stp-sortable (clickable)
+    source: frontend/src/pages/SupportTicketsPage.jsx:154
+    handler: toggleSort('title')
+    calls: []
+    reads-state: [sort]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable th; arrow indicates sort dir
+    analytics: none
+    tests: []
+    critical: false
+    notes: Column sort toggle.
+
+  - id: support-tickets-sort-updated
+    type: menu-item
+    label: "Sort by Updated"
+    component: th.stp-sortable (clickable)
+    source: frontend/src/pages/SupportTicketsPage.jsx:155
+    handler: toggleSort('updated_at')
+    calls: []
+    reads-state: [sort]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable th; arrow indicates sort dir
+    analytics: none
+    tests: []
+    critical: false
+    notes: Column sort toggle (default newest-first).
+
+  - id: support-tickets-view
+    type: button
+    label: "View"
+    component: native <button>
+    source: frontend/src/pages/SupportTicketsPage.jsx:168
+    handler: openDrawer(t)
+    calls: []
+    reads-state: [sortedTickets]
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "View"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-ticket (sortedTickets.map); id on the template button. Opens the detail drawer.
+
+  - id: support-tickets-drawer-close
+    type: button
+    label: "Close drawer (×)"
+    component: native <button>
+    source: frontend/src/pages/SupportTicketsPage.jsx:187
+    handler: setSelected(null)
+    calls: []
+    reads-state: [selected]
+    states: [default, hover]
+    disabled-when: rendered only while the drawer is open
+    a11y: aria-label "Close"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Closes the ticket detail drawer.
+
+  - id: support-tickets-status-btn
+    type: button
+    label: "Set status (drawer)"
+    component: button.stp-status-btn
+    source: frontend/src/pages/SupportTicketsPage.jsx:197
+    handler: applyUpdate(selected.id, { status: s })
+    calls:
+      - POST /api/support/tickets/{id}
+    reads-state: [selected.status, updating]
+    states: [default, hover, active, disabled]
+    disabled-when: updating, or already that status
+    a11y: status label; active carries .active
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-status (STATUSES.map); id on the template button. Updates the ticket status.
+
+  - id: support-tickets-priority-select
+    type: select
+    label: "Priority (drawer)"
+    component: select#stp-priority
+    source: frontend/src/pages/SupportTicketsPage.jsx:211
+    handler: applyUpdate(selected.id, { priority })
+    calls:
+      - POST /api/support/tickets/{id}
+    reads-state: [selected.priority, updating]
+    states: [default, focus, disabled]
+    disabled-when: updating
+    a11y: labeled "Priority"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Updates the ticket priority.
+
+  - id: support-tickets-drawer-category-select
+    type: select
+    label: "Category (drawer)"
+    component: select#stp-category
+    source: frontend/src/pages/SupportTicketsPage.jsx:223
+    handler: applyUpdate(selected.id, { category })
+    calls:
+      - POST /api/support/tickets/{id}
+    reads-state: [selected.category, updating]
+    states: [default, focus, disabled]
+    disabled-when: updating
+    a11y: labeled "Category"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Updates the ticket category (distinct from the top-bar category filter).

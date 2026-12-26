@@ -1,0 +1,100 @@
+# UI registry — /confidence. Scope `confidence-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /confidence
+page: Confidence (how confidence scores work)
+source: frontend/src/pages/ConfidencePage.jsx
+
+elements:
+  - id: confidence-hero-cta
+    type: button
+    label: "Hero CTA (Get API Key / run a query)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/ConfidencePage.jsx:67
+    handler: goCta('query', 'confidence-hero')
+    calls:
+      - client-route → /signup?ref=confidence-hero (logged out) or /app/chat (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: hero CTA label
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary hero CTA.
+  - id: confidence-hero-demo-link
+    type: link
+    label: "Try the demo"
+    component: native <a href="#demo"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/ConfidencePage.jsx:70
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Try the demo"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #demo.
+  - id: confidence-trace-toggle
+    type: accordion-toggle
+    label: "Reasoning trace disclosure"
+    component: native <summary> inside <details> (anatomy section)
+    source: frontend/src/pages/ConfidencePage.jsx:97
+    handler: native <details> toggle
+    calls: []
+    reads-state: []
+    states: [default, hover, focus, open]
+    disabled-when: never
+    a11y: <summary> toggles the reasoning-trace disclosure
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: confidence-demo-tab
+    type: tab
+    label: "Demo query tab (per-item)"
+    component: native <button> .cf-demo-tab (DEMO_QUERIES.map template)
+    source: frontend/src/pages/ConfidencePage.jsx:154
+    handler: setActive(i)
+    calls: []
+    reads-state: [active]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label per demo query
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per DEMO_QUERIES item (id on template element); active tab has .on.
+  - id: confidence-band-cta
+    type: button
+    label: "Band CTA (Get API Key / Open dashboard)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/ConfidencePage.jsx:186
+    handler: goCta('apikey', 'confidence-band')
+    calls:
+      - client-route → /signup?ref=confidence-band (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key →" -> "Open dashboard →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Closing-band CTA.
+  - id: confidence-band-methodology
+    type: link
+    label: "Read the methodology"
+    component: native <a href="/methodology"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/ConfidencePage.jsx:187
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Read the methodology"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/methodology".

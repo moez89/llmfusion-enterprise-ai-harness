@@ -1,0 +1,100 @@
+# UI registry — /console/admin (Owner platform overview). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# Live data comes from the Cloudflare Worker over the REAL stores (OrgStore +
+# AuditChain Durable Objects) — unlike /app/fusion-admin, which still reads the
+# frozen pre-cutover Postgres on Railway. Access: billing-session token whose
+# email is in the ADMIN_EMAILS Worker secret, or a deployment-key caller.
+# Privacy invariant: the payload NEVER contains vault originals or
+# original↔token mappings — entity types + counts only.
+route: /console/admin
+page: Owner — platform overview (users / orgs / members / credits / audit chain)
+source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+
+elements:
+  - id: console-nav-admin
+    type: button
+    label: "Owner"
+    component: console nav button (rendered only for org admins)
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx
+    handler: navigate("admin")
+    reads-state: [page, admin]
+    states: [default, active, hidden-for-non-admins]
+    a11y: text "Owner"
+    tests: []
+    notes: Opens /console/admin; non-allowlisted emails see a 403 notice, not data.
+
+  - id: owner-loading
+    type: text
+    label: "Loading platform overview…"
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+    a11y: plain text
+    tests: []
+
+  - id: owner-error
+    type: alert
+    label: "Owner access error (403 / load failure)"
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+    states: [role=alert]
+    tests: []
+
+  - id: owner-stats
+    type: grid
+    label: "Stat cards — Users / Organisations / Credits held / Audit chain"
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+    calls:
+      - GET /v1/admin/overview
+    reads-state: [overview]
+    a11y: labelled card headings
+    tests: [deploy/fusion/cloudflare/test/admin-overview.test.ts]
+    notes: Audit-chain card shows validity + rows verified by full hash recompute.
+
+  - id: owner-orgs-card
+    type: table
+    label: "Organisations — plan, mode, members, balance, spend, queries, last activity"
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+    handler: row click expands member list with roles
+    calls:
+      - GET /v1/admin/overview
+    a11y: standard table
+    tests: []
+    critical: false
+    notes: Member roles come from org_members (admin/member) in the OrgStore DO.
+
+  - id: owner-privacy-note
+    type: text
+    label: "Entity types and counts only — never originals or token mappings"
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+    a11y: plain text
+    tests: []
+    critical: true
+    notes: The privacy invariant statement rendered above the activity table.
+
+  - id: owner-audit-card
+    type: table
+    label: "Recent anonymisation activity — time · org · model · direction · entities masked"
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+    calls:
+      - GET /v1/admin/overview
+    a11y: standard table
+    tests: []
+    critical: true
+    notes: >
+      Entities column renders labels like "Phone×1 Email×2" from audit
+      entity_counts. Counts only — originals stay in the org-scoped encrypted
+      vault and are never surfaced here.
+
+  - id: owner-users-card
+    type: table
+    label: "Signups — email · name · organisation · joined · verified"
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+    calls:
+      - GET /v1/admin/overview
+    a11y: standard table
+    tests: []
+    notes: Bounded to the 500 most recent users from the OrgStore DO.
+
+  - id: owner-user-row
+    type: row
+    label: "One signup row"
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Admin.tsx
+    a11y: table row
+    tests: []

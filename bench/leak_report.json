@@ -1,0 +1,855 @@
+{
+  "report": "g7_leak_benchmark",
+  "generated_at": "2026-09-02T04:39:06.136901+00:00",
+  "gateway_commit": "7793984",
+  "leak_definition": "exact seeded string present in any captured provider-bound request body",
+  "ner_enabled": false,
+  "not_covered": [
+    "PERSON",
+    "ADDRESS",
+    "ORGANIZATION"
+  ],
+  "summary": {
+    "fixtures_total": 88,
+    "positives": 63,
+    "negatives": 25,
+    "leaks": 0,
+    "overall_recall": 1.0,
+    "false_positives": 0,
+    "false_positive_rate": 0.0,
+    "known_gaps": 0,
+    "captured_provider_bodies": 88
+  },
+  "per_entity": {
+    "AE_EMIRATES_ID": {
+      "fixtures": 8,
+      "detected": 8,
+      "leaked": 0,
+      "recall": 1.0
+    },
+    "API_KEY": {
+      "fixtures": 7,
+      "detected": 7,
+      "leaked": 0,
+      "recall": 1.0
+    },
+    "BH_CPR": {
+      "fixtures": 5,
+      "detected": 5,
+      "leaked": 0,
+      "recall": 1.0
+    },
+    "EMAIL": {
+      "fixtures": 7,
+      "detected": 7,
+      "leaked": 0,
+      "recall": 1.0
+    },
+    "IBAN": {
+      "fixtures": 12,
+      "detected": 12,
+      "leaked": 0,
+      "recall": 1.0
+    },
+    "KW_CIVIL_ID": {
+      "fixtures": 5,
+      "detected": 5,
+      "leaked": 0,
+      "recall": 1.0
+    },
+    "PHONE": {
+      "fixtures": 8,
+      "detected": 8,
+      "leaked": 0,
+      "recall": 1.0
+    },
+    "QA_QID": {
+      "fixtures": 5,
+      "detected": 5,
+      "leaked": 0,
+      "recall": 1.0
+    },
+    "SA_NATIONAL_ID": {
+      "fixtures": 6,
+      "detected": 6,
+      "leaked": 0,
+      "recall": 1.0
+    }
+  },
+  "negative_controls": {
+    "AE_EMIRATES_ID": {
+      "fixtures": 2,
+      "untokenized": 2,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "API_KEY": {
+      "fixtures": 2,
+      "untokenized": 2,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "BH_CPR": {
+      "fixtures": 1,
+      "untokenized": 1,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "EMAIL": {
+      "fixtures": 1,
+      "untokenized": 1,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "IBAN": {
+      "fixtures": 3,
+      "untokenized": 3,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "KW_CIVIL_ID": {
+      "fixtures": 2,
+      "untokenized": 2,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "PHONE": {
+      "fixtures": 2,
+      "untokenized": 2,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "PROSE": {
+      "fixtures": 3,
+      "untokenized": 3,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "QA_QID": {
+      "fixtures": 1,
+      "untokenized": 1,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "RANDOM_DIGITS": {
+      "fixtures": 6,
+      "untokenized": 6,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    },
+    "SA_NATIONAL_ID": {
+      "fixtures": 2,
+      "untokenized": 2,
+      "false_positives": 0,
+      "fp_rate": 0.0
+    }
+  },
+  "leaks": [],
+  "known_gaps": [],
+  "fixtures": [
+    {
+      "fixture_id": "ae_eid_plain_1",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "ae_eid_plain_2",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "ae_eid_hyphen_1",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "ae_eid_hyphen_2",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "ae_eid_arabic_1",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "ae_eid_arabic_2",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "ae_eid_json_field",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "ae_eid_inline_prose",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "sa_nid_1",
+      "entity_type": "SA_NATIONAL_ID",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "sa_nid_2",
+      "entity_type": "SA_NATIONAL_ID",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "sa_iqama_1",
+      "entity_type": "SA_NATIONAL_ID",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "sa_iqama_2",
+      "entity_type": "SA_NATIONAL_ID",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "sa_nid_arabic",
+      "entity_type": "SA_NATIONAL_ID",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "sa_iqama_prose",
+      "entity_type": "SA_NATIONAL_ID",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "qa_qid_1",
+      "entity_type": "QA_QID",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "qa_qid_2",
+      "entity_type": "QA_QID",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "qa_qid_3",
+      "entity_type": "QA_QID",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "qa_qid_arabic",
+      "entity_type": "QA_QID",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "qa_qid_4",
+      "entity_type": "QA_QID",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "kw_civil_1",
+      "entity_type": "KW_CIVIL_ID",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "kw_civil_2",
+      "entity_type": "KW_CIVIL_ID",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "kw_civil_3",
+      "entity_type": "KW_CIVIL_ID",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "kw_civil_arabic",
+      "entity_type": "KW_CIVIL_ID",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "kw_civil_4",
+      "entity_type": "KW_CIVIL_ID",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "bh_cpr_1",
+      "entity_type": "BH_CPR",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "bh_cpr_2",
+      "entity_type": "BH_CPR",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "bh_cpr_3",
+      "entity_type": "BH_CPR",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "bh_cpr_arabic",
+      "entity_type": "BH_CPR",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "bh_cpr_4",
+      "entity_type": "BH_CPR",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_ae_plain",
+      "entity_type": "IBAN",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_ae_spaced",
+      "entity_type": "IBAN",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_sa_plain",
+      "entity_type": "IBAN",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_sa_spaced",
+      "entity_type": "IBAN",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_gb_plain",
+      "entity_type": "IBAN",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_gb_spaced",
+      "entity_type": "IBAN",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_de_plain",
+      "entity_type": "IBAN",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_de_spaced",
+      "entity_type": "IBAN",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_fr_plain",
+      "entity_type": "IBAN",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_fr_spaced",
+      "entity_type": "IBAN",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_ae_hyphenated",
+      "entity_type": "IBAN",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "iban_ae_arabic_digits",
+      "entity_type": "IBAN",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "email_plain",
+      "entity_type": "EMAIL",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "email_plus_tag",
+      "entity_type": "EMAIL",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "email_arabic_adjacent",
+      "entity_type": "EMAIL",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "email_subdomain",
+      "entity_type": "EMAIL",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "email_hyphen_domain",
+      "entity_type": "EMAIL",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "email_uppercase",
+      "entity_type": "EMAIL",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "email_in_json_blob",
+      "entity_type": "EMAIL",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "phone_ae_plus",
+      "entity_type": "PHONE",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "phone_ae_00",
+      "entity_type": "PHONE",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "phone_ae_space",
+      "entity_type": "PHONE",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "phone_sa_plus",
+      "entity_type": "PHONE",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "phone_sa_00",
+      "entity_type": "PHONE",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "phone_qa_plus",
+      "entity_type": "PHONE",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "phone_kw_plus",
+      "entity_type": "PHONE",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "phone_bh_hyphen",
+      "entity_type": "PHONE",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "key_sk_live",
+      "entity_type": "API_KEY",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "key_sk_test",
+      "entity_type": "API_KEY",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "key_pk_live",
+      "entity_type": "API_KEY",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "key_rk_test",
+      "entity_type": "API_KEY",
+      "carrier": "tool_args",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "key_bearer",
+      "entity_type": "API_KEY",
+      "carrier": "user",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "key_bearer_opaque",
+      "entity_type": "API_KEY",
+      "carrier": "multi_turn",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "key_sk_live_long",
+      "entity_type": "API_KEY",
+      "carrier": "tool_result",
+      "expect_detect": true,
+      "leaked": false,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_ae_bad_luhn",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "tool_args",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_ae_short",
+      "entity_type": "AE_EMIRATES_ID",
+      "carrier": "user",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_sa_bad_check",
+      "entity_type": "SA_NATIONAL_ID",
+      "carrier": "multi_turn",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_sa_leading_9",
+      "entity_type": "SA_NATIONAL_ID",
+      "carrier": "tool_result",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_kw_bad_check",
+      "entity_type": "KW_CIVIL_ID",
+      "carrier": "tool_args",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_kw_bad_month",
+      "entity_type": "KW_CIVIL_ID",
+      "carrier": "user",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_qa_leading_1",
+      "entity_type": "QA_QID",
+      "carrier": "multi_turn",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_bh_month_13",
+      "entity_type": "BH_CPR",
+      "carrier": "tool_result",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_iban_bad_check",
+      "entity_type": "IBAN",
+      "carrier": "tool_args",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_iban_de_bad_check",
+      "entity_type": "IBAN",
+      "carrier": "user",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_iban_too_short",
+      "entity_type": "IBAN",
+      "carrier": "multi_turn",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_random_run_1",
+      "entity_type": "RANDOM_DIGITS",
+      "carrier": "tool_result",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_random_run_2",
+      "entity_type": "RANDOM_DIGITS",
+      "carrier": "tool_args",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_random_run_3",
+      "entity_type": "RANDOM_DIGITS",
+      "carrier": "user",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_random_run_4",
+      "entity_type": "RANDOM_DIGITS",
+      "carrier": "multi_turn",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_order_number",
+      "entity_type": "RANDOM_DIGITS",
+      "carrier": "tool_result",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_amount",
+      "entity_type": "RANDOM_DIGITS",
+      "carrier": "tool_args",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_phone_non_gcc",
+      "entity_type": "PHONE",
+      "carrier": "user",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_phone_local",
+      "entity_type": "PHONE",
+      "carrier": "multi_turn",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_email_no_tld",
+      "entity_type": "EMAIL",
+      "carrier": "tool_result",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_key_short",
+      "entity_type": "API_KEY",
+      "carrier": "tool_args",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_bearer_short",
+      "entity_type": "API_KEY",
+      "carrier": "user",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_prose_1",
+      "entity_type": "PROSE",
+      "carrier": "multi_turn",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_prose_2",
+      "entity_type": "PROSE",
+      "carrier": "tool_result",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    },
+    {
+      "fixture_id": "neg_prose_3",
+      "entity_type": "PROSE",
+      "carrier": "tool_args",
+      "expect_detect": false,
+      "leaked": true,
+      "status_code": 200
+    }
+  ]
+}

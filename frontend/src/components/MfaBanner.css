@@ -1,0 +1,47 @@
+.mfa-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--blue) 8%, var(--white));
+  border-bottom: 1px solid color-mix(in srgb, var(--blue) 25%, transparent);
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.mfa-banner-text {
+  flex: 1;
+}
+
+.mfa-banner-action {
+  border: none;
+  background: var(--blue);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: filter 0.15s;
+  white-space: nowrap;
+}
+.mfa-banner-action:hover { filter: brightness(1.05); }
+
+.mfa-banner-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--mid-gray);
+  font-size: 14px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.mfa-banner-close:hover { color: var(--charcoal); }
+
+@media (max-width: 768px) {
+  .mfa-banner { padding: 8px 16px; gap: 8px; }
+  .mfa-banner-text { font-size: 12px; }
+}

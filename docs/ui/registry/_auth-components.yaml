@@ -1,0 +1,55 @@
+# UI registry — shared auth composites (AuthLayout, OAuthButtons).
+# Mounted by /login, /signup and the other AuthLayout pages. Scope `auth-`.
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+sources:
+  - frontend/src/components/auth/AuthLayout.jsx
+  - frontend/src/components/auth/OAuthButtons.jsx
+
+elements:
+  - id: auth-logo-home
+    type: link
+    label: "LLM Fusion (logo → home)"
+    component: react-router <Link to="/"> .auth-logo (BrandMark + wordmark)
+    source: frontend/src/components/auth/AuthLayout.jsx:25
+    handler: navigate to /
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: aria-label "LLM Fusion home"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Rendered on every AuthLayout page (login/signup/verify/oauth-callback).
+  - id: auth-oauth-google
+    type: button
+    label: "Sign in/Sign up with Google / Redirecting…"
+    component: native <button type=button> .oauth-btn.oauth-google
+    source: frontend/src/components/auth/OAuthButtons.jsx:49
+    handler: handleOAuth('google') -> api.oauthAuthorize('google', ref) -> location.href
+    calls:
+      - GET /api/auth/oauth/google/authorize
+    reads-state: [loading]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: any provider is loading
+    a11y: Google icon + text; label depends on the `label` prop
+    analytics: none
+    tests: []
+    critical: true
+    notes: Redirects the browser to the provider consent screen; passes lc_ref referral code.
+  - id: auth-oauth-github
+    type: button
+    label: "Sign in/Sign up with GitHub / Redirecting…"
+    component: native <button type=button> .oauth-btn.oauth-github
+    source: frontend/src/components/auth/OAuthButtons.jsx:59
+    handler: handleOAuth('github') -> api.oauthAuthorize('github', ref) -> location.href
+    calls:
+      - GET /api/auth/oauth/github/authorize
+    reads-state: [loading]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: any provider is loading
+    a11y: GitHub icon + text; label depends on the `label` prop
+    analytics: none
+    tests: []
+    critical: true
+    notes: ""

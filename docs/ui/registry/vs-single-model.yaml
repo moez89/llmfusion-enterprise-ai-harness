@@ -1,0 +1,70 @@
+# UI registry — /vs-single-model. Scope `vs-single-model-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /vs-single-model
+page: vs. Single-Model AI (comparison)
+source: frontend/src/pages/VsSingleModelPage.jsx
+
+elements:
+  - id: vs-single-model-hero-cta
+    type: button
+    label: "Hero CTA (run a query)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/VsSingleModelPage.jsx:80
+    handler: goCta('query', 'vssingle-hero')
+    calls:
+      - client-route → /signup?ref=vssingle-hero (logged out) or /app/chat (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: hero CTA label
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary hero CTA.
+  - id: vs-single-model-demo-tab
+    type: tab
+    label: "Example query tab (per-item)"
+    component: native <button> .vsm-tab (EXAMPLES.map template)
+    source: frontend/src/pages/VsSingleModelPage.jsx:116
+    handler: setActive(i)
+    calls: []
+    reads-state: [active]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label "Q{n}: …" per example
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per EXAMPLES item (id on template element); active tab has .on.
+  - id: vs-single-model-band-cta
+    type: button
+    label: "Band CTA (Get API Key / Open dashboard)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/VsSingleModelPage.jsx:160
+    handler: goCta('apikey', 'vssingle-band')
+    calls:
+      - client-route → /signup?ref=vssingle-band (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key →" -> "Open dashboard →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Closing-band CTA.
+  - id: vs-single-model-band-confidence
+    type: link
+    label: "See the confidence scores"
+    component: native <a href="/confidence"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/VsSingleModelPage.jsx:161
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "See the confidence scores"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/confidence".

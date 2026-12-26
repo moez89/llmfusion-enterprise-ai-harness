@@ -1,0 +1,40 @@
+# UI registry — /app/admin/updates (Product Updates, admin). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /app/admin/updates
+page: Product Updates (admin)
+source: frontend/src/pages/AdminUpdatesPage.jsx
+
+elements:
+  - id: admin-updates-refresh
+    type: button
+    label: "Refresh"
+    component: button.refresh-btn
+    source: frontend/src/pages/AdminUpdatesPage.jsx:69
+    handler: refresh()
+    calls:
+      - GET /api/admin/updates/drafts
+      - GET /api/admin/updates/sends
+    reads-state: [loading]
+    states: [default, hover, disabled]
+    disabled-when: loading
+    a11y: text "Refresh"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Reloads draft campaigns and recent sends.
+
+  - id: admin-updates-send
+    type: button
+    label: "Send draft"
+    component: button.send-btn
+    source: frontend/src/pages/AdminUpdatesPage.jsx:99
+    handler: handleSend(d.id)
+    calls:
+      - POST /api/admin/updates/drafts/{id}/send
+    reads-state: [busyId, drafts]
+    states: [default, hover, disabled]
+    disabled-when: busyId === d.id
+    a11y: text "Send"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-draft (drafts.map); id on the template button. Sends the campaign to the mailing list.

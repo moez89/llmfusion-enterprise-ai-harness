@@ -1,0 +1,503 @@
+# UI registry — app-shell chrome (persistent across /app/* routes).
+# Sidebar + DashboardTopbar + the ChatApp error banner + floating support widget.
+# Keyed by data-testid. Schema + rules: docs/DOCUMENTATION-STANDARD.md §5.
+# Validated by scripts/ui-registry-check.mjs.
+route: /app/* (persistent shell)
+page: App shell (Sidebar, DashboardTopbar, error banner, Support widget)
+sources:
+  - frontend/src/components/Sidebar.jsx
+  - frontend/src/App.jsx
+  - frontend/src/components/support/SupportButton.jsx
+  - frontend/src/components/support/SupportPanel.jsx
+
+elements:
+  # ── Sidebar ──────────────────────────────────────────────────────────────
+  - id: sidebar-logo
+    type: link
+    label: "LLM Fusion logo (home)"
+    component: div.sb-logo (clickable brand mark)
+    source: frontend/src/components/Sidebar.jsx:288
+    handler: navAndClose(() => navigate('/app/chat'))
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "LLM Fusion" beside BrandMark; clickable div (not a native button)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Primary navigation to the chat home; also closes the mobile drawer.
+
+  - id: sidebar-council-select
+    type: button
+    label: "Select council (name)"
+    component: button.sb-council-select
+    source: frontend/src/components/Sidebar.jsx:309
+    handler: handleCouncilClick(c.id)
+    calls: []
+    reads-state: [councils, activeCouncilId, isChat]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: title=council name; colored provider dot + name label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (councils.map); id on the template element. Sets active council and navigates to /app/chat.
+
+  - id: sidebar-council-edit
+    type: button
+    label: "Edit council"
+    component: button.sb-council-edit (icon-only, IconEdit)
+    source: frontend/src/components/Sidebar.jsx:319
+    handler: navAndClose(() => navigate(`/app/councils/${c.id}/edit`))
+    calls: []
+    reads-state: [councils]
+    states: [default, hover]
+    disabled-when: never
+    a11y: aria-label=`Edit ${c.name}`; icon-only
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (councils.map). stopPropagation so the row select does not also fire.
+
+  - id: sidebar-new-council
+    type: button
+    label: "+ New council"
+    component: button.sb-new-council
+    source: frontend/src/components/Sidebar.jsx:330
+    handler: navAndClose(() => navigate('/app/councils/new'))
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "New council"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Navigates to the council builder.
+
+  - id: sidebar-new-conversation
+    type: button
+    label: "+ New conversation"
+    component: button.sb-new-conv
+    source: frontend/src/components/Sidebar.jsx:339
+    handler: navAndClose(() => onNewConversation())
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "New conversation"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Only rendered on the chat route (isChat). Resets composer; no backend row until first send.
+
+  - id: sidebar-folder-toggle
+    type: button
+    label: "Collapse/expand folder"
+    component: button.sb-folder-toggle (chevron + folder name + count)
+    source: frontend/src/components/Sidebar.jsx:365
+    handler: toggleCollapsed(folder.id)
+    calls: []
+    reads-state: [collapsed, folders, conversations]
+    states: [default, hover, expanded, collapsed]
+    disabled-when: never
+    a11y: title toggles "Collapse"/"Expand"; IconChevron rotates when open
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (folders.map); id on the template. Hidden while that folder is being renamed.
+
+  - id: sidebar-folder-rename
+    type: button
+    label: "Rename folder"
+    component: button.sb-icon-btn (icon-only, IconEdit)
+    source: frontend/src/components/Sidebar.jsx:372
+    handler: setEditingFolderId(folder.id); setFolderDraft(folder.name)
+    calls: []
+    reads-state: [folders]
+    states: [default, hover]
+    disabled-when: never
+    a11y: aria-label "Rename folder"; icon-only
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (folders.map). Swaps the folder head into the rename input.
+
+  - id: sidebar-folder-delete
+    type: button
+    label: "Delete folder"
+    component: button.sb-icon-btn (icon-only, IconTrash)
+    source: frontend/src/components/Sidebar.jsx:374
+    handler: confirm(...) && onDeleteFolder(folder.id)
+    calls: []
+    reads-state: [folders]
+    states: [default, hover]
+    disabled-when: never
+    a11y: aria-label "Delete folder"; icon-only
+    analytics: none
+    tests: []
+    critical: true
+    notes: >
+      Per-item (folders.map). Destructive; window.confirm() gate. Prop onDeleteFolder
+      → DELETE /api/folders/{id}; conversations inside are kept and unfiled.
+
+  - id: sidebar-folder-rename-input
+    type: input
+    label: "Folder name (rename)"
+    component: input.sb-folder-rename
+    source: frontend/src/components/Sidebar.jsx:352
+    handler: setFolderDraft; Enter→commitRenameFolder, Escape→cancel, blur→commit
+    calls: []
+    reads-state: [editingFolderId, folderDraft]
+    states: [default, focus]
+    disabled-when: never
+    a11y: autoFocus on open
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (folders.map, editing branch). commitRenameFolder → prop onRenameFolder → PATCH /api/folders/{id}.
+
+  - id: sidebar-new-folder-input
+    type: input
+    label: "New folder name"
+    component: input.sb-folder-rename.sb-new-folder-input
+    source: frontend/src/components/Sidebar.jsx:394
+    handler: setNewFolderName; Enter→submitNewFolder, Escape→cancel, blur→submit
+    calls: []
+    reads-state: [creatingFolder, newFolderName, folderError]
+    states: [default, focus]
+    disabled-when: never
+    a11y: placeholder "Folder name"; autoFocus
+    analytics: none
+    tests: []
+    critical: false
+    notes: Shown when creatingFolder. submitNewFolder → prop onCreateFolder → POST /api/folders; error surfaces in .sb-folder-error.
+
+  - id: sidebar-new-folder
+    type: button
+    label: "New folder"
+    component: button.sb-new-folder (IconFolder)
+    source: frontend/src/components/Sidebar.jsx:408
+    handler: setCreatingFolder(true)
+    calls: []
+    reads-state: [folders, folderLimit]
+    states: [default, hover, disabled]
+    disabled-when: atFolderLimit (folders.length >= folderLimit)
+    a11y: title shows the limit when disabled; label shows count "(n/limit)" at limit
+    analytics: none
+    tests: []
+    critical: false
+    notes: Reveals sidebar-new-folder-input.
+
+  - id: sidebar-nav-item
+    type: button
+    label: "Account nav item (Chat/Fusion/Code/Councils/API Keys/Billing/Settings + admin)"
+    component: button.sb-ni
+    source: frontend/src/components/Sidebar.jsx:460
+    handler: navAndClose(() => navigate(item.path))
+    calls: []
+    reads-state: [isAdmin, location.pathname (active flags)]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: icon + text label per item
+    analytics: none
+    tests: []
+    critical: false
+    notes: >
+      Per-item; ONE id on the template button rendered from the nav array (Chat, Fusion,
+      Code, Councils, API Keys, Usage & Billing, Settings, plus the admin-only Fusion Admin,
+      Dashboard, Support tickets, Product Updates when isAdmin).
+
+  - id: sidebar-refer-cta
+    type: button
+    label: "Free 500 credits (Refer & earn)"
+    component: button.sb-refer-cta (IconGift)
+    source: frontend/src/components/Sidebar.jsx:472
+    handler: navAndClose(() => navigate('/app/referrals'))
+    calls: []
+    reads-state: [location.pathname (isReferrals)]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: gift icon + "Free 500 credits"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Navigates to the referrals page.
+
+  - id: sidebar-signout
+    type: button
+    label: "Sign out"
+    component: button.sb-signout (icon-only)
+    source: frontend/src/components/Sidebar.jsx:499
+    handler: onLogout
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: title "Sign out"; icon-only (log-out glyph)
+    analytics: none
+    tests: []
+    critical: true
+    notes: Prop onLogout (App.jsx) → AuthContext.logout → POST /api/auth/logout, then redirect to /login.
+
+  - id: sidebar-conv-item
+    type: button
+    label: "Open conversation (title)"
+    component: div.sb-conv-item (clickable row)
+    source: frontend/src/components/Sidebar.jsx:218
+    handler: navAndClose(() => { onSelectConversation(conv.id); navigate('/app/chat'); })
+    calls: []
+    reads-state: [conversations, currentConversationId]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: shows title + message count; clickable row (not a native button)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (renderConv, non-editing branch); id on the template row.
+
+  - id: sidebar-conv-rename-input
+    type: input
+    label: "Conversation title (rename)"
+    component: input.sb-conv-rename
+    source: frontend/src/components/Sidebar.jsx:201
+    handler: setConvDraft; Enter→commitRenameConv, Escape→cancel, blur→commit
+    calls: []
+    reads-state: [editingConvId, convDraft]
+    states: [default, focus]
+    disabled-when: never
+    a11y: autoFocus on open
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (renderConv, editing branch). commitRenameConv → prop onRenameConversation → PATCH /api/conversations/{id} {title}.
+
+  - id: sidebar-conv-rename
+    type: button
+    label: "Rename conversation"
+    component: button.sb-icon-btn (icon-only, IconEdit)
+    source: frontend/src/components/Sidebar.jsx:227
+    handler: startRenameConv(conv)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: aria-label "Rename conversation"; icon-only
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (renderConv). Row-actions wrapper stops row click propagation.
+
+  - id: sidebar-conv-move
+    type: button
+    label: "Move conversation to folder"
+    component: button.sb-icon-btn (icon-only, IconFolder)
+    source: frontend/src/components/Sidebar.jsx:229
+    handler: setMoveMenuFor(toggle conv.id)
+    calls: []
+    reads-state: [moveMenuFor]
+    states: [default, hover, open]
+    disabled-when: never
+    a11y: aria-label "Move to folder"; icon-only; toggles the .sb-move-menu popover
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (renderConv). Opens the move menu (sidebar-move-remove / sidebar-move-target).
+
+  - id: sidebar-move-remove
+    type: button
+    label: "Remove from folder"
+    component: button.sb-move-opt
+    source: frontend/src/components/Sidebar.jsx:235
+    handler: setMoveMenuFor(null); onMoveConversation(conv.id, null)
+    calls: []
+    reads-state: [moveMenuFor]
+    states: [default, hover]
+    disabled-when: hidden unless the conversation currently has a folder_id
+    a11y: text "Remove from folder"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (renderConv move menu). Prop onMoveConversation → PATCH /api/conversations/{id} {move_folder, folder_id:null}.
+
+  - id: sidebar-move-target
+    type: button
+    label: "Move to folder (folder name)"
+    component: button.sb-move-opt
+    source: frontend/src/components/Sidebar.jsx:240
+    handler: setMoveMenuFor(null); onMoveConversation(conv.id, f.id)
+    calls: []
+    reads-state: [folders, moveMenuFor]
+    states: [default, hover]
+    disabled-when: never (list is empty → "No folders yet" placeholder shown instead)
+    a11y: text = folder name
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-item (folders.filter(...).map inside renderConv move menu). Prop onMoveConversation → PATCH /api/conversations/{id} {move_folder, folder_id:f.id}.
+
+  # ── DashboardTopbar (App.jsx) ────────────────────────────────────────────
+  - id: topbar-hamburger
+    type: button
+    label: "Open menu"
+    component: button.dash-hamburger (icon-only)
+    source: frontend/src/App.jsx:77
+    handler: onMenuClick (opens the mobile sidebar drawer)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: aria-label "Open menu"; icon-only (mobile only via CSS)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Sets sidebarOpen=true in ChatApp.
+
+  - id: topbar-new-council
+    type: button
+    label: "+ New council (topbar)"
+    component: button.dash-topbar-action
+    source: frontend/src/App.jsx:87
+    handler: navigate('/app/councils/new')
+    calls: []
+    reads-state: [location.pathname (isCouncils)]
+    states: [default, hover]
+    disabled-when: only rendered on /app/councils (isCouncils)
+    a11y: text "+ New council"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Contextual topbar action shown only on the My Councils route.
+
+  # ── ChatApp error banner (App.jsx) ───────────────────────────────────────
+  - id: app-error-close
+    type: button
+    label: "Dismiss error banner"
+    component: button.app-error-close
+    source: frontend/src/App.jsx:613
+    handler: setError(null)
+    calls: []
+    reads-state: [error]
+    states: [default, hover]
+    disabled-when: banner (and button) rendered only while error is set
+    a11y: "✕" glyph label
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clears the top-of-shell error banner.
+
+  # ── Support widget (SupportButton / SupportPanel) ────────────────────────
+  - id: support-fab
+    type: button
+    label: "Open/close support chat"
+    component: button.support-fab (floating, icon-only)
+    source: frontend/src/components/support/SupportButton.jsx:15
+    handler: setOpen(o => !o)
+    calls: []
+    reads-state: [open]
+    states: [default, hover, open]
+    disabled-when: never
+    a11y: aria-label toggles "Open support chat"/"Close support chat"; icon-only
+    analytics: none
+    tests: []
+    critical: false
+    notes: Mounted once on every /app/* route; toggles the SupportPanel.
+
+  - id: support-close
+    type: button
+    label: "Close support panel"
+    component: button.support-panel-close (icon-only)
+    source: frontend/src/components/support/SupportPanel.jsx:110
+    handler: onClose
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: aria-label "Close"; "×" glyph
+    analytics: none
+    tests: []
+    critical: false
+    notes: Prop onClose (SupportButton sets open=false).
+
+  - id: support-attachment-remove
+    type: button
+    label: "Remove attachment"
+    component: button (in .support-attachment-chip, icon-only)
+    source: frontend/src/components/support/SupportPanel.jsx:142
+    handler: setAttachment(null)
+    calls: []
+    reads-state: [attachment]
+    states: [default, hover]
+    disabled-when: chip (and button) rendered only while an attachment is staged
+    a11y: aria-label "Remove attachment"; "×" glyph
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clears the staged image before send.
+
+  - id: support-attach-input
+    type: input
+    label: "Attach screenshot (image file)"
+    component: input[type=file] (hidden, inside label.support-attach-btn)
+    source: frontend/src/components/support/SupportPanel.jsx:147
+    handler: onPickFile (validates image/*, <1MB, base64-encodes into attachment)
+    calls: []
+    reads-state: []
+    states: [default]
+    disabled-when: never
+    a11y: hidden input; the wrapping label.support-attach-btn (title "Attach screenshot") is the visible affordance
+    analytics: none
+    tests: []
+    critical: false
+    notes: accept="image/*"; input.value reset after pick to allow re-selecting the same file.
+
+  - id: support-input
+    type: textarea
+    label: "Message Alex"
+    component: textarea.support-input (2 rows, maxLength 2000)
+    source: frontend/src/components/support/SupportPanel.jsx:153
+    handler: setInput; Enter (no shift) → send()
+    calls: []
+    reads-state: [input, handedOff]
+    states: [default, focus]
+    disabled-when: never (send is gated instead)
+    a11y: placeholder switches once handed off to the team
+    analytics: none
+    tests: []
+    critical: false
+    notes: Enter submits, Shift+Enter newline.
+
+  - id: support-send
+    type: button
+    label: "Send"
+    component: button.support-send
+    source: frontend/src/components/support/SupportPanel.jsx:165
+    handler: send()
+    calls:
+      - POST support chat   # supportApi.chat() — see components/support/support-api.js
+    reads-state: [input, attachment, sending]
+    states: [default, hover, disabled]
+    disabled-when: sending, or (empty trimmed input AND no attachment)
+    a11y: text "Send"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Posts the message (+ optional image) to the support assistant; sets ticketId/handoff from the reply.
+
+  - id: support-human
+    type: button
+    label: "Talk to a human"
+    component: button.support-human-btn
+    source: frontend/src/components/support/SupportPanel.jsx:175
+    handler: send({ requestHuman: true })
+    calls:
+      - POST support chat   # supportApi.chat({ request_human: true })
+    reads-state: [sending, handedOff]
+    states: [default, hover, disabled]
+    disabled-when: sending; hidden entirely once handedOff
+    a11y: text "Talk to a human"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Requests human handoff; hides after the ticket is handed off.

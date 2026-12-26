@@ -1,0 +1,9 @@
+/* FAQ page — leans on BenchmarksPage.css for hero/faq/cta styles. */
+
+.faq-hero {
+  padding-bottom: 24px;
+}
+
+.bm-faq .bm-faq-item:first-of-type {
+  margin-top: 8px;
+}

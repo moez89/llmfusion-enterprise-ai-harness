@@ -1,0 +1,54 @@
+# UI registry — /faq. Scope `faq-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /faq
+page: FAQ (frequently asked questions)
+source: frontend/src/pages/FaqPage.jsx
+
+elements:
+  - id: faq-item
+    type: accordion-toggle
+    label: "FAQ item (per-item)"
+    component: native <summary> inside <details> .bm-faq-item (FAQ.map template)
+    source: frontend/src/pages/FaqPage.jsx:65
+    handler: native <details> toggle
+    calls: []
+    reads-state: []
+    states: [default, hover, focus, open]
+    disabled-when: never
+    a11y: <summary> toggles the disclosure
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per FAQ item (id on template <summary>).
+  - id: faq-band-cta
+    type: button
+    label: "Band CTA (Get started free / Open billing)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/FaqPage.jsx:77
+    handler: goCta('billing', 'faq-band')
+    calls:
+      - client-route → /signup?ref=faq-band (logged out) or /app/billing (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get started free →" -> "Open billing →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Closing-band CTA.
+  - id: faq-band-pricing
+    type: link
+    label: "See pricing"
+    component: native <a href="/pricing.html"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/FaqPage.jsx:80
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "See pricing"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/pricing.html" (static pricing page).

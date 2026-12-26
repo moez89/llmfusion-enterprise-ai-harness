@@ -1,0 +1,668 @@
+# UI registry — /console (Org Admin Console SPA). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# Source root: deploy/fusion/cloudflare/console-ui/src (built to console-dist/,
+# served by the Worker at web.llmfusion.app/console — see src/console-assets.ts).
+# Dynamic per-row ids are noted on their parent entry (testid `prefix-<id>`);
+# the drift checker only joins on the static literals below.
+route: /console
+page: Organisation Admin Console
+source: deploy/fusion/cloudflare/console-ui/src/App.tsx
+
+elements:
+  # ── Chrome (App.tsx) ────────────────────────────────────────────
+  - id: console-header
+    type: banner
+    label: "Console top bar"
+    component: div.console-header
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:113
+    states: [default]
+    a11y: landmark header
+    notes: White bar, gold brand mark. Present on all console routes.
+
+  - id: console-brand
+    type: button
+    label: "LLM Fusion. Console"
+    component: button.console-brand
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:119
+    handler: navigate("org")
+    calls: []
+    states: [default, hover]
+    a11y: text "LLM Fusion Console"
+    notes: Returns to the Organisation page.
+
+  - id: console-nav
+    type: nav
+    label: "Console navigation"
+    component: nav.console-nav
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:124
+    states: [default]
+    a11y: contains the four nav links below
+
+  - id: console-nav-org
+    type: button
+    label: "Organisation"
+    component: button.nav-tab
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:126
+    handler: navigate("org")
+    states: [default, active, hover]
+    notes: Active tab styled gold-tinted.
+
+  - id: console-nav-team
+    type: button
+    label: "Team"
+    component: button.nav-tab
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:133
+    handler: navigate("team")
+    states: [default, active, hover]
+
+  - id: console-nav-usage
+    type: button
+    label: "Usage"
+    component: button.nav-tab
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:142
+    handler: navigate("usage")
+    states: [default, active, hover]
+    notes: Visible to every member; content branches on org_role (admin table vs own card).
+
+  - id: console-nav-models
+    type: button
+    label: "Model access"
+    component: button.nav-tab
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:142
+    handler: navigate("models")
+    states: [default, active, hover]
+
+  - id: console-nav-billing
+    type: link
+    label: "Billing link"
+    component: a.nav-link
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:148
+    calls: []
+    notes: Same-origin link to /billing (existing Worker-served page).
+
+  - id: console-nav-chat
+    type: link
+    label: "Chat link"
+    component: a.nav-link
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:155
+    notes: To https://web.llmfusion.app/ (LibreChat).
+
+  - id: console-invite-banner
+    type: banner
+    label: "Pending invitation banner"
+    component: div.console-invite-banner
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:166
+    states: [visible, hidden]
+    disabled-when: hidden when no stashed invite token (D6 resume path)
+    notes: Shown after login when a token was stashed pre-redirect.
+
+  - id: console-invite-accept
+    type: button
+    label: "Accept"
+    component: button.console-invite-accept
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:171
+    handler: acceptStashedInvite()
+    calls:
+      - POST /v1/organisations/accept-invite
+    notes: On user_already_in_org copy, banner clears (stashed token removed).
+
+  - id: console-invite-dismiss
+    type: button
+    label: "Dismiss"
+    component: button.console-invite-dismiss
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:196
+    handler: clears sessionStorage token and hides banner
+
+  - id: console-load-error
+    type: alert
+    label: "Load error"
+    component: div.console-load-error
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:208
+    states: [error]
+    a11y: role=alert
+
+  - id: console-loading
+    type: text
+    label: "Loading"
+    component: p.console-loading
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:212
+
+  - id: console-org-name
+    type: text
+    label: "Active organisation name"
+    component: span.console-org-name
+    source: deploy/fusion/cloudflare/console-ui/src/App.tsx:225
+    reads-state: [org.name]
+
+  # ── Organisation settings (pages/OrgSettings.tsx) ───────────────
+  - id: org-settings-card
+    type: card
+    label: "Organisation settings form"
+    component: div.org-settings-card
+    source: deploy/fusion/cloudflare/console-ui/src/pages/OrgSettings.tsx:53
+    reads-state: [GET /v1/organisations/active]
+
+  - id: org-name-input
+    type: input
+    label: "Organisation name"
+    component: input#org-name
+    source: deploy/fusion/cloudflare/console-ui/src/pages/OrgSettings.tsx:66
+    disabled-when: caller is not org admin
+    notes: Client validation 2-64 chars after trim; server mirrors it.
+
+  - id: org-name-error
+    type: text
+    label: "Name validation hint"
+    component: p.org-name-error
+    source: deploy/fusion/cloudflare/console-ui/src/pages/OrgSettings.tsx:74
+    states: [visible when the 2-64 rule is violated]
+
+  - id: org-billing-email-input
+    type: input
+    label: "Billing email"
+    component: input#org-billing-email
+    source: deploy/fusion/cloudflare/console-ui/src/pages/OrgSettings.tsx:84
+    disabled-when: caller is not org admin
+
+  - id: org-currency-select
+    type: select
+    label: "Billing currency"
+    component: select#org-currency
+    source: deploy/fusion/cloudflare/console-ui/src/pages/OrgSettings.tsx:97
+    disabled-when: caller is not org admin
+    notes: USD or AED - matches server allowlist.
+
+  - id: org-settings-message
+    type: alert
+    label: "Save result"
+    component: div.org-settings-message
+    source: deploy/fusion/cloudflare/console-ui/src/pages/OrgSettings.tsx:108
+    states: [ok, error]
+
+  - id: org-save-button
+    type: button
+    label: "Save changes"
+    component: button.org-save-button
+    source: deploy/fusion/cloudflare/console-ui/src/pages/OrgSettings.tsx:116
+    handler: save()
+    calls:
+      - PUT /v1/organisations/:id
+    disabled-when: name invalid, request in flight, or not admin (hidden)
+
+  - id: org-readonly-note
+    type: text
+    label: "Read-only note"
+    component: p.org-readonly-note
+    source: deploy/fusion/cloudflare/console-ui/src/pages/OrgSettings.tsx:123
+    notes: Shown to non-admin members; server 403s still enforced.
+
+  # ── Team (pages/Team.tsx) ───────────────────────────────────────
+  - id: team-error
+    type: alert
+    label: "Team error"
+    component: div.team-error
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:73
+    notes: Surfaces human copy for DO codes (not_admin, sole_admin, user_already_in_org...).
+
+  - id: team-notice
+    type: status
+    label: "Team success notice"
+    component: div.team-notice
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:78
+
+  - id: team-invite-open
+    type: button
+    label: "Invite member"
+    component: button.team-invite-open
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:88
+    handler: opens InviteDialog
+    disabled-when: not admin (hidden)
+
+  - id: team-members-card
+    type: table
+    label: "Members table"
+    component: div.team-members-card
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:99
+    reads-state: [GET /v1/organisations/:id/members]
+    notes: Rows carry data-testid team-member-row-<user_id>; remove buttons team-remove-<user_id>; blocked sole-admin marker team-remove-blocked-<user_id>.
+
+  - id: team-invites-card
+    type: table
+    label: "Pending invitations table"
+    component: div.team-invites-card
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:152
+    reads-state: [GET /v1/organisations/:id/invitations]
+    notes: Rows carry team-invite-row-<id>. Re-send means creating a fresh invite for the same email (server dedupes with already_invited copy).
+
+  - id: team-transfer-card
+    type: card
+    label: "Transfer admin"
+    component: div.team-transfer-card
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:184
+    disabled-when: fewer than 2 admins or not admin (hidden)
+
+  - id: team-transfer-select
+    type: select
+    label: "New admin"
+    component: select.team-transfer-select
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:191
+    reads-state: [members where role=admin]
+
+  - id: team-transfer-confirm
+    type: button
+    label: "Transfer admin rights"
+    component: button.team-transfer-confirm
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:206
+    handler: confirm() then transferAdmin()
+    calls:
+      - POST /v1/organisations/:id/transfer-admin
+    disabled-when: no target selected
+
+  - id: team-remove-modal
+    type: dialog
+    label: "Remove member confirmation"
+    component: div.team-remove-modal
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:242
+    a11y: role=dialog aria-modal
+
+  - id: team-remove-cancel
+    type: button
+    label: "Cancel"
+    component: button.team-remove-cancel
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:255
+
+  - id: team-remove-confirm
+    type: button
+    label: "Remove"
+    component: button.team-remove-confirm
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:262
+    handler: removeMember()
+    calls:
+      - DELETE /v1/organisations/:id/members/:userId
+    notes: Sole-admin removal is blocked server-side (sole_admin) and the button is not rendered for a lone admin.
+
+  - id: team-invite-modal
+    type: dialog
+    label: "Invite member dialog"
+    component: div.team-invite-modal
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:325
+    a11y: role=dialog aria-modal
+
+  - id: team-invite-email
+    type: input
+    label: "Work email"
+    component: input#invite-email
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:336
+
+  - id: team-invite-role
+    type: select
+    label: "Role"
+    component: select#invite-role
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:349
+    notes: member or admin.
+
+  - id: team-invite-copy-input
+    type: input
+    label: "Invitation link (read-only)"
+    component: input.team-invite-copy-input
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:365
+    notes: D5 fallback - shown whenever email delivery fails; value is web.llmfusion.app/console/invite?token=<raw>.
+
+  - id: team-invite-copy
+    type: button
+    label: "Copy"
+    component: button.team-invite-copy
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:371
+    handler: clipboard write, then dialog closes with a notice
+
+  - id: team-invite-warning
+    type: alert
+    label: "Email fallback warning"
+    component: div.team-invite-warning
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:383
+    notes: Shown when invite succeeded but email_sent=false.
+
+  - id: team-invite-cancel
+    type: button
+    label: "Close"
+    component: button.team-invite-cancel
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:389
+
+  - id: team-invite-send
+    type: button
+    label: "Send invitation"
+    component: button.team-invite-send
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Team.tsx:394
+    handler: sendInvite()
+    calls:
+      - POST /v1/organisations/:id/invite
+    disabled-when: invalid email or request in flight
+    notes: Rate-limited server-side to 20/hour/org (invite_rate_limited copy).
+
+  # ── Model access (pages/ModelAccess.tsx) ────────────────────────
+  - id: models-readonly
+    type: card
+    label: "Model access read-only note"
+    component: div.models-readonly
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:57
+    notes: Non-admin view.
+
+  - id: models-error
+    type: alert
+    label: "Model access error"
+    component: div.models-error
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:110
+
+  - id: models-notice
+    type: status
+    label: "Model access success"
+    component: div.models-notice
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:115
+
+  - id: models-overview
+    type: card
+    label: "Currently restricted members"
+    component: div.models-overview
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:121
+    reads-state: [GET /v1/organisations/:id/model-access]
+    notes: Rows carry models-restricted-<user_id>.
+
+  - id: models-member-select
+    type: select
+    label: "Edit grants for"
+    component: select#models-member
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:143
+    reads-state: [members, grants]
+
+  - id: models-grant-count
+    type: text
+    label: "Grant summary"
+    component: p.models-grant-count
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:159
+    notes: Nothing ticked equals full catalog (default-open semantics).
+
+  - id: models-select-all
+    type: checkbox
+    label: "Select all"
+    component: input.models-select-all
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:167
+
+  - id: models-search
+    type: input
+    label: "Search models"
+    component: input.models-search
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:177
+    handler: setFilter
+    notes: Client-side substring filter over GET /v1/models. Empty query shows the full catalog. Clearing the member select resets the filter.
+
+  - id: models-search-empty
+    type: text
+    label: "No models match"
+    component: p.models-search-empty
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:209
+    notes: Shown when the search filter matches zero catalog ids.
+
+  - id: models-clear
+    type: button
+    label: "Clear to full access"
+    component: button.models-clear
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:200
+    handler: clearGrants()
+    calls:
+      - DELETE /v1/organisations/:id/members/:userId/model-access
+    disabled-when: member currently unrestricted or request in flight
+
+  - id: models-save
+    type: button
+    label: "Save grants"
+    component: button.models-save
+    source: deploy/fusion/cloudflare/console-ui/src/pages/ModelAccess.tsx:225
+    handler: save()
+    calls:
+      - PUT /v1/organisations/:id/members/:userId/model-access
+    notes: Checkbox list built from GET /v1/models; rows carry models-grant-<model_id>.
+
+  # ── Invite accept page (pages/InviteAccept.tsx, /console/invite) ─
+  - id: invite-card
+    type: card
+    label: "Invitation card"
+    component: div.invite-card
+    source: deploy/fusion/cloudflare/console-ui/src/pages/InviteAccept.tsx:131
+
+  - id: invite-accepted
+    type: heading
+    label: "Success heading"
+    component: h1.invite-accepted
+    source: deploy/fusion/cloudflare/console-ui/src/pages/InviteAccept.tsx:138
+
+  - id: invite-error
+    type: alert
+    label: "Invitation error"
+    component: p.invite-error
+    source: deploy/fusion/cloudflare/console-ui/src/pages/InviteAccept.tsx:157
+    notes: Human copy for invalid_token, expired, user_already_in_org.
+
+  - id: invite-loading
+    type: text
+    label: "Loading invitation"
+    component: p.invite-loading
+    source: deploy/fusion/cloudflare/console-ui/src/pages/InviteAccept.tsx:165
+
+  - id: invite-invalid
+    type: text
+    label: "Used or expired invitation"
+    component: p.invite-invalid
+    source: deploy/fusion/cloudflare/console-ui/src/pages/InviteAccept.tsx:171
+
+  - id: invite-signin
+    type: button
+    label: "Sign in to accept"
+    component: button.invite-signin
+    source: deploy/fusion/cloudflare/console-ui/src/pages/InviteAccept.tsx:192
+    handler: requireLogin() - token already stashed in sessionStorage (main.tsx)
+
+  - id: invite-accept
+    type: button
+    label: "Join organisation"
+    component: button.invite-accept
+    source: deploy/fusion/cloudflare/console-ui/src/pages/InviteAccept.tsx:208
+    handler: accept()
+    calls:
+      - GET /v1/organisations/invite-preview?token= (unauthenticated)
+      - POST /v1/organisations/accept-invite
+    disabled-when: session probe pending, request in flight
+
+  # ── Usage (pages/Usage.tsx, planning/09) ─────────────────────────
+  # Per-row id usage-member-row-<user_id> is dynamic (documented on usage-table-card).
+  - id: usage-error
+    type: alert
+    label: "Usage load error"
+    component: div.usage-error
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:137
+    states: [error]
+    a11y: role=alert
+
+  - id: usage-member-card
+    type: card
+    label: "My usage card (member view)"
+    component: div.usage-member-card
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:148
+    reads-state: [GET /v1/usage/me]
+    notes: Shown when org_role != admin; never fetches the members route client-side.
+
+  - id: usage-card-credits
+    type: text
+    label: "Credits spent this month"
+    component: dd.usage-card-credits
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:161
+    notes: Integer cents as credits (1 cent = 1 credit) — Billing page convention.
+
+  - id: usage-card-queries
+    type: text
+    label: "Queries this month"
+    component: dd.usage-card-queries
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:167
+
+  - id: usage-card-tokens-in
+    type: text
+    label: "Input tokens this month"
+    component: dd.usage-card-tokens-in
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:173
+
+  - id: usage-card-tokens-out
+    type: text
+    label: "Output tokens this month"
+    component: dd.usage-card-tokens-out
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:177
+
+  - id: usage-month-label
+    type: text
+    label: "Month label (GST calendar)"
+    component: span.usage-month-label
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:150
+    notes: Rendered on both the member card and the admin selector bar.
+
+  - id: usage-empty
+    type: text
+    label: "Empty state"
+    component: p.usage-empty
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:154
+    states: [visible when zero queries and zero billed credits]
+    notes: "No usage yet this month." copy for brand-new orgs.
+
+  - id: usage-prev-month
+    type: button
+    label: "← Prev month"
+    component: button.usage-prev-month
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:244
+    handler: shiftMonth(-1)
+
+  - id: usage-next-month
+    type: button
+    label: "Next → month"
+    component: button.usage-next-month
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:255
+    handler: shiftMonth(+1)
+    disabled-when: selected month is the current GST month (server 400s future_month)
+
+  - id: usage-table-card
+    type: table
+    label: "Per-member usage table (admin view)"
+    component: div.usage-table-card
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:270
+    reads-state: [GET /v1/usage/members?month=]
+    notes: Rows keyed usage-member-row-<user_id>; zero-usage members listed with zeros.
+
+  - id: usage-sort-queries
+    type: button
+    label: "Sort by Queries"
+    component: button.usage-sort-queries
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:278
+    handler: toggleSort(queries)
+
+  - id: usage-sort-tokens-in
+    type: button
+    label: "Sort by Tokens in"
+    component: button.usage-sort-tokens-in
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:283
+    handler: toggleSort(tokens_in)
+
+  - id: usage-sort-tokens-out
+    type: button
+    label: "Sort by Tokens out"
+    component: button.usage-sort-tokens-out
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:288
+    handler: toggleSort(tokens_out)
+
+  - id: usage-sort-credits
+    type: button
+    label: "Sort by Credits billed"
+    component: button.usage-sort-credits
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:293
+    handler: toggleSort(credits_billed_cents)
+    notes: Default sort = credits desc (server returns that order too).
+
+  - id: usage-sort-activity
+    type: button
+    label: "Sort by Last activity"
+    component: button.usage-sort-activity
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:298
+    handler: toggleSort(last_activity)
+
+  - id: usage-org-total-row
+    type: row
+    label: "Org total footer"
+    component: tr.usage-org-total-row
+    source: deploy/fusion/cloudflare/console-ui/src/pages/Usage.tsx:323
+    reads-state: [org_total from GET /v1/usage/members]
+
+  # ── Usage Trends (pages/UsageTrends.tsx) ─────────────────────────
+  # Dynamic ids documented here, rendered per option/series:
+  #   usage-trends-metric-<credits|tokens_in|tokens_out|queries> — metric toggle buttons
+  #   usage-trends-preset-<7d|30d|90d|custom>                    — range preset buttons
+  #   usage-trends-legend-<series_key>                           — per-series legend toggle
+  - id: usage-trends-card
+    type: card
+    label: "Usage Trends section"
+    component: section.usage-trends-card
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:270
+    reads-state: [GET /v1/usage/timeseries]
+    notes: Stacked daily bars; admin groupBy=member, member groupBy=model (server-enforced).
+    a11y: aria-label="Usage trends"
+
+  - id: usage-trends-range-total
+    type: text
+    label: "Range total + label line"
+    component: span.usage-trends-range-total
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:274
+    reads-state: [grand_total, from, to from GET /v1/usage/timeseries]
+
+  - id: usage-trends-custom-from
+    type: input
+    label: "Custom range — from (GST date)"
+    component: input[type=date].usage-trends-custom-from
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:329
+    states: [visible only when preset=custom]
+
+  - id: usage-trends-custom-to
+    type: input
+    label: "Custom range — to (GST date)"
+    component: input[type=date].usage-trends-custom-to
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:340
+    states: [visible only when preset=custom; max=today GST]
+
+  - id: usage-trends-error
+    type: alert
+    label: "Usage trends load error + Retry"
+    component: div.usage-trends-error
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:352
+    states: [error]
+    a11y: role=alert
+
+  - id: usage-trends-chart
+    type: chart
+    label: "Stacked bar chart (hand-rolled SVG)"
+    component: div.usage-trends-chart
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:365
+    notes: Measures container on mount + resize (360px-safe); bars are pre-bucketed GST-day sums.
+
+  - id: usage-trends-empty
+    type: text
+    label: "Empty state"
+    component: p.usage-trends-empty
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:449
+    states: [visible when grand_total = 0]
+    notes: "No usage in this range." copy.
+
+  - id: usage-trends-tooltip
+    type: tooltip
+    label: "Hover tooltip — date, series, value, % of day"
+    component: div.usage-trends-tooltip
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:460
+    states: [visible while pointer is over a day column]
+
+  - id: usage-trends-legend
+    type: legend
+    label: "Legend — totals + % share, <2% merged into Other"
+    component: div.usage-trends-legend
+    source: deploy/fusion/cloudflare/console-ui/src/pages/UsageTrends.tsx:498
+    notes: Click hides/shows a series; shift-click isolates. Percentages sum to exactly 100.0.

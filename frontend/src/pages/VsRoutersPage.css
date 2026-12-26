@@ -1,0 +1,198 @@
+/* ─── vs. Routers ────────────────────────────────────────────────────────── */
+
+.vr-twopanel-section { background: var(--cream); }
+
+.vr-twopanel {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+
+.vr-panel {
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: var(--s4);
+  box-shadow: var(--shadow-card);
+}
+
+.vr-panel-router  { background: var(--charcoal); color: var(--cream); }
+.vr-panel-council { background: var(--white); color: var(--charcoal); }
+
+.vr-panel-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: var(--s3);
+}
+.vr-panel-router .vr-panel-label  { color: var(--lime); }
+.vr-panel-council .vr-panel-label { color: var(--orange); }
+
+.vr-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.vr-node {
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+}
+.vr-node-dim {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.vr-node-one {
+  background: var(--orange);
+  color: var(--charcoal);
+  border-color: var(--orange);
+  font-weight: 600;
+}
+.vr-node-gold {
+  background: var(--gold);
+  color: #2e1c00;
+  border-color: var(--gold);
+  font-weight: 600;
+}
+.vr-node-out {
+  font-weight: 600;
+  border-width: 2px;
+}
+
+.vr-arrow {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 18px;
+  opacity: 0.5;
+}
+
+.vr-fanout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.vr-fan {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 8px 4px;
+  border: 1px solid var(--hair);
+  border-radius: 4px;
+  background: var(--cream);
+}
+
+.vr-panel-note {
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: var(--s3);
+  opacity: 0.85;
+}
+
+/* Comparison table */
+.vr-table-section { background: var(--white); }
+.vr-table-wrap {
+  margin-top: var(--s4);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.vr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--display);
+  font-size: 14.5px;
+}
+.vr-table th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 16px;
+  background: var(--cream);
+  color: var(--ink-soft);
+}
+.vr-table td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--hair);
+  color: var(--charcoal);
+}
+.vr-table td.vr-dim {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.vr-col-counsel {
+  border-left: 3px solid var(--gold);
+  background: rgba(201, 162, 39, 0.04);
+}
+.vr-emphasis {
+  background: var(--cream);
+  font-style: italic;
+}
+
+/* When each */
+.vr-when-section { background: var(--cream); }
+.vr-when-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+  margin-top: var(--s4);
+}
+.vr-when {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: var(--s4);
+}
+.vr-when-counsel { border-top: 4px solid var(--gold); }
+.vr-when h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0 0 var(--s2);
+}
+.vr-when ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vr-when li {
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  padding-left: 22px;
+  position: relative;
+}
+.vr-when li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+@media (max-width: 880px) {
+  .vr-twopanel { grid-template-columns: 1fr; }
+  .vr-when-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  /* Kill the 4-column and 2-column jump at true phone widths. */
+  [class^="vr-"][class*="-grid"],
+  .vr-twopanel,
+  .vr-side-by-side { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .vr-section { padding-inline: 16px; }
+}

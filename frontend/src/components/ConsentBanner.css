@@ -1,0 +1,59 @@
+.consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--white, #fff);
+  border-top: 1px solid color-mix(in srgb, var(--blue, #4a90e2) 25%, transparent);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.consent-banner-text {
+  flex: 1;
+  line-height: 1.45;
+}
+
+.consent-banner-accept,
+.consent-banner-decline {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s, background 0.15s;
+}
+
+.consent-banner-accept {
+  border: none;
+  background: var(--blue, #4a90e2);
+  color: #fff;
+}
+.consent-banner-accept:hover { filter: brightness(1.05); }
+
+.consent-banner-decline {
+  border: 1px solid color-mix(in srgb, var(--blue, #4a90e2) 30%, transparent);
+  background: transparent;
+  color: var(--ink-soft);
+}
+.consent-banner-decline:hover { background: color-mix(in srgb, var(--blue, #4a90e2) 8%, transparent); }
+
+.consent-banner-accept:focus-visible,
+.consent-banner-decline:focus-visible {
+  outline: 2px solid var(--blue, #4a90e2);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .consent-banner { flex-wrap: wrap; padding: 10px 16px; gap: 8px; font-size: 12px; }
+  .consent-banner-text { flex-basis: 100%; }
+}

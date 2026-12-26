@@ -1,0 +1,126 @@
+/* ─── Methodology page (editorial / newspaper feel) ─────────────────────── */
+
+.mt-hero {
+  background: var(--white);
+  padding: var(--s12) 0 var(--s6);
+}
+
+.mt-research { background: var(--cream); }
+.mt-mechanism { background: var(--white); }
+.mt-karpathy { background: var(--cream); }
+
+.mt-callout {
+  background: var(--white);
+  border-left: 3px solid var(--gold);
+  padding: var(--s3);
+  margin: var(--s4) 0 0;
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--charcoal);
+}
+.mt-callout a {
+  color: var(--orange);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.mt-numbered {
+  counter-reset: mt;
+  list-style: none;
+  padding: 0;
+  margin: var(--s3) 0;
+}
+.mt-numbered li {
+  counter-increment: mt;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--s3);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--hair);
+}
+.mt-numbered li:last-child { border-bottom: 1px solid var(--hair); }
+.mt-numbered li::before {
+  content: counter(mt, decimal-leading-zero);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 36px;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.mt-numbered h3,
+.mt-numbered p { grid-column: 2; }
+.mt-numbered h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.mt-numbered p {
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.mt-attribution {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  padding: var(--s3);
+  margin-top: var(--s3);
+}
+.mt-attribution a {
+  color: var(--orange);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* Principles */
+.mt-principles { background: var(--white); }
+.mt-principle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.mt-principle {
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  border-left-width: 4px;
+  border-radius: 6px;
+  padding: var(--s4);
+}
+.mt-principle-gold   { border-left-color: var(--gold); }
+.mt-principle-orange { border-left-color: var(--orange); }
+.mt-principle-blue   { border-left-color: var(--blue); }
+.mt-principle-lime   { border-left-color: var(--lime); }
+.mt-principle h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.mt-principle p {
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .mt-principle-grid { grid-template-columns: 1fr; }
+  .mt-numbered li { grid-template-columns: 1fr; }
+}

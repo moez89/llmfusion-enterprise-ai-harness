@@ -1,0 +1,136 @@
+# UI registry — council feature components (CouncilCard, ModelPicker).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5. Mounted by CouncilsPage / CouncilBuilderPage.
+sources:
+  - frontend/src/components/council/CouncilCard.jsx
+  - frontend/src/components/council/ModelPicker.jsx
+
+elements:
+  # ── CouncilCard (rendered once per council; each button once per card) ─────
+  - id: council-card-use
+    type: button
+    label: "Use council"
+    component: button.card-btn.primary
+    source: frontend/src/components/council/CouncilCard.jsx:50
+    handler: onUse (prop)
+    calls: []
+    reads-state: [useDisabled]
+    states: [default, hover, disabled]
+    disabled-when: useDisabled
+    a11y: text "Use"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-card. Prop wired in CouncilsPage → sets the active council and navigates to chat.
+
+  - id: council-card-unarchive
+    type: button
+    label: "Unarchive"
+    component: button.card-btn.primary
+    source: frontend/src/components/council/CouncilCard.jsx:55
+    handler: onUnarchive (prop)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: shown only on archived cards
+    a11y: text "Unarchive"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-card. Prop → PATCH un-archive in CouncilsPage.
+
+  - id: council-card-duplicate
+    type: button
+    label: "Duplicate"
+    component: button.card-btn
+    source: frontend/src/components/council/CouncilCard.jsx:58
+    handler: onDuplicate (prop)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "Duplicate"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-card. Forks a built-in or owned council (duplicate endpoint in CouncilsPage).
+
+  - id: council-card-edit
+    type: button
+    label: "Edit"
+    component: button.card-btn
+    source: frontend/src/components/council/CouncilCard.jsx:61
+    handler: onEdit (prop)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "Edit"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-card. Navigates to /app/councils/{id}/edit.
+
+  - id: council-card-archive
+    type: button
+    label: "Archive"
+    component: button.card-btn
+    source: frontend/src/components/council/CouncilCard.jsx:64
+    handler: onArchive (prop)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "Archive"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-card. Prop → PATCH archive in CouncilsPage.
+
+  - id: council-card-delete
+    type: button
+    label: "Delete"
+    component: button.card-btn.danger
+    source: frontend/src/components/council/CouncilCard.jsx:67
+    handler: onDelete (prop)
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "Delete"; danger styling
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-card. Destructive; prop → DELETE council in CouncilsPage.
+
+  # ── ModelPicker (mounted in the council builder) ───────────────────────────
+  - id: model-picker-search-input
+    type: input
+    label: "Search models…"
+    component: input.picker-search-input
+    source: frontend/src/components/council/ModelPicker.jsx:17
+    handler: setSearch(e.target.value)
+    calls: []
+    reads-state: [search, filtered]
+    states: [default, focus]
+    disabled-when: never
+    a11y: placeholder "Search models…"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Client-side filter over the available model list.
+
+  - id: model-picker-item
+    type: button
+    label: "Toggle model (name)"
+    component: div.picker-item (clickable)
+    source: frontend/src/components/council/ModelPicker.jsx:37
+    handler: onToggle(model.id) (prop)
+    calls: []
+    reads-state: [selected, excludedSet, mode, maxReached]
+    states: [default, hover, selected, disabled]
+    disabled-when: excluded, or multi-select max reached and not already selected
+    a11y: clickable div (not native button); title shows the excluded reason
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-model (filtered.map); id on the template row. Toggles membership/chairman.

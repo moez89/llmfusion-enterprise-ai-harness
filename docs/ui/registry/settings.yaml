@@ -1,0 +1,53 @@
+# UI registry — /app/settings. Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# MfaSettings + PasswordSettings controls live in _settings-components.yaml.
+route: /app/settings
+page: Settings (profile; hosts MfaSettings + PasswordSettings)
+source: frontend/src/pages/SettingsPage.jsx
+
+elements:
+  - id: settings-email-input
+    type: input
+    label: "Email (read-only)"
+    component: native <input type=email disabled> .settings-input.disabled
+    source: frontend/src/pages/SettingsPage.jsx:40
+    handler: none (display of user.email)
+    calls: []
+    reads-state: [user.email]
+    states: [disabled]
+    disabled-when: always (account email is not editable here)
+    a11y: label "Email"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Present for completeness; the field is a permanently disabled display.
+  - id: settings-display-name-input
+    type: input
+    label: "Display name"
+    component: native <input type=text maxLength=100> .settings-input
+    source: frontend/src/pages/SettingsPage.jsx:45
+    handler: setDisplayName(e.target.value)
+    calls: []
+    reads-state: [displayName]
+    states: [default, focus]
+    disabled-when: never
+    a11y: label "Display name"; placeholder "Your name"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: settings-save
+    type: button
+    label: "Save changes / Saving… / Saved!"
+    component: native <button type=submit> .settings-save-btn
+    source: frontend/src/pages/SettingsPage.jsx:55
+    handler: handleSave -> api.updateMe({ display_name })
+    calls:
+      - PUT /api/auth/me
+    reads-state: [saving, saved]
+    states: [default, hover, focus, loading, success, disabled]
+    disabled-when: saving is true
+    a11y: label cycles "Save changes" -> "Saving…" -> "Saved!"
+    analytics: none
+    tests: []
+    critical: false
+    notes: MfaSettings and PasswordSettings render as child components (own registry entries).

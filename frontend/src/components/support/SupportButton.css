@@ -1,0 +1,35 @@
+.support-fab {
+  position: fixed;
+  right: 24px;
+  /* Sit above the chat composer so it doesn't overlap the Send button. */
+  bottom: 160px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: var(--btn);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-cta);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  z-index: 1100;
+}
+
+.support-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(217, 119, 87, .4);
+}
+
+.support-fab:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .support-fab {
+    right: 16px;
+    bottom: 140px;
+  }
+}

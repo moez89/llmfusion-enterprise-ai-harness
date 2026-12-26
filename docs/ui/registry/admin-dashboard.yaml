@@ -1,0 +1,199 @@
+# UI registry — /app/admin/dashboard (platform Dashboard, admin). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /app/admin/dashboard
+page: Admin dashboard (platform usage & cost)
+source: frontend/src/pages/AdminDashboardPage.jsx
+
+elements:
+  - id: admin-dashboard-back-to-chat
+    type: link
+    label: "← Back to chat"
+    component: <Link>.dash-denied-link
+    source: frontend/src/pages/AdminDashboardPage.jsx:141
+    handler: react-router navigation to /app/chat
+    calls: []
+    reads-state: [adminCheck.isAdmin]
+    states: [default, hover]
+    disabled-when: only rendered on the "Admin access required" panel (non-admins)
+    a11y: text "← Back to chat"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Recovery link for a signed-in non-admin (added in PR #135).
+
+  - id: admin-dashboard-tile
+    type: button
+    label: "KPI tile (drill)"
+    component: button.tile (Tile component)
+    source: frontend/src/pages/AdminDashboardPage.jsx:61
+    handler: onClick prop -> setDrill(...)
+    calls: []
+    reads-state: [summary, financials]
+    states: [default, hover, active]
+    disabled-when: never (clickable only when a detail/drill is available)
+    a11y: label/value/sub; expand icon when drillable
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-tile; ONE id on the shared Tile template button (rendered per KPI). Opens a local drill panel.
+
+  - id: admin-dashboard-drill-close
+    type: button
+    label: "Close drill panel (×)"
+    component: button.drill-close (DrillPanel component)
+    source: frontend/src/pages/AdminDashboardPage.jsx:76
+    handler: onClose -> setDrill(null)
+    calls: []
+    reads-state: [drill]
+    states: [default, hover]
+    disabled-when: rendered only while a drill panel is open
+    a11y: "×" glyph
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-panel; ONE id on the shared DrillPanel template button.
+
+  - id: admin-dashboard-range-btn
+    type: button
+    label: "Date range (24H/7D/30D/90D/All)"
+    component: button.range-btn
+    source: frontend/src/pages/AdminDashboardPage.jsx:174
+    handler: setDays(opt.value)
+    calls:
+      - GET /api/admin/dashboard   # via api.getAdminDashboard on range change
+    reads-state: [days]
+    states: [default, hover, active]
+    disabled-when: never
+    a11y: active carries .active
+    analytics: none
+    tests: []
+    critical: false
+    notes: Per-range (RANGE_OPTIONS.map); id on the template button.
+
+  - id: admin-dashboard-refresh
+    type: button
+    label: "Refresh"
+    component: button.dash-refresh-btn
+    source: frontend/src/pages/AdminDashboardPage.jsx:182
+    handler: refresh()
+    calls:
+      - GET /api/admin/dashboard
+    reads-state: [loading, refreshing]
+    states: [default, hover, disabled]
+    disabled-when: busy (loading || refreshing)
+    a11y: text "Refresh"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Revalidates the current range (stale-while-revalidate).
+
+  - id: admin-dashboard-panel-daily
+    type: button
+    label: "Daily cost chart (drill)"
+    component: div.tile-panel (clickable)
+    source: frontend/src/pages/AdminDashboardPage.jsx:269
+    handler: setDrill('daily')
+    calls: []
+    reads-state: [daily_cost]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable div (not keyboard-focusable); Tile buttons are the primary drill affordance
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable chart panel; opens the daily-cost drill.
+
+  - id: admin-dashboard-panel-providers
+    type: button
+    label: "Providers chart (drill)"
+    component: div.tile-panel (clickable)
+    source: frontend/src/pages/AdminDashboardPage.jsx:294
+    handler: setDrill('providers')
+    calls: []
+    reads-state: [provider_breakdown]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable div (not keyboard-focusable)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable chart panel; opens the providers drill.
+
+  - id: admin-dashboard-panel-platforms
+    type: button
+    label: "Platforms chart (drill)"
+    component: div.tile-panel (clickable)
+    source: frontend/src/pages/AdminDashboardPage.jsx:319
+    handler: setDrill('platforms')
+    calls: []
+    reads-state: [platform_breakdown]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable div (not keyboard-focusable)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable chart panel; opens the platforms drill.
+
+  - id: admin-dashboard-panel-gateways
+    type: button
+    label: "Gateways chart (drill)"
+    component: div.tile-panel (clickable)
+    source: frontend/src/pages/AdminDashboardPage.jsx:347
+    handler: setDrill('gateways')
+    calls: []
+    reads-state: [gateway_breakdown]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable div (not keyboard-focusable)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable chart panel; opens the gateways drill.
+
+  - id: admin-dashboard-panel-failures
+    type: button
+    label: "Failures chart (drill)"
+    component: div.tile-panel (clickable)
+    source: frontend/src/pages/AdminDashboardPage.jsx:532
+    handler: setDrill('failures')
+    calls: []
+    reads-state: [model_health]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable div (not keyboard-focusable)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable chart panel; opens the failures drill.
+
+  - id: admin-dashboard-panel-users
+    type: button
+    label: "Top users (drill)"
+    component: div.tile-panel (clickable)
+    source: frontend/src/pages/AdminDashboardPage.jsx:566
+    handler: setDrill('users')
+    calls: []
+    reads-state: [top_users]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable div (not keyboard-focusable)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable panel; opens the top-users drill.
+
+  - id: admin-dashboard-panel-activity
+    type: button
+    label: "Recent activity (drill)"
+    component: div.tile-panel (clickable)
+    source: frontend/src/pages/AdminDashboardPage.jsx:590
+    handler: setDrill('activity')
+    calls: []
+    reads-state: [recent_activity]
+    states: [default, hover]
+    disabled-when: never
+    a11y: clickable div (not keyboard-focusable)
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable panel; opens the recent-activity drill.

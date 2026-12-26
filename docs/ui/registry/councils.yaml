@@ -1,0 +1,38 @@
+# UI registry — /app/councils (My Councils list). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# Per-council card controls live in _council-components.yaml (CouncilCard).
+route: /app/councils
+page: My Councils
+source: frontend/src/pages/CouncilsPage.jsx
+
+elements:
+  - id: councils-new-council
+    type: button
+    label: "+ New Council"
+    component: button.create-btn
+    source: frontend/src/pages/CouncilsPage.jsx:97
+    handler: navigate('/app/councils/new')
+    calls: []
+    reads-state: []
+    states: [default, hover]
+    disabled-when: never
+    a11y: text "+ New Council"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Opens the council builder.
+
+  - id: councils-archived-toggle
+    type: button
+    label: "Archived (n)"
+    component: button.archived-toggle
+    source: frontend/src/pages/CouncilsPage.jsx:149
+    handler: setShowArchived(v => !v)
+    calls: []
+    reads-state: [showArchived, archived]
+    states: [default, hover, expanded]
+    disabled-when: only rendered when archived.length > 0
+    a11y: chevron + "Archived (count)"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Reveals archived council cards (rendered via CouncilCard, see _council-components.yaml).

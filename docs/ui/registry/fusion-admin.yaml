@@ -1,0 +1,244 @@
+# UI registry — /app/fusion-admin (Fusion operator console, admin). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# All controls proxy through api.fusionAdmin(...) -> /api/fusion/admin/* (gateway key applied server-side).
+route: /app/fusion-admin
+page: Fusion Admin (audit chain / usage / vault / orgs / errors)
+source: frontend/src/pages/FusionAdminPage.jsx
+
+elements:
+  - id: fusion-admin-refresh
+    type: button
+    label: "Refresh"
+    component: button.fa-btn
+    source: frontend/src/pages/FusionAdminPage.jsx:177
+    handler: load()
+    calls:
+      - GET /api/fusion/admin/audit/status
+      - GET /api/fusion/admin/usage
+      - GET /api/fusion/admin/vault/stats
+      - GET /api/fusion/admin/orgs
+      - GET /api/fusion/admin/errors
+    reads-state: [busy]
+    states: [default, hover, disabled]
+    disabled-when: busy
+    a11y: text "Refresh"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Reloads every console card.
+
+  - id: fusion-admin-export-audit
+    type: button
+    label: "Export audit"
+    component: button.fa-btn.ghost
+    source: frontend/src/pages/FusionAdminPage.jsx:178
+    handler: exportAudit()
+    calls:
+      - GET /api/fusion/admin/audit/export?limit=5000
+    reads-state: [busy]
+    states: [default, hover, disabled]
+    disabled-when: busy
+    a11y: text "Export audit"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Downloads the hash-chained audit log.
+
+  - id: fusion-admin-copy-all-md
+    type: button
+    label: "Copy all as Markdown"
+    component: button.fa-btn.ghost
+    source: frontend/src/pages/FusionAdminPage.jsx:216
+    handler: copyMarkdown(all issues, 'all')
+    calls: []
+    reads-state: [errorLog.issues, copied]
+    states: [default, hover, disabled]
+    disabled-when: no Sentry issues
+    a11y: label swaps to "Copied!" for ~1.8s
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clipboard copy of all error issues as Markdown.
+
+  - id: fusion-admin-issue-toggle
+    type: button
+    label: "Expand issue"
+    component: button.fa-link
+    source: frontend/src/pages/FusionAdminPage.jsx:241
+    handler: toggleIssue(i.id)
+    calls:
+      - GET /api/fusion/admin/errors/{id}   # lazy detail on expand
+    reads-state: [expanded, details]
+    states: [default, hover, expanded]
+    disabled-when: never
+    a11y: ▸/▾ prefix + issue title
+    analytics: none
+    tests: ["src/pages/FusionAdminPage.test.jsx :: expands an issue to show the trimmed exception summary"]
+    critical: false
+    notes: Per-issue (issues.map); id on the template button.
+
+  - id: fusion-admin-issue-copy-md
+    type: button
+    label: "Copy as Markdown"
+    component: button.fa-btn.ghost
+    source: frontend/src/pages/FusionAdminPage.jsx:251
+    handler: copyMarkdown(issueMarkdown(i), i.id)
+    calls: []
+    reads-state: [copied, details]
+    states: [default, hover]
+    disabled-when: never
+    a11y: label swaps to "Copied!" for ~1.8s
+    analytics: none
+    tests: ["src/pages/FusionAdminPage.test.jsx :: renders Sentry issues and copies one as markdown"]
+    critical: false
+    notes: Per-issue (issues.map); id on the template button.
+
+  - id: fusion-admin-audit-older
+    type: button
+    label: "← older"
+    component: button.fa-btn.ghost
+    source: frontend/src/pages/FusionAdminPage.jsx:311
+    handler: gotoAuditPage(auditPage + 1)
+    calls:
+      - GET /api/fusion/admin/audit/export
+    reads-state: [busy, auditPage, auditTotal]
+    states: [default, hover, disabled]
+    disabled-when: busy or (auditPage+1)*AUDIT_PAGE >= auditTotal
+    a11y: text "← older"
+    analytics: none
+    tests: ["src/pages/FusionAdminPage.test.jsx :: renders the anonymization table newest-first and pages back"]
+    critical: false
+    notes: Audit-table pager (older).
+
+  - id: fusion-admin-audit-newer
+    type: button
+    label: "newer →"
+    component: button.fa-btn.ghost
+    source: frontend/src/pages/FusionAdminPage.jsx:319
+    handler: gotoAuditPage(auditPage - 1)
+    calls:
+      - GET /api/fusion/admin/audit/export
+    reads-state: [busy, auditPage]
+    states: [default, hover, disabled]
+    disabled-when: busy or auditPage === 0
+    a11y: text "newer →"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Audit-table pager (newer).
+
+  - id: fusion-admin-new-org-id
+    type: input
+    label: "org id (e.g. acme)"
+    component: input.fa-input
+    source: frontend/src/pages/FusionAdminPage.jsx:369
+    handler: setNewOrg(e.target.value)
+    calls: []
+    reads-state: [newOrg]
+    states: [default, focus]
+    disabled-when: never
+    a11y: placeholder "org id (e.g. acme)"
+    analytics: none
+    tests: []
+    critical: false
+    notes: New-org identifier field.
+
+  - id: fusion-admin-new-org-name
+    type: input
+    label: "display name"
+    component: input.fa-input
+    source: frontend/src/pages/FusionAdminPage.jsx:376
+    handler: setNewOrgName(e.target.value)
+    calls: []
+    reads-state: [newOrgName]
+    states: [default, focus]
+    disabled-when: never
+    a11y: placeholder "display name"
+    analytics: none
+    tests: []
+    critical: false
+    notes: New-org display-name field.
+
+  - id: fusion-admin-create-org
+    type: button
+    label: "Create org"
+    component: button.fa-btn
+    source: frontend/src/pages/FusionAdminPage.jsx:383
+    handler: run(() => api.fusionAdmin('orgs', {POST, json}))
+    calls:
+      - POST /api/fusion/admin/orgs
+    reads-state: [busy, newOrg]
+    states: [default, hover, disabled]
+    disabled-when: busy or !newOrg.trim()
+    a11y: text "Create org"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Provisions a new org; clears the inputs on success.
+
+  - id: fusion-admin-org-rotate
+    type: button
+    label: "rotate"
+    component: button.fa-btn.ghost
+    source: frontend/src/pages/FusionAdminPage.jsx:419
+    handler: run(() => api.fusionAdmin('orgs/{id}/rotate', {POST}))
+    calls:
+      - POST /api/fusion/admin/orgs/{id}/rotate
+    reads-state: [busy]
+    states: [default, hover, disabled]
+    disabled-when: busy
+    a11y: text "rotate"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-org (orgs.map); id on the template button. Rotates the org's gateway key.
+
+  - id: fusion-admin-org-set-byok
+    type: button
+    label: "set BYOK"
+    component: button.fa-btn.ghost
+    source: frontend/src/pages/FusionAdminPage.jsx:423
+    handler: window.prompt -> run(() => api.fusionAdmin('orgs/{id}/byok', {PUT, json}))
+    calls:
+      - PUT /api/fusion/admin/orgs/{id}/byok
+    reads-state: [busy]
+    states: [default, hover, disabled]
+    disabled-when: busy
+    a11y: text "set BYOK"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-org; stores an encrypted provider key (bring-your-own-key).
+
+  - id: fusion-admin-org-clear-byok
+    type: button
+    label: "clear"
+    component: button.fa-btn.danger
+    source: frontend/src/pages/FusionAdminPage.jsx:430
+    handler: window.confirm -> run(() => api.fusionAdmin('orgs/{id}/byok', {DELETE}))
+    calls:
+      - DELETE /api/fusion/admin/orgs/{id}/byok
+    reads-state: [busy]
+    states: [default, hover, disabled]
+    disabled-when: busy
+    a11y: text "clear"; danger styling
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-org; destructive — clears BYOK, falling back to the platform pool.
+
+  - id: fusion-admin-org-toggle
+    type: button
+    label: "enable / disable"
+    component: button.fa-btn.ghost
+    source: frontend/src/pages/FusionAdminPage.jsx:438
+    handler: run(() => api.fusionAdmin('orgs/{id}/'+(enabled?'disable':'enable'), {POST}))
+    calls:
+      - POST /api/fusion/admin/orgs/{id}/{enable|disable}
+    reads-state: [busy, o.enabled]
+    states: [default, hover, disabled]
+    disabled-when: busy
+    a11y: label reflects the next action (enable/disable)
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-org; enables or disables the org's gateway access.

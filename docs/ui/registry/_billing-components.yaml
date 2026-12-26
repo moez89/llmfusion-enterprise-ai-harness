@@ -1,0 +1,56 @@
+# UI registry — billing feature components. Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# NOTE: UsageHistory.jsx renders presentational tables only (no interactive
+# controls), so it contributes no ids. Only CreditPurchase has controls.
+sources:
+  - frontend/src/components/billing/CreditPurchase.jsx
+
+elements:
+  - id: credit-purchase-pack
+    type: button
+    label: "Buy credit pack (label)"
+    component: button.pack-card
+    source: frontend/src/components/billing/CreditPurchase.jsx:51
+    handler: handleBuy(pack.amount_cents)
+    calls:
+      - POST /api/billing/checkout/credits   # Stripe checkout; redirects to Stripe
+    reads-state: [packs, busy]
+    states: [default, hover, disabled, loading]
+    disabled-when: busy (redirecting)
+    a11y: pack amount + "Buy"/"Redirecting…"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Per-pack (packs.map); id on the template button. Starts a Stripe checkout for a preset pack.
+
+  - id: credit-purchase-custom-input
+    type: input
+    label: "Custom amount ($)"
+    component: input#custom-topup[type=number]
+    source: frontend/src/components/billing/CreditPurchase.jsx:67
+    handler: setCustomAmount(e.target.value)
+    calls: []
+    reads-state: [customAmount, busy]
+    states: [default, focus, disabled]
+    disabled-when: busy
+    a11y: labeled "Custom amount"; min = minDollars
+    analytics: none
+    tests: []
+    critical: false
+    notes: Dollar amount for a custom top-up.
+
+  - id: credit-purchase-custom-buy
+    type: button
+    label: "Buy custom amount"
+    component: button.custom-amount-btn
+    source: frontend/src/components/billing/CreditPurchase.jsx:78
+    handler: handleCustomBuy()
+    calls:
+      - POST /api/billing/checkout/credits
+    reads-state: [customAmount, busy]
+    states: [default, hover, disabled]
+    disabled-when: busy or empty customAmount
+    a11y: text label
+    analytics: none
+    tests: []
+    critical: true
+    notes: Starts a Stripe checkout for the entered custom amount.

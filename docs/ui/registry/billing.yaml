@@ -1,0 +1,23 @@
+# UI registry — /app/billing (Usage & Billing). Schema: docs/DOCUMENTATION-STANDARD.md §5.
+# Credit-purchase controls live in _billing-components.yaml (CreditPurchase).
+route: /app/billing
+page: Billing & Usage
+source: frontend/src/pages/BillingPage.jsx
+
+elements:
+  - id: billing-manage-billing
+    type: button
+    label: "Manage billing"
+    component: button.manage-billing-btn
+    source: frontend/src/pages/BillingPage.jsx:103
+    handler: handleManageBilling()
+    calls:
+      - POST /api/billing/portal   # Stripe billing-portal session; redirects to Stripe
+    reads-state: [subscription.has_stripe_customer]
+    states: [default, hover]
+    disabled-when: only rendered when the user has a Stripe customer
+    a11y: text "Manage billing"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Opens the Stripe billing portal (return_url back to /app/billing).

@@ -1,0 +1,52 @@
+.notify-optin {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  background: color-mix(in srgb, var(--blue, #4a90e2) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--blue, #4a90e2) 25%, transparent);
+  border-radius: 8px;
+  font-family: var(--display, sans-serif);
+  font-size: 13px;
+  color: var(--ink, #333);
+}
+
+.notify-optin-btn {
+  border: none;
+  background: var(--blue, #4a90e2);
+  color: #fff;
+  font-family: var(--display, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: filter var(--dur, .2s) var(--ease, ease);
+}
+.notify-optin-btn:hover {
+  filter: brightness(1.05);
+}
+
+.notify-optin-on {
+  background: rgba(123, 191, 106, 0.10);
+  border-color: rgba(123, 191, 106, 0.4);
+}
+
+.notify-optin-muted {
+  background: var(--cream, #f7f5f1);
+  border-color: var(--hair, #e6e6e6);
+  color: var(--mid-gray, #777);
+  font-style: italic;
+}
+
+.notify-optin-link {
+  border: none;
+  background: none;
+  color: var(--mid-gray, #777);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+}

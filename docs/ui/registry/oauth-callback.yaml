@@ -1,0 +1,23 @@
+# UI registry — /auth/:provider/callback. Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /auth/:provider/callback
+page: OAuth callback (code exchange)
+source: frontend/src/pages/OAuthCallbackPage.jsx
+
+elements:
+  - id: oauth-callback-login-link
+    type: link
+    label: "Back to sign in"
+    component: react-router <Link to="/login">
+    source: frontend/src/pages/OAuthCallbackPage.jsx:45
+    handler: navigate to /login
+    calls: []
+    reads-state: [error]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: footer link
+    analytics: none
+    tests: []
+    critical: false
+    notes: >
+      Only rendered in the error state. The code/state exchange
+      (POST /api/auth/oauth/:provider/callback) runs once in an effect, not via a control.

@@ -1,0 +1,647 @@
+# UI registry — / (landing page). Scope `landing-`.
+# The landing page carries its OWN chrome (topbar + footer), not <MarketingChrome>.
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /
+page: Landing (marketing home)
+source: frontend/src/pages/LandingPage.jsx
+
+elements:
+  - id: landing-logo-home
+    type: link
+    label: "LLM Fusion (logo → home)"
+    component: native <a href="/"> .lp-logo-link (BrandMark + wordmark)
+    source: frontend/src/pages/LandingPage.jsx:85
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "LLM Fusion"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/".
+  - id: landing-nav-how
+    type: link
+    label: "Top-nav → How it works"
+    component: native <a href="#how-it-works"> in .lp-topnav
+    source: frontend/src/pages/LandingPage.jsx:90
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "How it works"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #how-it-works.
+  - id: landing-nav-benchmarks
+    type: link
+    label: "Top-nav → Benchmarks"
+    component: native <a href="/benchmarks"> in .lp-topnav
+    source: frontend/src/pages/LandingPage.jsx:91
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Benchmarks"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/benchmarks".
+  - id: landing-nav-models
+    type: link
+    label: "Top-nav → Models"
+    component: native <a href="/models"> in .lp-topnav
+    source: frontend/src/pages/LandingPage.jsx:92
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Models"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/models".
+  - id: landing-nav-confidence
+    type: link
+    label: "Top-nav → Confidence"
+    component: native <a href="/confidence"> in .lp-topnav
+    source: frontend/src/pages/LandingPage.jsx:93
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Confidence"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/confidence".
+  - id: landing-nav-pricing
+    type: link
+    label: "Top-nav → Pricing"
+    component: native <a href="#pricing"> in .lp-topnav
+    source: frontend/src/pages/LandingPage.jsx:94
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Pricing"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #pricing.
+  - id: landing-signin
+    type: button
+    label: "Sign in (topbar)"
+    component: native <button> .lp-btn-ghost
+    source: frontend/src/pages/LandingPage.jsx:97
+    handler: navigate('/login')
+    calls:
+      - client-route → /login
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Sign in"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: landing-get-apikey
+    type: button
+    label: "Get API Key (topbar)"
+    component: native <button> .lp-btn-primary
+    source: frontend/src/pages/LandingPage.jsx:98
+    handler: goSignup -> navigate('/signup')
+    calls:
+      - client-route → /signup
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Get API Key"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary topbar CTA.
+  - id: landing-menu-toggle
+    type: button
+    label: "Open/close mobile menu"
+    component: native <button> .lp-menu-toggle (hamburger/X icon)
+    source: frontend/src/pages/LandingPage.jsx:100
+    handler: setMenuOpen(o => !o)
+    calls: []
+    reads-state: [menuOpen]
+    states: [default, hover, focus, active]
+    disabled-when: never (shown on narrow viewports)
+    a11y: aria-label toggles "Open menu"/"Close menu"; aria-expanded=menuOpen
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: landing-mobile-how
+    type: link
+    label: "Mobile menu → How it works"
+    component: native <a href="#how-it-works"> in .lp-mobile-menu
+    source: frontend/src/pages/LandingPage.jsx:117
+    handler: onClick setMenuOpen(false) + in-page anchor
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "How it works"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #how-it-works; closes the menu.
+  - id: landing-mobile-benchmarks
+    type: link
+    label: "Mobile menu → Benchmarks"
+    component: native <a href="/benchmarks"> in .lp-mobile-menu
+    source: frontend/src/pages/LandingPage.jsx:118
+    handler: onClick setMenuOpen(false) + native href navigation
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Benchmarks"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/benchmarks"; closes the menu.
+  - id: landing-mobile-models
+    type: link
+    label: "Mobile menu → Models"
+    component: native <a href="/models"> in .lp-mobile-menu
+    source: frontend/src/pages/LandingPage.jsx:119
+    handler: onClick setMenuOpen(false) + native href navigation
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Models"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/models"; closes the menu.
+  - id: landing-mobile-confidence
+    type: link
+    label: "Mobile menu → Confidence"
+    component: native <a href="/confidence"> in .lp-mobile-menu
+    source: frontend/src/pages/LandingPage.jsx:120
+    handler: onClick setMenuOpen(false) + native href navigation
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Confidence"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/confidence"; closes the menu.
+  - id: landing-mobile-use-cases
+    type: link
+    label: "Mobile menu → Use cases"
+    component: native <a href="/use-cases"> in .lp-mobile-menu
+    source: frontend/src/pages/LandingPage.jsx:121
+    handler: onClick setMenuOpen(false) + native href navigation
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Use cases"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/use-cases"; closes the menu.
+  - id: landing-mobile-pricing
+    type: link
+    label: "Mobile menu → Pricing"
+    component: native <a href="#pricing"> in .lp-mobile-menu
+    source: frontend/src/pages/LandingPage.jsx:122
+    handler: onClick setMenuOpen(false) + in-page anchor
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Pricing"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #pricing; closes the menu.
+  - id: landing-mobile-signin
+    type: button
+    label: "Sign in (mobile menu)"
+    component: native <button> .lp-btn-ghost in .lp-mobile-menu-actions
+    source: frontend/src/pages/LandingPage.jsx:124
+    handler: setMenuOpen(false) + navigate('/login')
+    calls:
+      - client-route → /login
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Sign in"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: landing-mobile-get-apikey
+    type: button
+    label: "Get API Key (mobile menu)"
+    component: native <button> .lp-btn-primary in .lp-mobile-menu-actions
+    source: frontend/src/pages/LandingPage.jsx:125
+    handler: setMenuOpen(false) + goSignup -> navigate('/signup')
+    calls:
+      - client-route → /signup
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Get API Key"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Mobile mirror of landing-get-apikey.
+  - id: landing-hero-start
+    type: button
+    label: "Start for free (hero)"
+    component: native <button> .lp-btn-primary.lp-btn-lg
+    source: frontend/src/pages/LandingPage.jsx:144
+    handler: goSignup -> navigate('/signup')
+    calls:
+      - client-route → /signup
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Start for free"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary hero CTA.
+  - id: landing-hero-signin
+    type: button
+    label: "Sign in → (hero)"
+    component: native <button> .lp-btn-ghost.lp-btn-lg
+    source: frontend/src/pages/LandingPage.jsx:145
+    handler: navigate('/login')
+    calls:
+      - client-route → /login
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Sign in →"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: landing-api-get-key
+    type: button
+    label: "Get your API key → (API section)"
+    component: native <button> .lp-btn-primary
+    source: frontend/src/pages/LandingPage.jsx:248
+    handler: goSignup -> navigate('/signup')
+    calls:
+      - client-route → /signup
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Get your API key →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Developer-API section CTA.
+  - id: landing-api-docs-link
+    type: link
+    label: "View full API docs →"
+    component: native <a href="/developers"> .lp-api-docs-link
+    source: frontend/src/pages/LandingPage.jsx:249
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "View full API docs →"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/developers".
+  - id: landing-code-tab
+    type: tab
+    label: "Code-sample language tab (per-item)"
+    component: native <button> .lp-code-tab (Object.keys(CODE_SAMPLES).map template)
+    source: frontend/src/pages/LandingPage.jsx:254
+    handler: setCodeTab(t)
+    calls: []
+    reads-state: [codeTab]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label per language key
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per CODE_SAMPLES key (id on template element); active tab has .active.
+  - id: landing-pricing-start
+    type: button
+    label: "Get started free (pricing)"
+    component: native <button> .lp-plan-btn.lp-plan-btn-featured
+    source: frontend/src/pages/LandingPage.jsx:279
+    handler: goSignup -> navigate('/signup')
+    calls:
+      - client-route → /signup
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Get started free"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Pricing-card CTA.
+  - id: landing-cta-email
+    type: input
+    label: "Email (CTA band)"
+    component: native <input type=email> .lp-cta-input
+    source: frontend/src/pages/LandingPage.jsx:292
+    handler: setEmail(e.target.value)
+    calls: []
+    reads-state: [email]
+    states: [default, focus]
+    disabled-when: never
+    a11y: placeholder "your@email.com"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Value is not currently forwarded; the form submit routes to /signup.
+  - id: landing-cta-submit
+    type: button
+    label: "Get started free → (CTA band submit)"
+    component: native <button type=submit> .lp-btn-primary.lp-btn-lg
+    source: frontend/src/pages/LandingPage.jsx:299
+    handler: form onSubmit=goSignup -> navigate('/signup')
+    calls:
+      - client-route → /signup
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Get started free →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Submits the CTA-band form.
+  - id: landing-footer-how
+    type: link
+    label: "Footer → How it works"
+    component: native <a href="#how-it-works"> in footer "Product" column
+    source: frontend/src/pages/LandingPage.jsx:315
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "How it works"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #how-it-works.
+  - id: landing-footer-benchmarks
+    type: link
+    label: "Footer → Benchmarks"
+    component: native <a href="/benchmarks"> in footer "Product" column
+    source: frontend/src/pages/LandingPage.jsx:316
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Benchmarks"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/benchmarks".
+  - id: landing-footer-models
+    type: link
+    label: "Footer → Models"
+    component: native <a href="/models"> in footer "Product" column
+    source: frontend/src/pages/LandingPage.jsx:317
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Models"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/models".
+  - id: landing-footer-confidence
+    type: link
+    label: "Footer → Confidence"
+    component: native <a href="/confidence"> in footer "Product" column
+    source: frontend/src/pages/LandingPage.jsx:318
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Confidence"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/confidence".
+  - id: landing-footer-pricing
+    type: link
+    label: "Footer → Pricing"
+    component: native <a href="#pricing"> in footer "Product" column
+    source: frontend/src/pages/LandingPage.jsx:319
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Pricing"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #pricing.
+  - id: landing-footer-faq
+    type: link
+    label: "Footer → FAQ"
+    component: native <a href="/faq"> in footer "Product" column
+    source: frontend/src/pages/LandingPage.jsx:320
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "FAQ"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/faq".
+  - id: landing-footer-vs-routers
+    type: link
+    label: "Footer → vs. LLM Routers"
+    component: native <a href="/vs-routers"> in footer "Compare" column
+    source: frontend/src/pages/LandingPage.jsx:324
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "vs. LLM Routers"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/vs-routers".
+  - id: landing-footer-vs-single-model
+    type: link
+    label: "Footer → vs. Single-Model AI"
+    component: native <a href="/vs-single-model"> in footer "Compare" column
+    source: frontend/src/pages/LandingPage.jsx:325
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "vs. Single-Model AI"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/vs-single-model".
+  - id: landing-footer-use-cases
+    type: link
+    label: "Footer → Use cases"
+    component: native <a href="/use-cases"> in footer "Compare" column
+    source: frontend/src/pages/LandingPage.jsx:326
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Use cases"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/use-cases".
+  - id: landing-footer-methodology
+    type: link
+    label: "Footer → Methodology"
+    component: native <a href="/methodology"> in footer "Compare" column
+    source: frontend/src/pages/LandingPage.jsx:327
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Methodology"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/methodology".
+  - id: landing-footer-signup
+    type: link
+    label: "Footer → Sign up"
+    component: native <a href="/signup"> in footer "Account" column
+    source: frontend/src/pages/LandingPage.jsx:331
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Sign up"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/signup".
+  - id: landing-footer-login
+    type: link
+    label: "Footer → Sign in"
+    component: native <a href="/login"> in footer "Account" column
+    source: frontend/src/pages/LandingPage.jsx:332
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Sign in"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/login".
+  - id: landing-footer-billing
+    type: link
+    label: "Footer → Billing"
+    component: native <a href="/app/billing"> in footer "Account" column
+    source: frontend/src/pages/LandingPage.jsx:333
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Billing"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/app/billing" (behind auth).
+  - id: landing-footer-settings
+    type: link
+    label: "Footer → Settings"
+    component: native <a href="/app/settings"> in footer "Account" column
+    source: frontend/src/pages/LandingPage.jsx:334
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Settings"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/app/settings" (behind auth).
+  - id: landing-footer-contact
+    type: link
+    label: "Footer → Contact"
+    component: native <a href="mailto:hello@llmfusion.app"> in footer "Company" column
+    source: frontend/src/pages/LandingPage.jsx:338
+    handler: none (mailto)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Contact"
+    analytics: none
+    tests: []
+    critical: false
+    notes: mailto hello@llmfusion.app.
+  - id: landing-footer-privacy
+    type: link
+    label: "Footer → Privacy"
+    component: native <a href="/privacy"> in footer "Company" column
+    source: frontend/src/pages/LandingPage.jsx:339
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Privacy"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/privacy".
+  - id: landing-footer-terms
+    type: link
+    label: "Footer → Terms"
+    component: native <a href="/terms"> in footer "Company" column
+    source: frontend/src/pages/LandingPage.jsx:340
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Terms"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/terms".

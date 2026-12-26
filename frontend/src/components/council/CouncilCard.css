@@ -1,0 +1,137 @@
+.council-card {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.15s;
+}
+
+.council-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+
+.council-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.council-card-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--charcoal);
+  flex: 1;
+}
+
+.template-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: rgba(106,155,204,.12);
+  color: var(--blue);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.default-badge {
+  font-size: 11px;
+  background: #e6f4ea;
+  color: #137333;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.archived-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: rgba(0,0,0,0.05);
+  color: var(--mid-gray);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.council-card.archived {
+  opacity: 0.72;
+  background: var(--cream);
+}
+
+.council-card.default {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 1px #4a90e2;
+}
+
+.card-btn.primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.council-card-desc {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--mid-gray);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.council-card-models {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mid-gray);
+}
+
+.chairman-name {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.council-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.model-chip {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  background: var(--cream);
+  color: var(--ink-soft);
+  padding: 3px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--hair);
+}
+
+.model-chip.more {
+  background: rgba(106,155,204,.1);
+  color: var(--blue);
+  border-color: rgba(106,155,204,.2);
+}
+
+.council-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.card-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.card-btn:hover { background: var(--cream); }
+.card-btn.primary { background: var(--btn); color: var(--white); border-color: var(--btn); }
+.card-btn.primary:hover { filter: brightness(1.08); }
+.card-btn.danger:hover { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }

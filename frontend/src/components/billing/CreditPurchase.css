@@ -1,0 +1,108 @@
+.credit-purchase-sub {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--mid-gray);
+  margin: 0 0 14px 0;
+}
+
+.packs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.pack-card {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.pack-card:hover:not(:disabled) {
+  border-color: var(--orange);
+  box-shadow: 0 2px 8px rgba(217,119,87,.12);
+}
+
+.pack-card:disabled { opacity: 0.6; cursor: default; }
+
+.pack-amount {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.pack-action {
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.custom-amount {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.custom-amount label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.custom-amount-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.custom-amount-row .dollar-sign {
+  font-size: 18px;
+  font-weight: 600;
+  color: #666;
+}
+
+.custom-amount-row input {
+  flex: 1;
+  padding: 9px 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 7px;
+  font-size: 14px;
+  min-width: 0;
+}
+
+.custom-amount-row input:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74,144,226,0.12);
+}
+
+.custom-amount-btn {
+  padding: 9px 16px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.custom-amount-btn:hover:not(:disabled) { background: #357abd; }
+.custom-amount-btn:disabled { background: #e0e0e0; color: #999; cursor: default; }
+
+.custom-amount-error {
+  margin-top: 8px;
+  color: #c0392b;
+  font-size: 12px;
+}

@@ -1,0 +1,93 @@
+.stage {
+  margin: 20px 0;
+  padding: 20px;
+  background: var(--cream);
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+}
+
+.stage-title {
+  margin: 0 0 16px 0;
+  color: var(--charcoal);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 6px 14px;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 6px 6px 0 0;
+  color: var(--mid-gray);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.tab:hover {
+  background: var(--light-gray);
+  color: var(--ink-soft);
+  border-color: var(--blue);
+}
+
+.tab.active {
+  background: var(--white);
+  color: var(--blue);
+  border-color: var(--blue);
+  border-bottom-color: var(--white);
+  font-weight: 600;
+}
+
+.tab-content {
+  background: var(--white);
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--hair);
+}
+
+.model-name {
+  color: var(--mid-gray);
+  font-size: 11px;
+  font-family: var(--mono);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.response-text {
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .stage { padding: 14px; margin: 14px 0; }
+  .tab-content { padding: 12px; }
+  /* One swipeable row instead of stacked wrapping rows. */
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}

@@ -1,0 +1,70 @@
+# UI registry — /vs-routers. Scope `vs-routers-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /vs-routers
+page: vs. LLM Routers (comparison)
+source: frontend/src/pages/VsRoutersPage.jsx
+
+elements:
+  - id: vs-routers-hero-cta
+    type: button
+    label: "Hero CTA (Get API Key)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/VsRoutersPage.jsx:36
+    handler: goCta('apikey', 'vsrouters-hero')
+    calls:
+      - client-route → /signup?ref=vsrouters-hero (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: hero CTA label
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary hero CTA.
+  - id: vs-routers-hero-table-link
+    type: link
+    label: "See the comparison"
+    component: native <a href="#table"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/VsRoutersPage.jsx:39
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "See the comparison"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #table.
+  - id: vs-routers-band-cta
+    type: button
+    label: "Band CTA (Get API Key / Open dashboard)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/VsRoutersPage.jsx:155
+    handler: goCta('apikey', 'vsrouters-band')
+    calls:
+      - client-route → /signup?ref=vsrouters-band (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key →" -> "Open dashboard →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Closing-band CTA.
+  - id: vs-routers-band-benchmarks
+    type: link
+    label: "See the benchmarks"
+    component: native <a href="/benchmarks"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/VsRoutersPage.jsx:156
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "See the benchmarks"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/benchmarks". The comparison table itself is static (no interactive controls).

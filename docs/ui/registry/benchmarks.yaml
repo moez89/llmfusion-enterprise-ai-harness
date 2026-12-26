@@ -1,0 +1,297 @@
+# UI registry — /benchmarks. Scope `benchmarks-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /benchmarks
+page: Benchmarks (model scores + council-ceiling builder)
+source: frontend/src/pages/BenchmarksPage.jsx
+
+elements:
+  - id: benchmarks-hero-run
+    type: button
+    label: "Run your own benchmark →"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/BenchmarksPage.jsx:174
+    handler: goCta('query', 'benchmarks-hero')
+    calls:
+      - client-route → /signup?ref=benchmarks-hero (logged out) or /app/chat (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Run your own benchmark →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Primary hero CTA.
+  - id: benchmarks-hero-builder-link
+    type: link
+    label: "Try the council builder"
+    component: native <a href="#council-builder"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/BenchmarksPage.jsx:177
+    handler: none (in-page anchor)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Try the council builder"
+    analytics: none
+    tests: []
+    critical: false
+    notes: in-page anchor scroll to #council-builder.
+  - id: benchmarks-picker-checkbox
+    type: input
+    label: "Council-member checkbox (per-item)"
+    component: native <input type=checkbox> inside .bm-picker-item (rows.map template)
+    source: frontend/src/pages/BenchmarksPage.jsx:214
+    handler: toggleSelect(r.model_id)
+    calls: []
+    reads-state: [selected]
+    states: [default, focus, checked]
+    disabled-when: never
+    a11y: checkbox labelled by adjacent model name
+    analytics: none
+    tests: []
+    critical: true
+    notes: One per model row (id on template element); toggles council membership and recomputes the ceiling chart.
+  - id: benchmarks-builder-try-link
+    type: link
+    label: "Try a real council query →"
+    component: native <a> .bm-builder-caveat link
+    source: frontend/src/pages/BenchmarksPage.jsx:247
+    handler: onClick preventDefault + goCta('query', 'benchmarks-builder')
+    calls:
+      - client-route → /signup?ref=benchmarks-builder (logged out) or /app/chat (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Try a real council query →"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href is a fallback; onClick routes via goCta.
+  - id: benchmarks-provider-chip
+    type: button
+    label: "Provider filter chip (per-item)"
+    component: native <button> .bm-chip (PROVIDERS.map template)
+    source: frontend/src/pages/BenchmarksPage.jsx:267
+    handler: setProviderFilter(p)
+    calls: []
+    reads-state: [providerFilter]
+    states: [default, hover, focus, active]
+    disabled-when: never
+    a11y: text label per provider
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per provider (id on template element); active chip has .on.
+  - id: benchmarks-sort-model
+    type: button
+    label: "Sort by model name (table header)"
+    component: clickable <th onClick=sortBy('display_name')>
+    source: frontend/src/pages/BenchmarksPage.jsx:282
+    handler: sortBy('display_name')
+    calls: []
+    reads-state: [sortKey, sortDir]
+    states: [default, hover, sorted]
+    disabled-when: never
+    a11y: clickable table header "Model"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable <th> — toggles sort key/direction.
+  - id: benchmarks-sort-suite
+    type: button
+    label: "Sort by suite score (table header, per-item)"
+    component: clickable <th onClick=sortBy(s.key)> (SUITES.map template)
+    source: frontend/src/pages/BenchmarksPage.jsx:286
+    handler: sortBy(s.key)
+    calls: []
+    reads-state: [sortKey, sortDir]
+    states: [default, hover, sorted]
+    disabled-when: never
+    a11y: clickable table header per suite; shows ↑/↓ when sorted
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per SUITE (id on template <th>); clickable header.
+  - id: benchmarks-sort-context
+    type: button
+    label: "Sort by context window (table header)"
+    component: clickable <th onClick=sortBy('context_window')>
+    source: frontend/src/pages/BenchmarksPage.jsx:294
+    handler: sortBy('context_window')
+    calls: []
+    reads-state: [sortKey, sortDir]
+    states: [default, hover, sorted]
+    disabled-when: never
+    a11y: clickable table header "Context"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Clickable <th>.
+  - id: benchmarks-row
+    type: button
+    label: "Model row (opens detail drawer, per-item)"
+    component: clickable <tr onClick=setOpenRow(r)> (visible.map template)
+    source: frontend/src/pages/BenchmarksPage.jsx:304
+    handler: setOpenRow(r)
+    calls: []
+    reads-state: [selected]
+    states: [default, hover, in-council]
+    disabled-when: never
+    a11y: clickable table row; opens the RowDrawer
+    analytics: none
+    tests: []
+    critical: true
+    notes: One per visible model (id on template <tr>); council members carry .in-council.
+  - id: benchmarks-admin-edit
+    type: button
+    label: "Edit row (admin, per-item)"
+    component: native <button> .bm-admin-edit (rendered when isAdmin)
+    source: frontend/src/pages/BenchmarksPage.jsx:327
+    handler: stopPropagation + setOpenRow({ ...r, _editing: true })
+    calls: []
+    reads-state: [isAdmin]
+    states: [default, hover, focus]
+    disabled-when: hidden unless isAdmin
+    a11y: title "Edit row"; ✎ glyph
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per row; opens the drawer straight into edit mode.
+  - id: benchmarks-faq-item
+    type: accordion-toggle
+    label: "FAQ item (per-item)"
+    component: native <summary> inside <details> .bm-faq-item (FAQ.map template)
+    source: frontend/src/pages/BenchmarksPage.jsx:406
+    handler: native <details> toggle
+    calls: []
+    reads-state: []
+    states: [default, hover, focus, open]
+    disabled-when: never
+    a11y: <summary> toggles the disclosure
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per FAQ item (id on template <summary>).
+  - id: benchmarks-band-cta
+    type: button
+    label: "Get API Key → / Open dashboard → (band)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/BenchmarksPage.jsx:419
+    handler: goCta('apikey', 'benchmarks-band')
+    calls:
+      - client-route → /signup?ref=benchmarks-band (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key →" -> "Open dashboard →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Closing-band CTA.
+  - id: benchmarks-band-methodology
+    type: link
+    label: "Read the methodology"
+    component: native <a href="/methodology"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/BenchmarksPage.jsx:422
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "Read the methodology"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/methodology".
+  - id: benchmarks-drawer-close
+    type: button
+    label: "Close detail drawer"
+    component: native <button> .bm-drawer-close (RowDrawer)
+    source: frontend/src/pages/BenchmarksPage.jsx:526
+    handler: onClose (setOpenRow(null))
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: aria-label "Close"; × glyph
+    analytics: none
+    tests: []
+    critical: false
+    notes: RowDrawer control.
+  - id: benchmarks-drawer-source
+    type: link
+    label: "source ↗ (per-suite external link)"
+    component: native <a target=_blank> .bm-drawer-src (SUITES.map template)
+    source: frontend/src/pages/BenchmarksPage.jsx:539
+    handler: none (external href, opens in new tab)
+    calls: []
+    reads-state: [row.source_urls]
+    states: [default, hover, focus]
+    disabled-when: rendered only when a source URL exists for the suite
+    a11y: text label "source ↗"; rel=noreferrer
+    analytics: none
+    tests: []
+    critical: false
+    notes: One per suite that has a source URL (id on template element).
+  - id: benchmarks-drawer-edit
+    type: button
+    label: "Edit row (drawer, admin)"
+    component: native <button> .mc-btn-primary (RowDrawer, isAdmin)
+    source: frontend/src/pages/BenchmarksPage.jsx:551
+    handler: setEditing(true)
+    calls: []
+    reads-state: [isAdmin, editing]
+    states: [default, hover, focus]
+    disabled-when: hidden unless isAdmin
+    a11y: text label "Edit row"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Switches the drawer into edit mode.
+  - id: benchmarks-drawer-cancel
+    type: button
+    label: "Cancel (drawer edit)"
+    component: native <button> .mc-btn-ghost (RowDrawer edit mode)
+    source: frontend/src/pages/BenchmarksPage.jsx:566
+    handler: setEditing(false)
+    calls: []
+    reads-state: [saving]
+    states: [default, hover, focus, disabled]
+    disabled-when: saving is true
+    a11y: text label "Cancel"
+    analytics: none
+    tests: []
+    critical: false
+    notes: ""
+  - id: benchmarks-drawer-save
+    type: button
+    label: "Save / Saving… (drawer edit)"
+    component: native <button> .mc-btn-primary (RowDrawer edit mode)
+    source: frontend/src/pages/BenchmarksPage.jsx:567
+    handler: save() -> PUT updateBenchmark
+    calls:
+      - PUT /api/benchmarks/{model_id}
+    reads-state: [saving]
+    states: [default, hover, focus, loading, disabled]
+    disabled-when: saving is true
+    a11y: label toggles "Save" -> "Saving…"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Persists edited benchmark row (admin).
+  - id: benchmarks-field-input
+    type: input
+    label: "Edit field (drawer, reused)"
+    component: native <input> inside .bm-field (Field component, reused per field)
+    source: frontend/src/pages/BenchmarksPage.jsx:580
+    handler: onChange(e.target.value)
+    calls: []
+    reads-state: [form]
+    states: [default, focus]
+    disabled-when: never
+    a11y: labelled by the field's <span>
+    analytics: none
+    tests: []
+    critical: false
+    notes: One shared testid on the reusable Field <input> (display name, provider, context, costs, each suite).

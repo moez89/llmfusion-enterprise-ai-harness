@@ -1,0 +1,495 @@
+/* ─── Code Review page ───────────────────────────────────────────────────── */
+.cr-page {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--cream);
+}
+
+.cr-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.cr-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cr-title {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin: 0 0 8px;
+}
+
+.cr-sub {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* ─── Blocks ──────────────────────────────────────────────────────────────── */
+.cr-block {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 18px 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.cr-h2 {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.cr-help {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--mid-gray);
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.cr-req {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+/* ─── Capability level ────────────────────────────────────────────────────── */
+.cr-levels {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.cr-level {
+  flex: 1 1 0;
+  max-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+.cr-level:hover { border-color: var(--orange); }
+.cr-level.active {
+  border-color: var(--orange);
+  box-shadow: 0 6px 18px rgba(217, 119, 87, 0.16);
+  transform: translateY(-1px);
+}
+.cr-level-label {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.cr-level-note {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--mid-gray);
+}
+
+/* ─── Connect ─────────────────────────────────────────────────────────────── */
+.cr-connect { display: flex; flex-direction: column; gap: 12px; }
+
+.cr-tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.cr-tab {
+  font-family: var(--display);
+  font-size: 13px;
+  padding: 7px 14px;
+  border: 1px solid var(--hair);
+  background: var(--white);
+  border-radius: 999px;
+  color: var(--mid-gray);
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.cr-tab.active {
+  color: var(--charcoal);
+  border-color: var(--charcoal);
+  font-weight: 600;
+}
+
+.cr-input {
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  color: var(--charcoal);
+  background: var(--cream);
+  width: 100%;
+}
+.cr-input:focus { outline: none; border-color: var(--orange); }
+
+.cr-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 14px;
+  border: 1.5px dashed var(--hair);
+  border-radius: 10px;
+  color: var(--mid-gray);
+  font-family: var(--body);
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+}
+.cr-drop:hover { border-color: var(--orange); color: var(--ink-soft); }
+.cr-drop input { display: none; }
+
+/* ─── GitHub connect ──────────────────────────────────────────────────────── */
+.cr-gh-connect { text-align: center; padding: 8px 0; }
+
+.cr-gh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.cr-gh-head strong { color: var(--charcoal); }
+
+.cr-repo-list {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: var(--cream);
+}
+.cr-repo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--hair);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--charcoal);
+}
+.cr-repo:last-child { border-bottom: none; }
+.cr-repo:hover { background: var(--white); }
+.cr-repo.active { background: rgba(217, 119, 87, 0.1); }
+.cr-repo-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-repo-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--saffron-mid);
+  background: rgba(201, 162, 39, 0.15);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.cr-repo-lang { font-size: 11px; color: var(--mid-gray); }
+.cr-repo-empty {
+  padding: 16px;
+  text-align: center;
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--mid-gray);
+}
+
+/* ─── Ingest summary ──────────────────────────────────────────────────────── */
+.cr-summary {
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--cream);
+}
+.cr-summary-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cr-summary-title {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.cr-summary-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mid-gray);
+  margin-top: 2px;
+}
+.cr-banner {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(201, 162, 39, 0.12);
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--saffron-mid);
+}
+.cr-tree {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.cr-tree summary { cursor: pointer; color: var(--blue); }
+.cr-tree pre {
+  margin-top: 8px;
+  max-height: 280px;
+  overflow: auto;
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+/* ─── Focus textarea ──────────────────────────────────────────────────────── */
+.cr-textarea {
+  width: 100%;
+  font-family: var(--body);
+  font-size: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--charcoal);
+  resize: vertical;
+}
+.cr-textarea:focus { outline: none; border-color: var(--orange); }
+
+/* ─── Actions ─────────────────────────────────────────────────────────────── */
+.cr-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px 0 4px;
+}
+.cr-btn {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.cr-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.cr-btn-primary {
+  background: var(--btn);
+  color: var(--white);
+  box-shadow: var(--shadow-cta);
+}
+.cr-btn-primary:not(:disabled):hover { transform: translateY(-1px); }
+
+/* Progress-bar variant: button background fills left→right as the run
+   proceeds. Used for the "Reviewing your code… N%" state on the Run
+   review button — the button itself becomes the live progress element. */
+.cr-btn-progress {
+  position: relative;
+  overflow: hidden;
+  min-width: 260px;
+  isolation: isolate;
+}
+.cr-btn-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  width: 0%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 0.45s ease-out;
+  z-index: 0;
+  pointer-events: none;
+}
+.cr-btn-progress-label {
+  position: relative;
+  z-index: 1;
+}
+.cr-btn-progress-active,
+.cr-btn-progress-active:disabled {
+  /* Disabled buttons fade to 0.5 by default — keep the active progress
+     button fully visible so users can read the percentage. */
+  opacity: 1;
+  cursor: progress;
+}
+.cr-btn-secondary {
+  align-self: center;
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 10px 22px;
+  font-size: 14px;
+}
+.cr-btn-secondary:not(:disabled):hover { transform: translateY(-1px); }
+
+.cr-link {
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-family: var(--display);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.cr-error {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(217, 119, 87, 0.1);
+  border: 1px solid rgba(217, 119, 87, 0.3);
+  color: var(--charcoal);
+  font-family: var(--body);
+  font-size: 14px;
+  text-align: center;
+}
+
+.cr-working {
+  text-align: center;
+  font-family: var(--body);
+  font-size: 14px;
+  color: var(--mid-gray);
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cr-working p {
+  margin: 0;
+}
+
+.cr-spinner {
+  width: 48px;
+  height: 48px;
+  animation: cr-spin 2.5s linear infinite;
+}
+
+@keyframes cr-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cr-results { margin-top: 20px; }
+
+/* ─── Recent reviews ──────────────────────────────────────────────────────── */
+.cr-past {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 16px 18px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+.cr-past-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.cr-past-title { margin: 0; text-align: left; }
+.cr-past-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.cr-past-card {
+  text-align: left;
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cr-past-card:hover { border-color: var(--orange); transform: translateY(-1px); }
+.cr-past-card.active {
+  border-color: var(--orange);
+  box-shadow: 0 6px 18px rgba(217, 119, 87, 0.16);
+  background: rgba(217, 119, 87, 0.06);
+}
+.cr-past-card:disabled { opacity: 0.6; cursor: wait; }
+.cr-past-card-title {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cr-past-card-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mid-gray);
+}
+.cr-past-card-langs {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.cr-past-card-status {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cr-past-card-status-running {
+  color: var(--blue, #4a90e2);
+}
+.cr-past-card-status-failed {
+  color: #b8462b;
+}
+.cr-past-card-running {
+  background: rgba(74, 144, 226, 0.06);
+  border-color: rgba(74, 144, 226, 0.35);
+}
+.cr-past-card-failed {
+  background: rgba(184, 70, 43, 0.05);
+  border-color: rgba(184, 70, 43, 0.3);
+}
+.cr-past-card-spinner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(74, 144, 226, 0.25);
+  border-top-color: var(--blue, #4a90e2);
+  animation: cr-spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .cr-levels { flex-direction: column; align-items: stretch; }
+  .cr-level { max-width: none; flex-direction: row; justify-content: space-between; }
+}

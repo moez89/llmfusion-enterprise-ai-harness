@@ -1,0 +1,130 @@
+# UI registry — cross-cutting chrome (consent, MFA nudge, notification opt-in).
+# Keyed by data-testid. Schema + rules: docs/DOCUMENTATION-STANDARD.md §5.
+# Validated by scripts/ui-registry-check.mjs.
+route: (cross-cutting — rendered above/around routed content)
+page: Cross-cutting chrome (MigrationBanner, ConsentBanner, MfaBanner, NotificationOptIn)
+sources:
+  - frontend/src/components/MigrationBanner.jsx
+  - frontend/src/components/ConsentBanner.jsx
+  - frontend/src/components/MfaBanner.jsx
+  - frontend/src/components/NotificationOptIn.jsx
+
+elements:
+  # ── MigrationBanner ─────────────────────────────────────────────────────
+  - id: migration-banner-dismiss
+    type: button
+    label: "Dismiss migration banner"
+    component: button.migration-banner-close (icon-only)
+    source: frontend/src/components/MigrationBanner.jsx:30
+    handler: dismiss (persists llm-fusion:migration-banner-dismissed=1 in localStorage)
+    calls: []
+    reads-state: [dismissed]
+    states: [default, hover]
+    disabled-when: never (while banner visible)
+    a11y: aria-label "Dismiss"; "✕" glyph
+    analytics: none
+    tests: []
+    critical: false
+    notes: >
+      Temporary banner for platform announcements.
+      Dismissal is remembered per-browser via localStorage. Remove this component
+      and registry entry after the migration is complete.
+
+  # ── ConsentBanner ────────────────────────────────────────────────────────
+  - id: consent-accept
+    type: button
+    label: "Accept analytics"
+    component: button.consent-banner-accept
+    source: frontend/src/components/ConsentBanner.jsx:27
+    handler: choose('granted')
+    calls: []
+    reads-state: [choice]
+    states: [default, hover]
+    disabled-when: banner hidden when no analytics key, a choice already exists, or DNT/GPC is set
+    a11y: within role="region" aria-label "Analytics consent"; text "Accept"
+    analytics: sets consent='granted' (persists + fires the event main.jsx listens for)
+    tests: []
+    critical: false
+    notes: First-visit consent bar (WP-7). Dismisses the banner after choosing.
+
+  - id: consent-decline
+    type: button
+    label: "Decline analytics"
+    component: button.consent-banner-decline
+    source: frontend/src/components/ConsentBanner.jsx:30
+    handler: choose('denied')
+    calls: []
+    reads-state: [choice]
+    states: [default, hover]
+    disabled-when: same visibility gate as consent-accept
+    a11y: text "Decline"
+    analytics: sets consent='denied'
+    tests: []
+    critical: false
+    notes: Declining loses no features; a DNT browser is auto-declined without showing the bar.
+
+  # ── MfaBanner ────────────────────────────────────────────────────────────
+  - id: mfa-banner-setup
+    type: button
+    label: "Set up now (MFA)"
+    component: button.mfa-banner-action
+    source: frontend/src/components/MfaBanner.jsx:25
+    handler: navigate('/app/settings')
+    calls: []
+    reads-state: [mfaEnabled, dismissed]
+    states: [default, hover]
+    disabled-when: banner hidden when mfaEnabled or previously dismissed
+    a11y: text "Set up now"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Nudge to enable two-factor auth; routes to Settings.
+
+  - id: mfa-banner-dismiss
+    type: button
+    label: "Dismiss MFA banner"
+    component: button.mfa-banner-close (icon-only)
+    source: frontend/src/components/MfaBanner.jsx:28
+    handler: dismiss (persists lc_mfa_banner_dismissed=1 in localStorage)
+    calls: []
+    reads-state: [dismissed]
+    states: [default, hover]
+    disabled-when: never (while banner visible)
+    a11y: aria-label "Dismiss"; "✕" glyph
+    analytics: none
+    tests: []
+    critical: false
+    notes: Dismissal is remembered per-browser via localStorage.
+
+  # ── NotificationOptIn ────────────────────────────────────────────────────
+  - id: notif-enable
+    type: button
+    label: "Notify me when ready"
+    component: button.notify-optin-btn
+    source: frontend/src/components/NotificationOptIn.jsx:63
+    handler: enable (requestNotificationPermission → setNotifyPref(true))
+    calls: []
+    reads-state: [perm, enabled]
+    states: [default, hover]
+    disabled-when: whole component hidden when notifications unsupported; muted line shown when perm==='denied'
+    a11y: text "Notify me when ready"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Must run from a user gesture to prompt browser permission; remembers the choice.
+
+  - id: notif-disable
+    type: button
+    label: "Turn off notifications"
+    component: button.notify-optin-link (inline text button)
+    source: frontend/src/components/NotificationOptIn.jsx:53
+    handler: disable (setNotifyPref(false))
+    calls: []
+    reads-state: [perm, enabled]
+    states: [default, hover]
+    disabled-when: only rendered in the enabled+granted status line
+    a11y: text "Turn off"
+    analytics: none
+    tests: []
+    critical: false
+    notes: Collapses the opt-in back to the prompt state.

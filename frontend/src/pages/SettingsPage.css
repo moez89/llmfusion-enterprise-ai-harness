@@ -1,0 +1,121 @@
+.settings-page {
+  flex: 1;
+  padding: 32px 40px;
+  overflow-y: auto;
+  background: var(--cream);
+  height: 100%;
+}
+
+.settings-page h2 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin: 0 0 28px 0;
+}
+
+.settings-section {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.settings-section h3 {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin: 0 0 18px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 400px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.settings-field label {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.settings-input {
+  padding: 10px 12px;
+  border: 1px solid var(--hair);
+  border-radius: 7px;
+  font-family: var(--display);
+  font-size: 14px;
+  outline: none;
+  background: var(--cream);
+  color: var(--charcoal);
+  transition: border-color 0.15s;
+}
+
+.settings-input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(217,119,87,.1);
+  background: var(--white);
+}
+
+.settings-input.disabled {
+  background: var(--light-gray);
+  color: var(--mid-gray);
+  cursor: not-allowed;
+}
+
+.settings-helper {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--mid-gray);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 480px;
+}
+
+.settings-error {
+  font-family: var(--display);
+  font-size: 13px;
+  color: #dc2626;
+  padding: 8px 12px;
+  background: #fee2e2;
+  border-radius: 6px;
+}
+
+.settings-save-btn {
+  align-self: flex-start;
+  padding: 9px 20px;
+  background: var(--btn);
+  color: var(--white);
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 4px;
+  transition: filter 0.15s;
+}
+
+.settings-save-btn:hover:not(:disabled) { filter: brightness(1.08); }
+.settings-save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .settings-page { padding: 20px 16px; }
+  .settings-section { padding: 18px 16px; }
+  .settings-form { max-width: 100%; }
+  .settings-input { font-size: 16px; } /* prevents iOS zoom on focus */
+}

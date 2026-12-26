@@ -1,0 +1,268 @@
+/* ─── Confidence page ────────────────────────────────────────────────────── */
+
+.cf-hero {
+  background-image: radial-gradient(ellipse 70% 50% at 50% 10%, rgba(201, 162, 39, 0.14), transparent 65%);
+}
+
+/* Anatomy mock card */
+.cf-anatomy { background: var(--white); }
+
+.cf-anatomy-card {
+  max-width: 760px;
+  margin: var(--s4) auto 0;
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: var(--s4);
+  box-shadow: var(--shadow-card);
+}
+
+.cf-anatomy-q {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: var(--s3);
+}
+.cf-anatomy-q-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+.cf-anatomy-q-text {
+  font-family: var(--body);
+  font-size: 17px;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.cf-anatomy-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--s3);
+  flex-wrap: wrap;
+}
+.cf-badge {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.cf-badge-high { background: #5a7a3e; color: #fff; }
+.cf-badge-mid  { background: var(--gold); color: #2e1c00; }
+.cf-badge-low  { background: var(--orange); color: var(--charcoal); }
+.cf-badge-blue { background: var(--blue); color: #fff; }
+
+.cf-anatomy-body {
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--charcoal);
+  margin: 0 0 var(--s3);
+}
+
+.cf-trace {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: var(--s2);
+}
+.cf-trace summary {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  cursor: pointer;
+  list-style: none;
+}
+.cf-trace summary::-webkit-details-marker { display: none; }
+.cf-trace summary::before { content: '▸ '; color: var(--gold); }
+.cf-trace[open] summary::before { content: '▾ '; }
+
+.cf-trace-models {
+  margin-top: var(--s2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cf-trace-model {
+  padding: 10px 12px;
+  background: var(--cream);
+  border-radius: 4px;
+  border-left: 2px solid var(--hair);
+}
+.cf-trace-model.dissent { border-left-color: var(--orange); background: #fdf3ed; }
+.cf-trace-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--charcoal);
+}
+.cf-trace-dissent {
+  margin-left: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  background: var(--orange);
+  color: var(--charcoal);
+  padding: 2px 6px;
+  border-radius: 3px;
+  vertical-align: 2px;
+}
+.cf-trace-view {
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 4px 0;
+}
+.cf-trace-score {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mid-gray);
+  letter-spacing: 0.04em;
+}
+
+.cf-anatomy-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mid-gray);
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--hair);
+  padding-top: 10px;
+  margin-top: var(--s2);
+}
+
+/* Why disagreement matters */
+.cf-why { background: var(--cream); }
+.cf-scenarios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.cf-scenario {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-top: 4px solid var(--hair);
+  border-radius: 6px;
+  padding: var(--s3);
+}
+.cf-scenario-high { border-top-color: #5a7a3e; }
+.cf-scenario-mid  { border-top-color: var(--gold); }
+.cf-scenario-low  { border-top-color: var(--orange); }
+.cf-scenario-label {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.cf-scenario-body {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* Demo */
+.cf-demo { background: var(--white); }
+.cf-demo-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: var(--s4) 0 var(--s3);
+}
+.cf-demo-tab {
+  text-align: left;
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  border-left: 4px solid transparent;
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-family: var(--body);
+  font-size: 15.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all .15s;
+}
+.cf-demo-tab:hover { border-color: var(--orange); }
+.cf-demo-tab.on {
+  background: var(--white);
+  color: var(--charcoal);
+  border-left-color: var(--gold);
+  box-shadow: var(--shadow-card);
+}
+
+.cf-demo-output {
+  background: var(--cream);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: var(--s4);
+  margin-top: var(--s2);
+}
+.cf-demo-models {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: var(--s2) 0 var(--s3);
+}
+.cf-demo-model {
+  background: var(--white);
+  border: 1px solid var(--hair);
+  border-left: 3px solid var(--hair);
+  border-radius: 4px;
+  padding: 12px;
+}
+.cf-vote-support { border-left-color: #5a7a3e; }
+.cf-vote-caveat  { border-left-color: var(--gold); }
+.cf-vote-dissent { border-left-color: var(--orange); background: #fdf3ed; }
+.cf-demo-model-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--charcoal);
+}
+.cf-demo-model-stance {
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.cf-demo-synthesis {
+  background: var(--white);
+  border-left: 3px solid var(--gold);
+  padding: var(--s2);
+  border-radius: 0 4px 4px 0;
+}
+.cf-demo-synthesis-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.cf-demo-synthesis p {
+  font-family: var(--body);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--charcoal);
+  margin: 0;
+}
+
+@media (max-width: 880px) {
+  .cf-scenarios { grid-template-columns: 1fr; }
+  .cf-demo-models { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .cf-section, .cf-hero { padding-inline: 16px; }
+  .cf-verdict-panel { padding: 22px 20px; }
+}

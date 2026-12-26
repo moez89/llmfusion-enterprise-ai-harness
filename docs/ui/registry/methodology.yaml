@@ -1,0 +1,39 @@
+# UI registry — /methodology. Scope `methodology-`.
+# Wraps <MarketingChrome> (chrome documented in _marketing-chrome.yaml).
+# Schema: docs/DOCUMENTATION-STANDARD.md §5.
+route: /methodology
+page: Methodology (how the council works)
+source: frontend/src/pages/MethodologyPage.jsx
+
+elements:
+  - id: methodology-band-cta
+    type: button
+    label: "Band CTA (Get API Key / Open dashboard)"
+    component: native <button> .mc-btn-primary.mc-btn-lg
+    source: frontend/src/pages/MethodologyPage.jsx:136
+    handler: goCta('apikey', 'methodology-band')
+    calls:
+      - client-route → /signup?ref=methodology-band (logged out) or app target (logged in)
+    reads-state: [user]
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: label toggles "Get API Key →" -> "Open dashboard →"
+    analytics: none
+    tests: []
+    critical: true
+    notes: Closing-band CTA. Body prose links are inline and not tracked here.
+  - id: methodology-band-benchmarks
+    type: link
+    label: "See the benchmarks"
+    component: native <a href="/benchmarks"> .mc-btn-ghost.mc-btn-lg
+    source: frontend/src/pages/MethodologyPage.jsx:137
+    handler: none (native href navigation)
+    calls: []
+    reads-state: []
+    states: [default, hover, focus]
+    disabled-when: never
+    a11y: text label "See the benchmarks"
+    analytics: none
+    tests: []
+    critical: false
+    notes: href "/benchmarks".

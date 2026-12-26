@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /verify-email-sent
+
+Sitemap: https://llmfusion.app/sitemap.xml
